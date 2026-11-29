@@ -276,6 +276,9 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
 .mepin{width:46px;height:46px}
 .mepin svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
 .mepin::after{content:"you";position:absolute;left:50%;top:100%;transform:translateX(-50%);font:16px "Gochi Hand",cursive;background:var(--paper);padding:0 6px;border:1.5px solid var(--ink);border-radius:8px}
+.filmonly{justify-content:center;margin:0 0 6px}
+.kind{font-style:normal;font-size:14px;padding:1px 7px;border-radius:9px;border:1.5px solid currentColor;vertical-align:2px;white-space:nowrap}
+.kind.vin{color:#a8324a;background:#fbe3e9}.kind.dig{color:#555;background:#eee}
 .here{text-align:center;margin:-2px 0 8px;font-size:18px;color:var(--pencil)}
 .leaflet-container a.leaflet-popup-close-button{display:none}
 .radar{margin:8px auto 18px;width:min(100%,340px);aspect-ratio:1;padding:6px}
@@ -286,7 +289,9 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
 .list li.sel{background:linear-gradient(transparent 8%,rgba(249,205,216,.85) 8% 92%,transparent 92%)}
 .list .n{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:18px}
 .list b{display:block;font-weight:400;font-size:21px;line-height:1.1}.list small{color:var(--pencil);font-size:16px}
-.list a{color:var(--paper);background:var(--ink);border-radius:var(--wob);padding:8px 12px;text-decoration:none;font-size:17px}
+.list a{color:var(--paper);background:var(--ink);border-radius:var(--wob);padding:8px 12px;text-decoration:none;font-size:17px;text-align:center}
+.lacts{display:grid;gap:6px;justify-items:stretch}
+.list a.ph{background:none;color:var(--ink);border:1.5px solid var(--ink);padding:5px 10px;font-size:15px}
 .none{padding:18px;display:grid;gap:12px;text-align:center;justify-items:center}.none p{margin:0;font-size:20px}
 .none .actions{justify-content:center}.none a.btn{text-decoration:none;color:inherit}.none a.btn.ink{color:var(--paper)}
 .links{display:grid;gap:8px}.links a{color:var(--ink)}
@@ -315,11 +320,9 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
  /* desktop: camera on the left, controls on the right; finder map beside the list */
 @media(min-width:900px){
   .app{max-width:1080px}
-  section[data-view=booth].on{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:56px;align-items:start}
-  section[data-view=booth] .stage{grid-column:1;grid-row:1 / span 5;width:min(100%,calc(60vh * .9),500px)}
-  section[data-view=booth] .stage.group{width:min(100%,calc(56vh * 1.33),600px)}
-  section[data-view=booth] .go,section[data-view=booth] #startLbl,section[data-view=booth] details.set{grid-column:2}
-  section[data-view=booth] .go{margin-top:120px}
+  section[data-view=booth] .stage.group{width:min(100%,calc((100vh - 545px) * 1.33),620px);min-width:360px;margin-top:122px}
+  section[data-view=booth] .go{margin-top:22px}
+  section[data-view=booth] .howto{display:none}
   #results:not(.hide){display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start}
   #results .mapbox{height:520px;margin:8px 0}
   #results .list{max-height:540px;overflow:auto;padding:8px 4px}
@@ -376,7 +379,6 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
     </div>
 
     <div class="go">
-      <div class="seg who" id="whoSeg" role="group" aria-label="Who's in the photo"><button data-v="group">group</button><button data-v="solo">just me</button></div>
       <div class="lightrow"><span class="light" id="light" aria-hidden="true"></span><span id="lightTxt">camera off</span></div>
       <div class="gorow">
         <button class="big" id="startBtn" aria-label="Start the booth">start</button>
@@ -428,6 +430,7 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
     </div>
     <p class="status" id="locStatus" aria-live="polite"></p>
     <p class="here hide" id="here"></p>
+    <label class="chk center filmonly hide" id="filmOnlyRow"><input type="checkbox" id="filmOnly"> vintage film booths only</label>
     <div id="results" class="hide">
       <div class="mapbox sk" id="mapbox"><div id="map"></div></div>
       <div class="radar hide" id="radarBox"><svg id="radar" viewBox="0 0 320 320" aria-label="Map of nearby booths around you"></svg></div>
@@ -435,9 +438,9 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
     </div>
     <div id="noneBox" class="none sk hide">
       <p id="noneMsg"></p>
-      <div class="actions"><a class="btn ink" id="gmaps" href="https://www.google.com/maps/search/vintage+photo+booth" target="_blank" rel="noopener">search Google Maps ↗</a><a class="btn" href="https://www.photobooth.net/locations/" target="_blank" rel="noopener">film booth directory ↗</a></div>
+      <div class="actions"><a class="btn" id="blogs" href="https://www.google.com/search?q=vintage+photo+booth+near+me" target="_blank" rel="noopener">booth blogs &amp; guides ↗</a><a class="btn ink" id="gmaps" href="https://www.google.com/maps/search/vintage+photo+booth" target="_blank" rel="noopener">search Google Maps ↗</a><a class="btn" href="https://www.photobooth.net/locations/" target="_blank" rel="noopener">film booth directory ↗</a></div>
     </div>
-    <p class="tiny center">booth spots come from OpenStreetMap, mapped by volunteers, so a few may be missing</p>
+    <p class="tiny center">booths come from OpenStreetMap and booth guides (Booth Beacon, Photoautomat, Fotoautomat Wien). vintage film = real chemical booths; digital = modern printers. <a href="#" id="blogs2" target="_blank" rel="noopener">search blogs for more ↗</a></p>
   </section>
 </div>
 
@@ -606,11 +609,7 @@ $('#flipChk').checked = st.flipOut;
 $('#flipChk').addEventListener('change', e => { st.flipOut = e.target.checked; store.set('flipOut', st.flipOut); });
 const light = s => { $('#light').className = 'light' + (s ? ' ' + (s === 'go' ? 'lit' : s) : ''); $('#lightTxt').textContent = s === 'go' ? 'ready!' : s === 'busy' ? 'smile!' : 'camera off'; document.querySelector('.go').classList.toggle('busy', s === 'busy'); };
 const setWho = g => { st.group = g; store.set('group2', g); FW = g ? 960 : 720; FH = g ? 720 : 800; document.querySelector('.stage').classList.toggle('group', g); };
-const whoSet = seg($('#whoSeg'), st.group ? 'group' : 'solo', v => {
-  setWho(v === 'group');
-  if (v === 'group' && st.timer < 5) { st.timer = 5; store.set('timer2', 5); timerSet(5); lbl(); toast('group mode: wider photos and 5 seconds to squeeze in'); }
-});
-setWho(st.group);
+setWho(true);
 $('#muteChk').checked = !st.muted;
 $('#muteChk').addEventListener('change', e => { st.muted = !e.target.checked; store.set('muted', st.muted); });
 lbl(); applyFilm();
@@ -1095,12 +1094,42 @@ const mapLink = (lat, lon, q) => isIOS ? `https://maps.apple.com/?daddr=${lat},$
 const howFar = d => d < 1.6 ? Math.max(1, Math.round(d / 0.08)) + ' min walk' : d < 10 ? d.toFixed(1) + ' km away' : Math.round(d) + ' km away';
 const status = t => { $('#locStatus').textContent = t; };
 let finding = false;
+/* booths from booth guides and blogs (Booth Beacon, photoautomat.de, fotoautomatwien.com, Curiocity), all vintage film booths unless noted. [name, address, lat, lon, note] */
+const GUIDE_BOOTHS = [
+  ['Antisocial Skate Shop', '2337 Main St, Vancouver', 49.26409, -123.10119],
+  ['Foxhole Cocktail Den', '605 Main St, Vancouver', 49.28035, -123.09975, 'check hours'],
+  ['Funky Winker Beans', '37 W Hastings St, Vancouver', 49.2819, -123.10589],
+  ["Hero's Welcome", '3917 Main St, Vancouver', 49.25012, -123.10138],
+  ['Le Magasin Gastown', '332 Water St, Vancouver', 49.28437, -123.10971],
+  ['Slice of Life Gallery & Studios', '1636 Venables St, Vancouver', 49.27655, -123.07045],
+  ['The American', '2015 Main St, Vancouver', 49.26701, -123.10126, 'bar, check hours'],
+  ['The Cobalt Motor Hotel', '917 Main St, Vancouver', 49.27652, -123.10025, 'bar, check hours'],
+  ['The Lido', '518 E Broadway, Vancouver', 49.26234, -123.0925, 'bar, check hours'],
+  ['The Polygon Gallery', '101 Carrie Cates Ct, North Vancouver', 49.31032, -123.0808],
+  ['Photoautomat MuseumsQuartier', 'Museumsplatz 1, 1070 Wien', 48.2031, 16.3589, 'MQ courtyard, open 24/7'],
+  ['Kunsthalle Wien', 'Museumsplatz 1, 1070 Wien', 48.20374, 16.35783],
+  ['25hours Hotel', 'Lerchenfelder Str. 1-3, 1070 Wien', 48.20648, 16.35462, 'lobby & rooftop'],
+  ["Charlie P's", 'Währinger Str. 3, 1090 Wien', 48.21661, 16.35947],
+  ['EPD Market', 'Neubaugasse 68, 1070 Wien', 48.20369, 16.34999, 'by the entrance'],
+  ['Foto Arsenal Wien', 'Arsenal Objekt 19A, 1030 Wien', 48.1832, 16.3918],
+  ['Fotoautomat', 'Landstraßer Hauptstr. 45, 1030 Wien', 48.20322, 16.39056, '€3'],
+  ['Fotoautomat', 'Mariahilfer Str. 99, 1060 Wien', 48.19693, 16.34601, '€5'],
+  ['Fotoautomat', 'Währinger Str. 12, 1090 Wien', 48.21682, 16.35987, '€4.50'],
+  ['Fotoautomat', 'Schweizergarten, 1030 Wien', 48.18763, 16.38794, '€6'],
+  ['Hotel Schani Naschmarkt', 'Linke Wienzeile 130A, 1060 Wien', 48.19079, 16.35233],
+  ['Generali Center', 'Mariahilfer Str. 77, 1060 Wien', 48.19801, 16.34977],
+  ['Max Brown Hotel 5th District', 'Margaretenstr. 92, 1050 Wien', 48.18997, 16.35672],
+  ['Max Brown Hotel 7th District', 'Schottenfeldgasse 74, 1070 Wien', 48.20485, 16.34358],
+  ['Pratersauna', 'Waldsteingartenstr. 135, 1020 Wien', 48.21326, 16.40491, 'club, check hours'],
+  ['The Hoxton Vienna', 'Schwarzenbergplatz 10, 1040 Wien', 48.1986, 16.3761, 'basement'],
+  ['Café Konstantin', 'Prater, by the tram 1 last stop, 1020 Wien', 48.2166, 16.3966]
+];
 /* several free map servers; ask them all at once and use whichever answers first */
 const OVERPASS = ['https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
 async function overpass(la, lo, r) {
   const km = r / 1000, dLa = km / 111, dLo = km / (111 * Math.max(.2, Math.cos(la * Math.PI / 180)));
   const bb = `${(la - dLa).toFixed(4)},${(lo - dLo).toFixed(4)},${(la + dLa).toFixed(4)},${(lo + dLo).toFixed(4)}`;
-  const q = `[out:json][timeout:20];(node["amenity"="photo_booth"](${bb});node["amenity"="vending_machine"]["vending"~"photo"](${bb}););out 120;`;
+  const q = `[out:json][timeout:20];(node["amenity"="photo_booth"](${bb});node["amenity"="vending_machine"]["vending"~"photo"](${bb});node["shop"="photo"]["photo_booth"="yes"](${bb}););out 200;`;
   const ctls = OVERPASS.map(() => new AbortController()), timer = setTimeout(() => ctls.forEach(c => c.abort()), 22000);
   try {
     const els = await Promise.any(OVERPASS.map(async (u, k) => {
@@ -1115,22 +1144,47 @@ async function findAt(la, lo, place) {
   if (finding) return; finding = true;
   $('#results').classList.add('hide'); $('#noneBox').classList.add('hide');
   $('#gmaps').href = `https://www.google.com/maps/search/photo+booth/@${la},${lo},13z`;
+  const bq = 'https://www.google.com/search?q=' + encodeURIComponent('vintage photo booth ' + (place === 'you' ? 'near me' : place) + ' blog'); $('#blogs').href = bq; $('#blogs2').href = bq;
   status('looking for booths around ' + place + '… (a few seconds)');
-  let rows = null, radius = 0;
+  let rows = [], radius = 0, mapDown = false;
   for (const r of [15000, 60000]) {
+    radius = r / 1000;
     const el = await overpass(la, lo, r);
-    if (el === null) { finding = false; status(''); $('#noneMsg').textContent = "the booth map isn't answering right now. try again in a minute, or use one of these:"; $('#noneBox').classList.remove('hide'); return; }
-    rows = el.map(e => { const a = e.lat ?? e.center?.lat, b = e.lon ?? e.center?.lon, t = e.tags || {};
-      return { a, b, name: t.name || t.brand || t.operator || 'photo booth', where: [t['addr:street'] && (t['addr:housenumber'] ? t['addr:street'] + ' ' + t['addr:housenumber'] : t['addr:street']), t['addr:city']].filter(Boolean).join(', ') || t.description || '', d: km(la, lo, a, b) }; })
-      .filter(x => x.a != null && x.d <= r / 1000).sort((x, y) => x.d - y.d).slice(0, 12);
-    radius = r / 1000; if (rows.length) break;
+    if (el === null) mapDown = true;
+    rows = mergeBooths(el || [], la, lo, radius);
+    if (rows.length) break;
   }
-  finding = false;
-  if (!rows.length) { $('#locList').innerHTML = ''; $('#results').classList.remove('hide'); tryMap([], la, lo); status(''); $('#noneMsg').textContent = 'no booths mapped within ' + radius + ' km of ' + place + ' yet. these might find one:'; $('#noneBox').classList.remove('hide'); return; }
-  status(rows.length + (rows.length > 1 ? ' booths' : ' booth') + ' near ' + place + '! tap one');
-  showBooths(rows, la, lo);
+  finding = false; lastFind = { la, lo, place };
+  if (!rows.length) {
+    $('#locList').innerHTML = ''; $('#results').classList.remove('hide'); tryMap([], la, lo); status('');
+    $('#noneMsg').textContent = mapDown ? "the booth map isn't answering right now. try again in a minute, or use one of these:" : 'no booths found within ' + radius + ' km of ' + place + ' yet. these might find one:';
+    $('#noneBox').classList.remove('hide'); return;
+  }
+  allRows = rows; renderFound();
+  if (mapDown) toast("showing booths from booth guides; the live map was slow, try again for more", 4500);
 }
+/* vintage = real film/chemical booths; digital = modern printers */
+const kindOf = n => /photoautomat|fotoautomat|analog|chemi/i.test(n) ? 'vintage film' : /prontophot|photo-?me|fotofix|digital|passbild|biometr/i.test(n) ? 'digital' : '';
+function mergeBooths(el, la, lo, radius) {
+  const osm = el.map(e => { const a = e.lat ?? e.center?.lat, b = e.lon ?? e.center?.lon, t = e.tags || {}, nm = t.name || t.brand || t.operator || 'photo booth';
+    return { a, b, name: nm, where: [t['addr:street'] && (t['addr:housenumber'] ? t['addr:street'] + ' ' + t['addr:housenumber'] : t['addr:street']), t['addr:city']].filter(Boolean).join(', ') || t.description || '', kind: kindOf([nm, t.brand, t.operator, t.description].join(' ')), src: 'map' }; });
+  const guide = GUIDE_BOOTHS.map(g => ({ a: g[2], b: g[3], name: g[0], where: g[1], kind: 'vintage film', note: g[4] || '', src: 'guide' }));
+  const all = guide.slice();
+  osm.forEach(o => { if (o.a != null && !guide.some(g => km(g.a, g.b, o.a, o.b) < .06)) all.push(o); });
+  return all.map(r => ({ ...r, d: km(la, lo, r.a, r.b) })).filter(r => r.d <= radius).sort((x, y) => x.d - y.d).slice(0, 80);
+}
+let allRows = [], lastFind = null;
+function renderFound() {
+  const only = $('#filmOnly').checked, rows = only ? allRows.filter(r => r.kind === 'vintage film') : allRows, nV = allRows.filter(r => r.kind === 'vintage film').length;
+  $('#filmOnlyRow').classList.toggle('hide', !nV || nV === allRows.length);
+  if (!rows.length) { status('no vintage film booths nearby; untick the box to see all'); $('#locList').innerHTML = ''; return; }
+  status(rows.length + (rows.length > 1 ? ' booths' : ' booth') + ' near ' + lastFind.place + (nV ? ' · ' + nV + ' vintage film' : '') + '! tap one');
+  showBooths(rows, lastFind.la, lastFind.lo);
+}
+let needAddr = [], addrRun = 0;
 function showBooths(rows, la, lo) {
+  needAddr = []; const run = ++addrRun;
+  setTimeout(() => fillAddresses(run), 50);
   const list = $('#locList'), svg = $('#radar'); list.innerHTML = '';
   const far = rows[rows.length - 1].d, max = [1, 2, 5, 10, 20, 30, 50, 80].find(v => v >= far * 1.05) || 80;
   const C = 160, R = 140, esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -1142,9 +1196,14 @@ function showBooths(rows, la, lo) {
   svg.innerHTML = g;
   rows.forEach((r, i) => {
     const li = document.createElement('li'), n = document.createElement('span'), info = document.createElement('div'), b = document.createElement('b'), sm = document.createElement('small'), a = document.createElement('a');
-    n.className = 'n'; n.textContent = i + 1; b.textContent = r.name; sm.textContent = howFar(r.d) + (r.where ? ' · ' + r.where : '');
+    n.className = 'n'; n.textContent = i + 1; b.textContent = r.name; if (r.kind) { const k = document.createElement('i'); k.className = 'kind ' + (r.kind === 'digital' ? 'dig' : 'vin'); k.textContent = r.kind; b.append(' ', k); }
+    sm.textContent = howFar(r.d) + (r.where ? ' · ' + r.where : '') + (r.note ? ' · ' + r.note : '');
     a.href = mapLink(r.a, r.b, r.name); a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'directions';
-    info.append(b, sm); li.append(n, info, a); li.addEventListener('click', e => { if (e.target !== a) pick(i, false); }); list.append(li);
+    const ph = document.createElement('a'); ph.className = 'ph'; ph.target = '_blank'; ph.rel = 'noopener'; ph.textContent = 'photos ↗';
+    ph.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((r.name === 'photo booth' ? 'photo booth ' : r.name + ' ') + (r.where || `${r.a},${r.b}`));
+    const acts = document.createElement('div'); acts.className = 'lacts'; acts.append(a, ph);
+    if (!r.where) { sm.dataset.i = i; needAddr.push([r, sm]); }
+    info.append(b, sm); li.append(n, info, acts); li.addEventListener('click', e => { if (e.target !== a) pick(i, false); }); list.append(li);
   });
   svg.querySelectorAll('.pin').forEach(p => p.addEventListener('click', () => pick(+p.dataset.i, true)));
   $('#results').classList.remove('hide'); tryMap(rows, la, lo).then(() => pick(0, false));
@@ -1173,6 +1232,20 @@ async function tryMap(rows, la, lo) {
   setTimeout(() => map.invalidateSize(), 250);
   return true;
 }
+/* booths from the map often have no address: look them up (politely, one per second) */
+async function fillAddresses(run) {
+  for (const [r, sm] of needAddr.slice(0, 15)) {
+    if (run !== addrRun) return;
+    try {
+      const j = await (await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=18&lat=${r.a}&lon=${r.b}`)).json(), ad = j.address || {};
+      const street = [ad.road || ad.pedestrian || ad.square, ad.house_number].filter(Boolean).join(' '), area = ad.suburb || ad.neighbourhood || ad.city_district || ad.city || '';
+      const place = ad.amenity || ad.shop || ad.railway || ad.station || ad.tourism || '';
+      r.where = [place, street, area].filter(Boolean).join(', ');
+      if (r.where && run === addrRun) sm.textContent = howFar(r.d) + ' · ' + r.where + (r.note ? ' · ' + r.note : '');
+    } catch (e) {}
+    await sleep(1100);
+  }
+}
 function pick(i, scroll) {
   markers.forEach((m, k) => m.setIcon(pinIcon(k + 1, k === i))); if (markers[i] && map && map._loaded) map.panTo(markers[i].getLatLng(), { animate: true });
   document.querySelectorAll('#locList li').forEach((li, k) => li.classList.toggle('sel', k === i));
@@ -1180,6 +1253,7 @@ function pick(i, scroll) {
   const p = document.querySelector(`#radar .pin[data-i="${i}"]`); p?.parentNode.append(p);
   if (scroll) document.querySelectorAll('#locList li')[i]?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
+$('#filmOnly').addEventListener('change', () => allRows.length && renderFound());
 $('#nearBtn').addEventListener('click', () => {
   if (!navigator.geolocation) { status("this browser can't share your location. type a city instead"); return; }
   status('asking where you are… (tap Allow)');

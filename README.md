@@ -4,12 +4,12 @@ A hand-drawn photobooth for Kat that's always open, on her phone or her computer
 
 ## What it does
 - **Start screen:** the booth from outside, with a red curtain and Eva's friend's drawing standing next to it. Tap the curtain and it opens, and she's inside. Eva's note shows here the first time (and on her birthday); after that there's a "read Eva's note" link.
-- **Group / just me:** a switch above the start button; group is the default (wider photos, 5 seconds per pose).
+- **Group shots:** photos are wide so everyone fits, with 5 seconds per pose (changeable in settings).
 - **Layout:** classic strip or a 2 × 2 grid card (great for groups).
 - **Birthday touches:** a countdown on the start screen in the 30 days before Dec 20, and confetti when her strip prints on the day.
 - **Add to phone:** after the first strip on a phone, a short illustrated guide shows how to put the booth on the home screen.
 - **Get the app:** on the start screen. On Android/desktop Chrome it installs the booth; on iPhone it shows the 3 Add to Home Screen steps.
-- **Desktop:** camera on the left, controls on the right; the booth finder shows the map beside the list.
+- **Desktop:** same centred booth as on the phone, sized to fit the window; the booth finder shows the map beside the list.
 - **Sounds:** can be switched off in settings.
 - **Booth:** a pencil-sketch booth with the real camera inside. The green light means ready, and she presses the red button. Then a 3‑2‑1 countdown, flash and shutter sound for 3 or 4 poses.
 - **Strip look:** 8 border colours (pink, white, black, cream, sky, mint, lilac, butter), stickers she can mix (gold stars, cat, hamster), rounded photos, gold star stickers on the photo corners, little hand-drawn hearts, stars and sparkles on the border, and a handwritten "kat's photobooth ♡" with the date and the cat at the bottom. She can switch colours after taking it.
@@ -23,7 +23,7 @@ A hand-drawn photobooth for Kat that's always open, on her phone or her computer
 - **Save to Photos:** on iPhone, "save" opens the share sheet, where she taps *Save Image* or *Save Video*. On a computer, the file downloads.
 - **The cat:** a little doodle cat stands on the booth. Tap it to hear a meow and see hearts. Press and hold for a purr. Its eyes follow her finger, it wags its tail, and it cheers her on during the countdown. Tap it 7 times for a note from Eva. Settings has "put the little cat on my strips".
 - **My strips:** every strip she takes is kept on her device, grouped by year and month (older years fold away), with thumbnails that load as she scrolls, so it stays fast even with hundreds.
-- **Find a booth:** a real map with her as the little cat and booths as numbered pins, plus her neighbourhood name. Tap "booths near me" or type a city. Booths show up on a hand-drawn radar with her as the cat in the middle, plus a list with walking time and a directions button that opens Maps. It remembers her last search.
+- **Find a booth:** combines OpenStreetMap with booths from booth guides and blogs (Booth Beacon, Photoautomat, Fotoautomat Wien, Curiocity) for Vancouver and Vienna, labels each as vintage film or digital (with a "vintage film only" filter), shows each booth's address, and has a photos link for every booth. A real map with her as the little cat and booths as numbered pins, plus her neighbourhood name. Tap "booths near me" or type a city. Booths show up on a hand-drawn radar with her as the cat in the middle, plus a list with walking time and a directions button that opens Maps. It remembers her last search.
 - **No camera?** Settings has "make a strip from your photos".
 - Works offline after the first visit. Nothing is uploaded anywhere.
 
