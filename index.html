@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Kat Booth">
+<meta name="apple-mobile-web-app-title" content="Kat's Photobooth">
 <meta name="description" content="A little hand-drawn photobooth that's always open. Four poses, one strip.">
 <meta property="og:title" content="Kat's photobooth!">
 <meta property="og:description" content="A little photobooth that's always open. Step inside: four poses, one strip.">
@@ -125,7 +125,8 @@ display:grid;place-content:center;text-align:center;line-height:.95;font-size:19
 .go{display:grid;justify-items:center;gap:10px;margin-top:26px}
 .who button{min-height:40px;font-size:18px}
 .stage.group .window{aspect-ratio:4/3}
-.stage.group{width:min(72vw,calc(40vh * 1.33),460px)}
+.stage.group{width:min(84vw,calc(42vh * 1.33),480px)}
+@media(max-width:480px){.stage.group .eye{display:none}.stage.group .bubble{left:calc(100% - 44px);top:auto;bottom:-26px;width:62px;height:62px;font-size:15px}}
 .lightrow{display:flex;align-items:center;gap:8px;font-size:19px;color:var(--pencil)}
 .gorow{position:relative}
 .big{width:100px;height:100px;font:400 26px/1 "Gochi Hand",cursive;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.35)}
@@ -275,10 +276,11 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
 .bpin.sel{background:var(--red);transform:scale(1.2)}
 .mepin{width:46px;height:46px}
 .mepin svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
-.mepin::after{content:"you";position:absolute;left:50%;top:100%;transform:translateX(-50%);font:16px "Gochi Hand",cursive;background:var(--paper);padding:0 6px;border:1.5px solid var(--ink);border-radius:8px}
+.mepin .melab{position:absolute;left:50%;top:100%;transform:translateX(-50%);white-space:nowrap;font-weight:400;font:16px "Gochi Hand",cursive;background:var(--paper);padding:0 6px;border:1.5px solid var(--ink);border-radius:8px}
 .filmonly{justify-content:center;margin:0 0 6px}
 .kind{font-style:normal;font-size:14px;padding:1px 7px;border-radius:9px;border:1.5px solid currentColor;vertical-align:2px;white-space:nowrap}
 .kind.vin{color:#a8324a;background:#fbe3e9}.kind.dig{color:#555;background:#eee}
+.alts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 10px;font-size:16px;color:var(--pencil);align-items:center}.alts button{border:1.5px solid var(--ink);border-radius:var(--wob2);padding:4px 10px;font-size:16px;color:var(--ink)}
 .here{text-align:center;margin:-2px 0 8px;font-size:18px;color:var(--pencil)}
 .leaflet-container a.leaflet-popup-close-button{display:none}
 .radar{margin:8px auto 18px;width:min(100%,340px);aspect-ratio:1;padding:6px}
@@ -329,6 +331,20 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
   .find,.finder{max-width:640px;margin-inline:auto}
   .roll{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
   .roll img{height:360px}
+}
+.sidetip{display:none;margin:0;font-size:16px;color:var(--pencil)}
+@media(hover:none) and (orientation:portrait){.sidetip{display:block}}
+/* phone turned sideways: camera left, button right so everything fits */
+@media(orientation:landscape) and (max-height:520px){
+  .app{max-width:none;padding-top:calc(6px + var(--safe-t));padding-bottom:calc(54px + var(--safe-b));padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+  header{margin-bottom:0}h1{font-size:26px}#sub,.outbtn,.howto,.sidetip,#startLbl{display:none}
+  section[data-view=booth].on{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:32px;align-items:center;justify-content:center}
+  section[data-view=booth] .stage,section[data-view=booth] .stage.group{grid-row:1 / span 3;width:calc((100vh - 150px) * 1.33);min-width:0;margin:48px 0 0 60px}
+  section[data-view=booth] .go{margin-top:0;align-self:center}
+  section[data-view=booth] details.set{grid-column:2}
+  .hamwrap{width:54px!important}.catwrap{width:78px}.say,.say2{display:none}
+  .tabs{padding-top:2px;padding-bottom:calc(2px + var(--safe-b))}.tabs svg{display:none}.tabs a{padding:4px 0}
+  .bubble{width:58px;height:58px;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.tailg,.tapme,#curtain,.blob,.printed img,.catwrap.hop svg,.heart{animation:none}.out img.drop{animation:none}.flash.go{animation-duration:.01s}.light.busy{animation:none}}
 </style>
@@ -385,6 +401,7 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
         <span class="presshint" id="pressHint" aria-hidden="true"><svg viewBox="0 0 60 34" fill="none" stroke="#262626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M56 6 C44 2 24 6 8 22 M8 11 L7 23 L19 22"/></svg>press to start!</span>
       </div>
       <p class="howto">eyes at the arrow · wait for green · press red · your strip prints!</p>
+      <p class="sidetip">big group? turn your phone sideways to fit everyone</p>
       <span class="slot hide"><span class="printed" id="printed"></span></span>
     </div>
     <p id="startLbl">4 poses · 3 seconds each</p>
@@ -400,6 +417,7 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
         <div class="row"><span>timer</span><div class="seg" id="timerSeg"><button data-v="3">3 sec</button><button data-v="5">5 sec</button></div></div>
         <label class="field"><span>words on the strip (optional)</span><input id="capSet" maxlength="24" autocomplete="off" placeholder="kat's photobooth"></label>
         <label class="chk"><input type="checkbox" id="muteChk"> sounds (beeps, shutter, meows)</label>
+        <label class="chk"><input type="checkbox" id="micChk"> record our voices in the video (asks for the microphone)</label>
         <label class="chk"><input type="checkbox" id="recChk"> record a video of the session</label>
         <label class="chk"><input type="checkbox" id="flipChk"> flip the final photos (like a regular camera)</label>
         <div class="actions"><button class="btn" id="flipBtn">switch to back camera</button><button class="btn" id="shareBooth2">send this booth to a friend</button></div>
@@ -430,6 +448,7 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
     </div>
     <p class="status" id="locStatus" aria-live="polite"></p>
     <p class="here hide" id="here"></p>
+    <div class="alts hide" id="alts"></div>
     <label class="chk center filmonly hide" id="filmOnlyRow"><input type="checkbox" id="filmOnly"> vintage film booths only</label>
     <div id="results" class="hide">
       <div class="mapbox sk" id="mapbox"><div id="map"></div></div>
@@ -578,7 +597,7 @@ const store = {
 };
 const st = {
   film: store.get('film2', 'classic'), shots: store.get('shots', 4), timer: store.get('timer2', 5), rec: store.get('rec', true),
-  caption: store.get('caption2', CONFIG.caption), group: store.get('group2', true), muted: store.get('muted', false), flipOut: store.get('flipOut', false), stk: store.get('stk3', { stars: true, cat: true, ham: true }), layout: store.get('layout', 'strip'), strip: store.get('stripCol', 'pink'), facing: 'user', stream: null, busy: false,
+  caption: store.get('caption2', CONFIG.caption), mic: store.get('mic', false), group: store.get('group2', true), muted: store.get('muted', false), flipOut: store.get('flipOut', false), stk: store.get('stk3', { stars: true, cat: true, ham: true }), layout: store.get('layout', 'strip'), strip: store.get('stripCol', 'pink'), facing: 'user', stream: null, busy: false,
   frames: null, stripCanvas: null, stripBlob: null, videoBlob: null, rollId: null
 };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -610,23 +629,26 @@ $('#flipChk').addEventListener('change', e => { st.flipOut = e.target.checked; s
 const light = s => { $('#light').className = 'light' + (s ? ' ' + (s === 'go' ? 'lit' : s) : ''); $('#lightTxt').textContent = s === 'go' ? 'ready!' : s === 'busy' ? 'smile!' : 'camera off'; document.querySelector('.go').classList.toggle('busy', s === 'busy'); };
 const setWho = g => { st.group = g; store.set('group2', g); FW = g ? 960 : 720; FH = g ? 720 : 800; document.querySelector('.stage').classList.toggle('group', g); };
 setWho(true);
+$('#micChk').checked = st.mic;
+$('#micChk').addEventListener('change', e => { st.mic = e.target.checked; store.set('mic', st.mic); });
 $('#muteChk').checked = !st.muted;
 $('#muteChk').addEventListener('change', e => { st.muted = !e.target.checked; store.set('muted', st.muted); });
 lbl(); applyFilm();
 
 /* ---------- sound ---------- */
-let ac = null;
+let ac = null, recDest = null, micStream = null;
+const out = n => { n.connect(ac.destination); if (recDest) try { n.connect(recDest); } catch (e) {} };
 const audio = () => { if (st.muted) { ac = null; return; } try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) {} };
 function beep(f = 880, d = .12, v = .12) {
   if (!ac) return; const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
   o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
-  o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d + .02);
+  o.connect(g); out(g); o.start(t); o.stop(t + d + .02);
 }
 function noise(d, freq, v) {
   if (!ac) return; const n = Math.floor(ac.sampleRate * d), buf = ac.createBuffer(1, n, ac.sampleRate), ch = buf.getChannelData(0);
   for (let i = 0; i < n; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / n);
   const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
-  s.buffer = buf; f.type = 'bandpass'; f.frequency.value = freq; g.gain.value = v; s.connect(f).connect(g).connect(ac.destination); s.start();
+  s.buffer = buf; f.type = 'bandpass'; f.frequency.value = freq; g.gain.value = v; s.connect(f).connect(g); out(g); s.start();
 }
 const shutter = () => { noise(.09, 3200, .5); setTimeout(() => noise(.12, 900, .35), 70); };
 const whirr = () => noise(1.6, 220, .25);
@@ -636,18 +658,20 @@ async function startCam() {
   stopCam();
   if (!navigator.mediaDevices?.getUserMedia) { toast('This browser has no camera access. Try making a strip from your photos (in Settings).', 4200); return false; }
   try {
-    st.stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: st.facing, width: { ideal: 1280 }, height: { ideal: 1440 } } });
+    st.stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: st.facing, width: { ideal: 1920 }, height: { ideal: 1080 } } });
+    try { const tr = st.stream.getVideoTracks()[0], cap = tr.getCapabilities?.(); if (cap?.zoom && cap.zoom.min < (tr.getSettings().zoom || 1)) await tr.applyConstraints({ advanced: [{ zoom: cap.zoom.min }] }); } catch (e) {}
     cam.srcObject = st.stream; await cam.play().catch(() => {});
-    applyFilm(); $('#win').classList.add('open'); light(st.busy ? 'busy' : 'go'); return true;
+    applyFilm(); $('#win').classList.add('open'); light(st.busy ? 'busy' : 'go'); camWanted = true; return true;
   } catch (e) {
     toast(e.name === 'NotAllowedError' ? 'Camera permission was declined. Allow it in your browser settings, or make a strip from your photos.' : 'Could not open the camera. You can make a strip from your photos instead.', 4800);
     return false;
   }
 }
+let camWanted = false;
 function stopCam() { st.stream?.getTracks().forEach(t => t.stop()); st.stream = null; light(''); }
 $('#enterBtn').addEventListener('click', () => { audio(); startCam(); });
 $('#flipBtn').addEventListener('click', async () => { if (st.busy) return; st.facing = st.facing === 'user' ? 'environment' : 'user'; $('#flipBtn').textContent = st.facing === 'user' ? 'switch to back camera' : 'switch to front camera'; if (st.stream) await startCam(); else applyFilm(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden && !st.busy) { stopCam(); $('#win').classList.remove('open'); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden && !st.busy) { stopCam(); $('#win').classList.remove('open'); } else if (!document.hidden && camWanted && !st.stream && $('[data-view="booth"]').classList.contains('on') && !$('#intro').classList.contains('on')) startCam(); });
 function crop(src, sw0, sh0, x, dx, dy, w, h, mirror) {
   const r = w / h; let sw = sw0, sh = sh0; if (sw0 / sh0 > r) sw = sh0 * r; else sh = sw0 / r;
   x.save(); if (mirror) { x.translate(dx * 2 + w, 0); x.scale(-1, 1); }
@@ -792,8 +816,11 @@ function startRecorder() {
   if (!st.rec || !window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) return;
   try {
     const c = mk(VW, VH), x = c.getContext('2d'), bg = paperBg(), grain = makeGrain();
-    const mime = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find(t => MediaRecorder.isTypeSupported?.(t)) || '';
-    const mr = new MediaRecorder(c.captureStream(30), mime ? { mimeType: mime, videoBitsPerSecond: 4e6 } : undefined);
+    const vs = c.captureStream(30), tracks = [...vs.getVideoTracks()];
+    if (ac) { try { recDest = ac.createMediaStreamDestination(); if (micStream) ac.createMediaStreamSource(micStream).connect(recDest); tracks.push(...recDest.stream.getAudioTracks()); } catch (e) { recDest = null; } }
+    const hasA = tracks.length > 1;
+    const mime = (hasA ? ['video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'] : ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm']).find(t => MediaRecorder.isTypeSupported?.(t)) || '';
+    const mr = new MediaRecorder(new MediaStream(tracks), mime ? { mimeType: mime, videoBitsPerSecond: 4e6 } : undefined);
     const r = rv = { x, bg, grain, mr, chunks: [], mime, count: '', pose: '', flash: 0, phase: 'shoot', strip: null, t0: 0, on: true };
     mr.ondataavailable = e => e.data.size && r.chunks.push(e.data);
     mr.start(); drawRec();
@@ -847,7 +874,7 @@ async function finishRecorder(strip) {
   rv.strip = strip; rv.phase = 'reveal'; rv.t0 = performance.now();
   await sleep(5800);
   return new Promise(res => {
-    const r = rv; rv = null;
+    const r = rv; rv = null; recDest = null; micStream?.getTracks().forEach(t => t.stop()); micStream = null;
     r.mr.onstop = () => { r.on = false; const type = (r.mr.mimeType || r.mime || 'video/webm').split(';')[0]; res(r.chunks.length ? new Blob(r.chunks, { type }) : null); };
     try { r.mr.stop(); } catch (e) { r.on = false; res(null); }
   });
@@ -862,6 +889,7 @@ async function session() {
   st.busy = true; $('#startBtn').disabled = true; light('busy');
   printed.classList.remove('on', 'ready');
   const frames = [];
+  if (st.rec && st.mic && !st.muted) { try { micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true } }); } catch (e) { micStream = null; toast("couldn't use the microphone, the video will have booth sounds only"); } }
   startRecorder(); await sleep(400);
   for (let i = 0; i < st.shots; i++) {
     const label = 'Pose ' + (i + 1) + ' of ' + st.shots;
@@ -1018,13 +1046,13 @@ $('#shareStrip').addEventListener('click', async () => {
   shareBooth();
 });
 if (CONFIG.instagram) $('#tagme').href = 'https://instagram.com/' + CONFIG.instagram; else $('#tagme').classList.add('hide');
-$('#saveStrip').addEventListener('click', () => saveFile(st.stripBlob, 'kitty-kat-booth-' + stamp() + '.jpg'));
+$('#saveStrip').addEventListener('click', () => saveFile(st.stripBlob, 'kats-photobooth-' + stamp() + '.jpg'));
 $('#saveWall').addEventListener('click', async () => {
   // iOS needs the share to start right after the tap, so build the wallpaper ahead of time where possible
   const b = wallCache.key === st.stripBlob ? wallCache.blob : await wallBlob();
-  saveFile(b, 'kitty-kat-booth-wall-' + stamp() + '.jpg');
+  saveFile(b, 'kats-photobooth-stories-' + stamp() + '.jpg');
 });
-$('#saveVid').addEventListener('click', () => st.videoBlob && saveFile(st.videoBlob, 'kitty-kat-booth-' + stamp() + (st.videoBlob.type.includes('mp4') ? '.mp4' : '.webm')));
+$('#saveVid').addEventListener('click', () => st.videoBlob && saveFile(st.videoBlob, 'kats-photobooth-' + stamp() + (st.videoBlob.type.includes('mp4') ? '.mp4' : '.webm')));
 new MutationObserver(() => { if (sheet.classList.contains('on')) setTimeout(() => wallBlob().catch(() => {}), 1200); }).observe(img, { attributes: true, attributeFilter: ['src'] });
 
 /* ---------- the roll (kept on this device) ---------- */
@@ -1127,10 +1155,17 @@ const GUIDE_BOOTHS = [
 /* several free map servers; ask them all at once and use whichever answers first */
 const OVERPASS = ['https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
 async function overpass(la, lo, r) {
+  const ck = 'ov:' + la.toFixed(2) + ',' + lo.toFixed(2) + ',' + r, hit = store.get(ck, null);
+  if (hit && Date.now() - hit.t < 864e5) return hit.e;
+  const res = await overpassLive(la, lo, r);
+  if (res) { try { store.set(ck, { t: Date.now(), e: res.map(x => ({ lat: x.lat, lon: x.lon, tags: x.tags })) }); } catch (e) {} }
+  return res;
+}
+async function overpassLive(la, lo, r) {
   const km = r / 1000, dLa = km / 111, dLo = km / (111 * Math.max(.2, Math.cos(la * Math.PI / 180)));
   const bb = `${(la - dLa).toFixed(4)},${(lo - dLo).toFixed(4)},${(la + dLa).toFixed(4)},${(lo + dLo).toFixed(4)}`;
   const q = `[out:json][timeout:20];(node["amenity"="photo_booth"](${bb});node["amenity"="vending_machine"]["vending"~"photo"](${bb});node["shop"="photo"]["photo_booth"="yes"](${bb}););out 200;`;
-  const ctls = OVERPASS.map(() => new AbortController()), timer = setTimeout(() => ctls.forEach(c => c.abort()), 22000);
+  const ctls = OVERPASS.map(() => new AbortController()), timer = setTimeout(() => ctls.forEach(c => c.abort()), 14000);
   try {
     const els = await Promise.any(OVERPASS.map(async (u, k) => {
       const res = await fetch(u + '?data=' + encodeURIComponent(q), { signal: ctls[k].signal });
@@ -1147,6 +1182,9 @@ async function findAt(la, lo, place) {
   const bq = 'https://www.google.com/search?q=' + encodeURIComponent('vintage photo booth ' + (place === 'you' ? 'near me' : place) + ' blog'); $('#blogs').href = bq; $('#blogs2').href = bq;
   status('looking for booths around ' + place + '… (a few seconds)');
   let rows = [], radius = 0, mapDown = false;
+  lastFind = { la, lo, place };
+  const quick = mergeBooths([], la, lo, 15);
+  if (quick.length) { allRows = quick; renderFound(); status(quick.length + (quick.length > 1 ? ' booths' : ' booth') + ' near ' + place + ' so far… checking the map for more'); }
   for (const r of [15000, 60000]) {
     radius = r / 1000;
     const el = await overpass(la, lo, r);
@@ -1214,7 +1252,7 @@ function loadLeaflet() {
   if (window.L) return Promise.resolve(true);
   return leafletP || (leafletP = new Promise(res => { const sc = document.createElement('script'); sc.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; sc.onload = () => res(!!window.L); sc.onerror = () => res(false); document.head.append(sc); setTimeout(() => res(!!window.L), 12000); }));
 }
-const meIcon = () => L.divIcon({ className: 'mepin', iconSize: [46, 46], iconAnchor: [23, 23], html: `<svg viewBox="20 8 80 90"><path d="${CAT.head}" fill="#fbfaf5" stroke="#262626" stroke-width="3"/><path d="${CAT.face}" fill="none" stroke="#262626" stroke-width="2.6" stroke-linecap="round"/><circle cx="49" cy="58" r="3.2" fill="#262626"/><circle cx="63" cy="58" r="3.2" fill="#262626"/></svg>` });
+const meIcon = (lab = 'you') => L.divIcon({ className: 'mepin', iconSize: [46, 46], iconAnchor: [23, 23], html: `<b class="melab">${String(lab).replace(/[<>&"]/g, '')}</b><svg viewBox="20 8 80 90"><path d="${CAT.head}" fill="#fbfaf5" stroke="#262626" stroke-width="3"/><path d="${CAT.face}" fill="none" stroke="#262626" stroke-width="2.6" stroke-linecap="round"/><circle cx="49" cy="58" r="3.2" fill="#262626"/><circle cx="63" cy="58" r="3.2" fill="#262626"/></svg>` });
 const pinIcon = (n, sel) => L.divIcon({ className: '', iconSize: [24, 36], iconAnchor: [12, 36], html: `<div class="bpin${sel ? ' sel' : ''}">${n}</div>` });
 async function tryMap(rows, la, lo) {
   const ok = await loadLeaflet();
@@ -1225,7 +1263,7 @@ async function tryMap(rows, la, lo) {
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
   }
   markers.forEach(m => m.remove()); markers = []; meMarker?.remove();
-  meMarker = L.marker([la, lo], { icon: meIcon(), zIndexOffset: 1000, keyboard: false }).addTo(map);
+  meMarker = L.marker([la, lo], { icon: meIcon(lastFind && lastFind.place !== 'you' ? lastFind.place : 'you'), zIndexOffset: 1000, keyboard: false }).addTo(map);
   rows.forEach((r, i) => { const m = L.marker([r.a, r.b], { icon: pinIcon(i + 1, i === 0), title: r.name }).addTo(map); m.on('click', () => pick(i, true)); markers.push(m); });
   map.invalidateSize();
   if (rows.length) map.fitBounds(L.latLngBounds([[la, lo], ...rows.map(r => [r.a, r.b])]).pad(.15), { maxZoom: 16 }); else map.setView([la, lo], 14);
@@ -1258,7 +1296,7 @@ $('#nearBtn').addEventListener('click', () => {
   if (!navigator.geolocation) { status("this browser can't share your location. type a city instead"); return; }
   status('asking where you are… (tap Allow)');
   navigator.geolocation.getCurrentPosition(p => {
-    store.set('lastPlace', null); const { latitude: la, longitude: lo } = p.coords;
+    store.set('lastPlace', null); $('#alts').classList.add('hide'); const { latitude: la, longitude: lo } = p.coords;
     $('#here').classList.add('hide');
     fetch(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=14&lat=${la}&lon=${lo}`).then(r => r.json()).then(j => { const a = j.address || {}, nm = [a.suburb || a.neighbourhood || a.city_district || a.town || a.village, a.city || a.state].filter(Boolean).join(', '); if (nm) { $('#here').textContent = "you're in " + nm; $('#here').classList.remove('hide'); } }).catch(() => {});
     findAt(la, lo, 'you');
@@ -1270,12 +1308,25 @@ $('#cityForm').addEventListener('submit', async e => {
   e.preventDefault(); const q = $('#cityIn').value.trim(); if (!q) { $('#cityIn').focus(); return; }
   $('#cityIn').blur(); status('finding ' + q + '…');
   try {
-    const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(q)), j = await r.json();
+    const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=6&accept-language=en&q=' + encodeURIComponent(q)), j = await r.json();
     if (!j.length) { status("couldn't find \"" + q + '". try another spelling'); return; }
-    const place = j[0].display_name.split(',')[0]; store.set('lastPlace', { q, la: +j[0].lat, lo: +j[0].lon, place });
-    findAt(+j[0].lat, +j[0].lon, place);
+    /* prefer towns, cities and neighbourhoods over shops or streets with the same name */
+    const placeish = x => ['city', 'town', 'village', 'suburb', 'neighbourhood', 'quarter', 'borough', 'city_district', 'municipality', 'administrative'].includes(x.addresstype || x.type);
+    const cands = j.filter(placeish).concat(j.filter(x => !placeish(x))).sort((a, b) => (placeish(b) - placeish(a)) || (b.importance || 0) - (a.importance || 0));
+    const pick0 = cands[0], label = x => { const a = x.address || {}; return [x.name || x.display_name.split(',')[0], a.state || a.county, a.country].filter(Boolean).filter((v, i, arr) => arr.indexOf(v) === i).join(', '); };
+    const others = cands.slice(1).filter(x => km(+x.lat, +x.lon, +pick0.lat, +pick0.lon) > 50).filter((x, i, arr) => arr.findIndex(y => km(+y.lat, +y.lon, +x.lat, +x.lon) < 50) === i).slice(0, 3);
+    showAlts(others.map(x => ({ la: +x.lat, lo: +x.lon, name: x.name || x.display_name.split(',')[0], label: label(x) })), q);
+    const place = pick0.name || pick0.display_name.split(',')[0]; store.set('lastPlace', { q, la: +pick0.lat, lo: +pick0.lon, place });
+    $('#here').textContent = 'showing ' + label(pick0); $('#here').classList.remove('hide');
+    findAt(+pick0.lat, +pick0.lon, place);
   } catch (err) { status("couldn't search right now. check your connection"); }
 });
+function showAlts(list, q) {
+  const box = $('#alts'); box.innerHTML = ''; box.classList.toggle('hide', !list.length);
+  if (!list.length) return;
+  const t = document.createElement('span'); t.textContent = 'did you mean:'; box.append(t);
+  list.forEach(o => { const b = document.createElement('button'); b.textContent = o.label; b.addEventListener('click', () => { box.classList.add('hide'); $('#here').textContent = 'showing ' + o.label; store.set('lastPlace', { q, la: o.la, lo: o.lo, place: o.name }); findAt(o.la, o.lo, o.name); }); box.append(b); });
+}
 const lastPlace = store.get('lastPlace', null);
 if (lastPlace) $('#cityIn').value = lastPlace.q;
 $('#cityIn').addEventListener('focus', e => setTimeout(() => e.target.select(), 0));
@@ -1309,7 +1360,7 @@ function meow() {
   l.frequency.value = 7; lg.gain.value = 14; l.connect(lg).connect(o.frequency);
   f.type = 'lowpass'; f.Q.value = 7; f.frequency.setValueAtTime(900, t); f.frequency.linearRampToValueAtTime(2300, t + .17); f.frequency.linearRampToValueAtTime(650, t + .6);
   g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .05); g.gain.setValueAtTime(.12, t + .4); g.gain.exponentialRampToValueAtTime(.0001, t + .66);
-  o.connect(f).connect(g).connect(ac.destination); o.start(t); l.start(t); o.stop(t + .7); l.stop(t + .7);
+  o.connect(f).connect(g); out(g); o.start(t); l.start(t); o.stop(t + .7); l.stop(t + .7);
 }
 let purrSrc = null;
 function purr(on) {
@@ -1318,7 +1369,7 @@ function purr(on) {
     const n = ac.sampleRate * 2, buf = ac.createBuffer(1, n, ac.sampleRate), ch = buf.getChannelData(0);
     for (let i = 0; i < n; i++) ch[i] = (Math.random() * 2 - 1) * (.55 + .45 * Math.sin(i / ac.sampleRate * 2 * Math.PI * 24));
     const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
-    s.buffer = buf; s.loop = true; f.type = 'lowpass'; f.frequency.value = 160; g.gain.value = .9; s.connect(f).connect(g).connect(ac.destination); s.start(); purrSrc = s;
+    s.buffer = buf; s.loop = true; f.type = 'lowpass'; f.frequency.value = 160; g.gain.value = .9; s.connect(f).connect(g); out(g); s.start(); purrSrc = s;
   } else if (!on && purrSrc) { try { purrSrc.stop(); } catch (e) {} purrSrc = null; }
 }
 function hearts(n = 4) {
@@ -1364,6 +1415,7 @@ function route() {
   document.querySelectorAll('[data-view]').forEach(s => s.classList.toggle('on', s.dataset.view === view));
   document.querySelectorAll('[data-tab]').forEach(a => a.classList.toggle('on', a.dataset.tab === view));
   if (view === 'roll') renderRoll();
+  if (view === 'booth' && camWanted && !st.stream && !document.getElementById('intro').classList.contains('on')) startCam();
   if (view !== 'booth' && !st.busy) { stopCam(); $('#win').classList.remove('open'); }
   if (sheet.classList.contains('on') && !st.busy) closeSheet();
 }

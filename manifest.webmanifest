@@ -1,11 +1,11 @@
 {
   "name": "Kat's Photobooth",
-  "short_name": "Kat Booth",
+  "short_name": "Kat's Photobooth",
   "description": "A vintage photobooth that's always open.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#fbfaf5",
   "theme_color": "#fbfaf5",
   "icons": [
