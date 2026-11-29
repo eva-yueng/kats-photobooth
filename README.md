@@ -3,7 +3,11 @@
 A hand-drawn photobooth for Kat that's always open, on her phone or her computer. The booth is sketched in pencil, and the strips come out like a real booth's, in warm black and white.
 
 ## What it does
-- **Start screen:** the booth from outside, with a red curtain and a little hamster friend next to it. Tap the curtain and it opens, and she's inside. Eva's note shows here the first time (and on her birthday); after that there's a "read Eva's note" link.
+- **Start screen:** the booth from outside, with a red curtain and Eva's friend's drawing standing next to it. Tap the curtain and it opens, and she's inside. Eva's note shows here the first time (and on her birthday); after that there's a "read Eva's note" link.
+- **Just me / group:** a switch above the start button. Group mode takes wider photos and gives 5 seconds per pose so everyone can squeeze in.
+- **Get the app:** on the start screen. On Android/desktop Chrome it installs the booth; on iPhone it shows the 3 Add to Home Screen steps.
+- **Desktop:** camera on the left, controls on the right; the booth finder shows the map beside the list.
+- **Sounds:** can be switched off in settings.
 - **Booth:** a pencil-sketch booth with the real camera inside. The green light means ready, and she presses the red button. Then a 3‑2‑1 countdown, flash and shutter sound for 3 or 4 poses.
 - **Strip look:** 8 border colours (pink, white, black, cream, sky, mint, lilac, butter), stickers she can mix (gold stars, cat, hamster), rounded photos, gold star stickers on the photo corners, little hand-drawn hearts, stars and sparkles on the border, and a handwritten "kat's photobooth ♡" with the date and the cat at the bottom. She can switch colours after taking it.
 - **The strip:** after the last photo, a chrome delivery window appears under a little metal sign ("PHOTOS READY IN 3 sec."), with the blob peeking beside it. The strip develops, then drops down the chute and lands with a clunk. Tap it to take it out.

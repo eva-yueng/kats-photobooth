@@ -31,7 +31,7 @@ PICTURE: the live viewfinder inside a double pencil frame with cat ears.
 COLOUR/TYPE: paper white, pencil ink; booth red for the button, signal green for the light, highlighter yellow for what's selected, pink inside the ears. Gochi Hand everywhere; Special Elite only on the strip.
 LAYOUT: one column: title → drawn booth → steps + button panel; settings folded away; tabs at the bottom.
 */
-:root{--paper:#fbfaf5;--ink:#262626;--pencil:#6b6b6b;--red:#d8402f;--green:#3cbf55;--hi:#ffe066;--pink:#f4a6b8;
+:root{--paper:#fbfaf5;--ink:#262626;--pencil:#6b6b6b;--red:#d8402f;--green:#3cbf55;--hi:#f9cdd8;--pink:#f4a6b8;
 --wob:255px 15px 225px 15px/15px 225px 15px 255px;--wob2:15px 255px 15px 225px/225px 15px 255px 15px;
 --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -53,16 +53,16 @@ h1{margin:0;font-size:clamp(38px,10vw,52px);line-height:1;font-weight:400;displa
 .outbtn{min-height:40px;font-size:18px;color:var(--pencil);text-decoration:underline wavy rgba(38,38,38,.35);text-underline-offset:5px}
 
 /* the drawn booth */
-.stage{position:relative;width:min(66vw,calc(44vh * .9),360px);margin:96px auto 0}
+.stage{position:relative;width:min(66vw,calc(44vh * .9),360px);margin:118px auto 0}
 .frame{padding:14px;background:var(--paper)}
 /* the cat: taps meow, a long press purrs, eyes follow your finger */
 .catwrap{position:absolute;right:-10px;bottom:calc(100% - 3px);width:120px;z-index:7;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
 .catwrap svg{display:block;width:100%;height:auto;overflow:visible}
-.hamwrap{position:absolute;left:-4px;bottom:calc(100% - 4px);z-index:7;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.hamwrap{position:absolute;left:8px;bottom:calc(100% - 7px);z-index:7;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .hamwrap img{display:block;width:100%;height:auto;-webkit-user-drag:none}
-.hamwrap{width:84px}
+.hamwrap{width:90px}
 .dblob img{display:block;width:100%;height:auto}
-.say2{position:absolute;left:calc(100% - 8px);bottom:58px;width:max-content;max-width:150px;padding:4px 12px 2px;background:var(--paper);border:2px solid var(--ink);border-radius:var(--wob);font-size:18px;line-height:1.15;opacity:0;transform:translateY(6px) scale(.9);transform-origin:left bottom;transition:opacity .2s,transform .2s;pointer-events:none}
+.say2{position:absolute;left:calc(100% - 4px);bottom:58px;z-index:9;width:max-content;max-width:150px;padding:4px 12px 2px;background:var(--paper);border:2px solid var(--ink);border-radius:var(--wob);font-size:18px;line-height:1.15;opacity:0;transform:translateY(6px) scale(.9);transform-origin:left bottom;transition:opacity .2s,transform .2s;pointer-events:none}
 .say2.on{opacity:1;transform:none}
 .swatch .seg button{display:inline-flex;align-items:center;gap:6px}
 .swatch .seg button i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ink);display:inline-block}
@@ -74,7 +74,7 @@ h1{margin:0;font-size:clamp(38px,10vw,52px);line-height:1;font-weight:400;displa
 .eye-o{transform-box:fill-box;transform-origin:center;transition:transform .08s}
 .blink .eye-o{transform:scaleY(.12)}
 .happy{display:none}.purr .happy{display:inline}.purr .eye-o{display:none}
-.say{position:absolute;right:calc(100% - 22px);bottom:62px;max-width:200px;width:max-content;padding:4px 12px 2px;background:var(--paper);border:2px solid var(--ink);border-radius:var(--wob);font-size:18px;line-height:1.15;
+.say{position:absolute;right:calc(100% - 30px);bottom:96px;max-width:170px;width:max-content;padding:4px 12px 2px;background:var(--paper);border:2px solid var(--ink);border-radius:var(--wob);font-size:18px;line-height:1.15;
 opacity:0;transform:translateY(6px) scale(.9);transform-origin:right bottom;transition:opacity .2s,transform .2s;pointer-events:none}
 .say::after{content:"";position:absolute;right:16px;bottom:-9px;width:12px;height:12px;background:var(--paper);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(30deg) skewX(-10deg)}
 .say.on{opacity:1;transform:none}
@@ -108,7 +108,7 @@ display:grid;place-content:center;text-align:center;line-height:.95;font-size:19
 .step b{display:block;font-weight:400;font-size:26px;line-height:1;color:var(--ink)}
 .machine{display:grid;justify-items:center;align-content:space-between;gap:10px;padding:12px 6px 14px}
 .light{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);background:#cfcfcf;transition:background .2s,box-shadow .2s}
-.light.go{background:var(--green);box-shadow:0 0 10px 2px rgba(60,191,85,.6)}
+.light.lit{background:var(--green);box-shadow:0 0 10px 2px rgba(60,191,85,.6)}
 .light.busy{background:var(--red);box-shadow:0 0 10px 2px rgba(216,64,47,.5);animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.35}}
 .big{border-radius:50%;border:2px solid var(--ink);background:radial-gradient(circle at 35% 30%,#ff7a68,var(--red) 60%,#a82a1d);box-shadow:3px 3px 0 var(--ink)}
@@ -122,7 +122,10 @@ display:grid;place-content:center;text-align:center;line-height:.95;font-size:19
 @keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(2.5deg)}75%{transform:rotate(-2.5deg)}}
 .machine{padding-bottom:20px}
 #startLbl{text-align:center;margin:4px 0 0;color:var(--pencil);font-size:16px}
-.go{display:grid;justify-items:center;gap:10px;margin-top:30px}
+.go{display:grid;justify-items:center;gap:10px;margin-top:26px}
+.who button{min-height:40px;font-size:18px}
+.stage.group .window{aspect-ratio:4/3}
+.stage.group{width:min(72vw,calc(40vh * 1.33),460px)}
 .lightrow{display:flex;align-items:center;gap:8px;font-size:19px;color:var(--pencil)}
 .gorow{position:relative}
 .big{width:100px;height:100px;font:400 26px/1 "Gochi Hand",cursive;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.35)}
@@ -278,7 +281,7 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
 .radar .pin{cursor:pointer}
 .list{display:grid;gap:12px;margin:0;padding:0;list-style:none}
 .list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:2px solid var(--ink);border-radius:var(--wob2);cursor:pointer}
-.list li.sel{background:linear-gradient(transparent 8%,rgba(255,224,102,.65) 8% 92%,transparent 92%)}
+.list li.sel{background:linear-gradient(transparent 8%,rgba(249,205,216,.85) 8% 92%,transparent 92%)}
 .list .n{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:18px}
 .list b{display:block;font-weight:400;font-size:21px;line-height:1.1}.list small{color:var(--pencil);font-size:16px}
 .list a{color:var(--paper);background:var(--ink);border-radius:var(--wob);padding:8px 12px;text-decoration:none;font-size:17px}
@@ -289,6 +292,7 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
 /* welcome, hint, tabs, toast */
 .modal{position:fixed;inset:0;z-index:70;display:none;place-items:center;padding:24px;background:rgba(251,250,245,.8)}
 .modal.on{display:grid}
+#appModal{z-index:95}
 .modal .card{max-width:400px;background:var(--paper);padding:22px;transform:rotate(-1deg)}
 .modal h3{margin:0 0 6px;font-size:34px;font-weight:400;line-height:1}
 .modal p{margin:0 0 14px;font-size:20px}
@@ -305,6 +309,21 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
 .lightrow .light{flex:none}
 .hide{display:none!important}
 @media(max-width:420px){.eye{width:50px;right:calc(100% + 2px);font-size:14px}.eye svg{width:44px}.bubble{width:66px;height:66px;font-size:16px;left:calc(100% - 22px)}.step{font-size:14px;padding:2px 6px}.lower{grid-template-columns:minmax(0,1fr) 74px}}
+ /* desktop: camera on the left, controls on the right; finder map beside the list */
+@media(min-width:900px){
+  .app{max-width:1080px}
+  section[data-view=booth].on{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:56px;align-items:start}
+  section[data-view=booth] .stage{grid-column:1;grid-row:1 / span 5;width:min(100%,calc(60vh * .9),500px)}
+  section[data-view=booth] .stage.group{width:min(100%,calc(56vh * 1.33),600px)}
+  section[data-view=booth] .go,section[data-view=booth] #startLbl,section[data-view=booth] details.set{grid-column:2}
+  section[data-view=booth] .go{margin-top:120px}
+  #results:not(.hide){display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;align-items:start}
+  #results .mapbox{height:520px;margin:8px 0}
+  #results .list{max-height:540px;overflow:auto;padding:8px 4px}
+  .find,.finder{max-width:640px;margin-inline:auto}
+  .roll{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+  .roll img{height:360px}
+}
 @media(prefers-reduced-motion:reduce){.tailg,.tapme,#curtain,.blob,.printed img,.catwrap.hop svg,.heart{animation:none}.out img.drop{animation:none}.flash.go{animation-duration:.01s}.light.busy{animation:none}}
 </style>
 </head>
@@ -316,7 +335,7 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
     <button class="boothbtn" id="boothBtn" aria-label="Open the curtain and step inside"><svg id="boothSvg" viewBox="-70 0 430 420" aria-hidden="true"></svg></button>
     <p class="tapme">tap the curtain to step inside</p>
     <div class="note sk hide" id="note"><video id="memVid" class="hide" controls playsinline></video><p id="wNote"></p><p class="sig" id="wSig"></p></div>
-    <div class="ilinks"><button id="noteBtn" class="hide">read Eva's note</button><button id="shareBooth">send this booth to a friend</button></div>
+    <div class="ilinks"><button id="noteBtn" class="hide">read Eva's note</button><button id="installBtn">get the app</button><button id="shareBooth">send this booth to a friend</button></div>
   </div>
 </div>
 <div class="app">
@@ -354,6 +373,7 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
     </div>
 
     <div class="go">
+      <div class="seg who" id="whoSeg" role="group" aria-label="Who's in the photo"><button data-v="solo">just me</button><button data-v="group">group</button></div>
       <div class="lightrow"><span class="light" id="light" aria-hidden="true"></span><span id="lightTxt">camera off</span></div>
       <div class="gorow">
         <button class="big" id="startBtn" aria-label="Start the booth">start</button>
@@ -373,6 +393,7 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
         <div class="row"><span>poses</span><div class="seg" id="shotSeg"><button data-v="3">3</button><button data-v="4">4</button></div></div>
         <div class="row"><span>timer</span><div class="seg" id="timerSeg"><button data-v="3">3 sec</button><button data-v="5">5 sec</button></div></div>
         <label class="field"><span>words on the strip (optional)</span><input id="capSet" maxlength="24" autocomplete="off" placeholder="kat's photobooth"></label>
+        <label class="chk"><input type="checkbox" id="muteChk"> sounds (beeps, shutter, meows)</label>
         <label class="chk"><input type="checkbox" id="recChk"> record a video of the session</label>
         <label class="chk"><input type="checkbox" id="flipChk"> flip the final photos (like a regular camera)</label>
         <div class="actions"><button class="btn" id="flipBtn">switch to back camera</button><button class="btn" id="shareBooth2">send this booth to a friend</button></div>
@@ -457,6 +478,11 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
 </div>
 
 
+<div class="modal" id="appModal" role="dialog" aria-modal="true" aria-labelledby="appT"><div class="card sk">
+  <h3 id="appT">put the booth on your phone</h3>
+  <p>1. tap the <b>Share</b> button in Safari (the square with an arrow)<br>2. scroll down and tap <b>Add to Home Screen</b><br>3. tap <b>Add</b>, and the booth gets its own icon, like an app</p>
+  <button class="btn ink" id="appOk">got it</button>
+</div></div>
 <nav class="tabs" aria-label="Sections">
   <a href="#booth" data-tab="booth" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 7.5h17v12.5h-17z"/><circle cx="12" cy="13.5" r="3.6"/><path d="M8 7.5l1.6-3h4.8l1.6 3"/></svg>booth</a>
   <a href="#roll" data-tab="roll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7.5 2h9v20h-9z"/><path d="M9.5 4.5h5v4h-5zM9.5 10.5h5v4h-5z"/></svg>my strips</a>
@@ -528,7 +554,7 @@ function drawCat(x, X, Y, sc, ink, fill, ang = 0) {
   x.fillStyle = ink; [[49, 58], [63, 58]].forEach(([a, c]) => { x.beginPath(); x.arc(a, c, 2.8, 0, 7); x.fill(); });
   x.restore();
 }
-const FW = 720, FH = 800;
+let FW = 720, FH = 800;
 const now = new Date();
 const isBday = now.getMonth() + 1 === CONFIG.birthday.month && now.getDate() === CONFIG.birthday.day;
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -539,7 +565,7 @@ const store = {
 };
 const st = {
   film: store.get('film2', 'classic'), shots: store.get('shots', 4), timer: store.get('timer', 3), rec: store.get('rec', true),
-  caption: store.get('caption2', CONFIG.caption), flipOut: store.get('flipOut', false), stk: store.get('stk3', { stars: true, cat: true, ham: true }), strip: store.get('stripCol', 'pink'), facing: 'user', stream: null, busy: false,
+  caption: store.get('caption2', CONFIG.caption), group: store.get('group', false), muted: store.get('muted', false), flipOut: store.get('flipOut', false), stk: store.get('stk3', { stars: true, cat: true, ham: true }), strip: store.get('stripCol', 'pink'), facing: 'user', stream: null, busy: false,
   frames: null, stripCanvas: null, stripBlob: null, videoBlob: null, rollId: null
 };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -561,19 +587,27 @@ const applyFilm = () => { cam.className = (st.facing === 'user' ? 'mirror ' : ''
 const lbl = () => { $('#startLbl').textContent = st.shots + ' poses · ' + st.timer + ' seconds each'; $('#bubble').innerHTML = '$0<br>=<br>' + st.shots + ' pics'; };
 const setFilm1 = seg($('#filmSeg'), st.film, v => { st.film = v; store.set('film2', v); applyFilm(); });
 seg($('#shotSeg'), st.shots, v => { st.shots = +v; store.set('shots', +v); lbl(); });
-seg($('#timerSeg'), st.timer, v => { st.timer = +v; store.set('timer', +v); lbl(); });
+const timerSet = seg($('#timerSeg'), st.timer, v => { st.timer = +v; store.set('timer', +v); lbl(); });
 $('#recChk').checked = st.rec;
 $('#recChk').addEventListener('change', e => { st.rec = e.target.checked; store.set('rec', st.rec); });
 $('#capSet').value = st.caption;
 $('#capSet').addEventListener('input', e => { st.caption = e.target.value.trim(); store.set('caption2', st.caption); });
 $('#flipChk').checked = st.flipOut;
 $('#flipChk').addEventListener('change', e => { st.flipOut = e.target.checked; store.set('flipOut', st.flipOut); });
-const light = s => { $('#light').className = 'light' + (s ? ' ' + s : ''); $('#lightTxt').textContent = s === 'go' ? 'ready!' : s === 'busy' ? 'smile!' : 'camera off'; document.querySelector('.go').classList.toggle('busy', s === 'busy'); };
+const light = s => { $('#light').className = 'light' + (s ? ' ' + (s === 'go' ? 'lit' : s) : ''); $('#lightTxt').textContent = s === 'go' ? 'ready!' : s === 'busy' ? 'smile!' : 'camera off'; document.querySelector('.go').classList.toggle('busy', s === 'busy'); };
+const setWho = g => { st.group = g; store.set('group', g); FW = g ? 960 : 720; FH = g ? 720 : 800; document.querySelector('.stage').classList.toggle('group', g); };
+const whoSet = seg($('#whoSeg'), st.group ? 'group' : 'solo', v => {
+  setWho(v === 'group');
+  if (v === 'group' && st.timer < 5) { st.timer = 5; store.set('timer', 5); timerSet(5); lbl(); toast('group mode: wider photos and 5 seconds to squeeze in'); }
+});
+setWho(st.group);
+$('#muteChk').checked = !st.muted;
+$('#muteChk').addEventListener('change', e => { st.muted = !e.target.checked; store.set('muted', st.muted); });
 lbl(); applyFilm();
 
 /* ---------- sound ---------- */
 let ac = null;
-const audio = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) {} };
+const audio = () => { if (st.muted) { ac = null; return; } try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) {} };
 function beep(f = 880, d = .12, v = .12) {
   if (!ac) return; const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
   o.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
@@ -664,6 +698,7 @@ function goldStar(x, cx, cy, r, rot) {
   x.fillStyle = 'rgba(255,255,255,.55)'; x.beginPath(); x.arc(-r * .18, -r * .3, r * .12, 0, 7); x.fill(); x.restore();
 }
 async function renderStrip(frames, film) {
+  const FW = frames[0].width, FH = frames[0].height;
   await fontsReady; try { await friendImg.decode(); } catch (e) {}
   const col = STRIPS[st.strip] || STRIPS.pink, n = frames.length, M = 58, G = 34, F = 230;
   const W = FW + 2 * M, H = M + n * FH + (n - 1) * G + F, c = mk(W, H), x = c.getContext('2d');
@@ -732,7 +767,7 @@ function wallpaper(strip) { const W = 1080, H = 1920, c = tiles(W, H, 260), x = 
 const toBlob = (c, type = 'image/jpeg', q = .92) => new Promise(r => c.toBlob(r, type, q));
 
 /* ---------- session video, 9:16 ---------- */
-const VW = 720, VH = 1280, WIN = { x: 100, y: 360, w: 520, h: 578 };
+const VW = 720, VH = 1280; let WIN = { x: 100, y: 360, w: 520, h: 578 };
 let rv = null;
 function paperBg() {
   const c = mk(VW, VH), x = c.getContext('2d'); x.fillStyle = '#fbfaf5'; x.fillRect(0, 0, VW, VH);
@@ -744,6 +779,7 @@ function pencilRect(x, X, Y, W, H) {
 }
 function makeGrain() { const c = mk(256, 256), x = c.getContext('2d'), id = x.createImageData(256, 256); for (let i = 0; i < id.data.length; i += 4) { const v = Math.random() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } x.putImageData(id, 0, 0); return c; }
 function startRecorder() {
+  WIN = st.group ? { x: 50, y: 430, w: 620, h: 465 } : { x: 100, y: 360, w: 520, h: 578 };
   if (!st.rec || !window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) return;
   try {
     const c = mk(VW, VH), x = c.getContext('2d'), bg = paperBg(), grain = makeGrain();
@@ -1285,6 +1321,16 @@ $('#boothBtn').addEventListener('click', enterBooth);
 document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => { location.hash = '#booth'; scrollTo(0, 0); }));
 $('#outBtn').addEventListener('click', () => { if (st.busy) return; stopCam(); $('#win').classList.remove('open'); intro.scrollTop = 0; intro.classList.add('on'); });
 if (/^#(roll|find)$/.test(location.hash)) intro.classList.remove('on');
+let installEvt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+if (standalone) $('#installBtn').classList.add('hide');
+$('#installBtn').addEventListener('click', async () => {
+  if (installEvt) { installEvt.prompt(); try { await installEvt.userChoice; } catch (e) {} installEvt = null; return; }
+  if (isIOS) { $('#appModal').classList.add('on'); return; }
+  toast("open your browser menu and choose 'Install app' or 'Add to Home screen'", 4500);
+});
+$('#appOk').addEventListener('click', () => $('#appModal').classList.remove('on'));
 async function shareBooth() {
   const url = location.href.split('#')[0];
   if (navigator.share) { try { await navigator.share({ title: "Kat's photobooth!", text: 'step inside my little photobooth ♡', url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
