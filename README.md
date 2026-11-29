@@ -1,0 +1,42 @@
+# Kat's Photobooth ✎
+
+A hand-drawn photobooth for Kat that's always open, on her phone or her computer. The booth is sketched in pencil, and the strips come out like a real booth's: thin black border, warm black and white.
+
+## What it does
+- **Booth:** a pencil-sketch booth with the real camera inside. The green light means ready, and she presses the red button. Then a 3‑2‑1 countdown, flash and shutter sound for 3 or 4 poses.
+- **The strip:** it prints out of the slot and develops. It has a thin black border with no text by default, in black & white, sepia or faded colour, and she can switch films afterwards. On Dec 20 it says "HAPPY BIRTHDAY KAT" underneath. Settings has an option to add her own words.
+- **Photos aren't flipped:** they're saved the way she sees them in the preview. There's a setting to flip them.
+- **Session video:** a 9:16 video of the countdown and flashes, ending with the strip printing. It's ready for Instagram Stories.
+- **Wallpaper:** the strip on a mustard tile wall, sized for a phone.
+- **Save to Photos:** on iPhone, "save" opens the share sheet, where she taps *Save Image* or *Save Video*. On a computer, the file downloads.
+- **The cat:** a little doodle cat stands on the booth. Tap it to hear a meow and see hearts. Press and hold for a purr. Its eyes follow her finger, it wags its tail, and it cheers her on during the countdown. Tap it 7 times for a note from Eva. Settings has "put the little cat on my strips".
+- **My roll:** every strip she takes is kept on her device.
+- **Find a booth:** tap "booths near me" or type a city. Booths show up on a hand-drawn radar with her as the cat in the middle, plus a list with walking time and a directions button that opens Maps. It remembers her last search.
+- **No camera?** Settings has "make a strip from your photos".
+- Works offline after the first visit. Nothing is uploaded anywhere.
+
+## 1. Put it online (needs HTTPS for the camera)
+Pick one of these. All are free.
+
+**Netlify Drop (easiest, about 2 minutes).** Go to app.netlify.com/drop, make a free account, and drag this whole folder onto the page. You get a link like `kitty-kat-booth.netlify.app`. You can rename it in Site settings.
+
+**GitHub Pages.** Create a **public** repo (Pages from a private repo needs a paid plan) and upload these files. Then go to Settings → Pages → Deploy from branch → `main` / root. The link will be `yourname.github.io/repo-name`.
+
+**Your own site.** Upload the folder as a subfolder, e.g. `evayueng.com/kat`.
+
+Note: opening `index.html` straight from your computer won't turn on the camera. It has to be served from an `https://` link.
+
+## 2. Put it on Kat's iPhone
+1. Open the link in **Safari**.
+2. Tap **Share** → **Add to Home Screen** → **Add**.
+3. It shows up as "Kat Booth" with its own icon and opens full screen like an app. The first time she presses Start, she taps **Allow** for the camera.
+
+On a computer, Chrome or Edge shows an "Install" icon in the address bar. Otherwise a bookmark works.
+
+## 3. Personalise (optional)
+Open `index.html` and find `CONFIG` near the top of the script:
+- `note`: the welcome message she sees first, and again every Dec 20.
+- `caption`: default words under the photos (empty = clean strip, like a real booth).
+- `memoryVideo`: to show the video you two made in the welcome card, put the file in this folder (e.g. `memory.mp4`) and set `memoryVideo: 'memory.mp4'`. Keep it under ~50 MB.
+
+If you change files after she's installed it, also change the number in `kitty-kat-booth-v3` in `sw.js` (e.g. to `-v4`) so her phone picks up the update.
