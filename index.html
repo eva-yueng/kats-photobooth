@@ -1085,6 +1085,7 @@ $('#cityForm').addEventListener('submit', async e => {
 });
 const lastPlace = store.get('lastPlace', null);
 if (lastPlace) $('#cityIn').value = lastPlace.q;
+$('#cityIn').addEventListener('focus', e => setTimeout(() => e.target.select(), 0));
 let foundOnce = false;
 addEventListener('hashchange', () => { if (location.hash === '#find' && lastPlace && !foundOnce) { foundOnce = true; findAt(lastPlace.la, lastPlace.lo, lastPlace.place); } });
 
