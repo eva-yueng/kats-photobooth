@@ -156,6 +156,32 @@ details.set summary::-webkit-details-marker{display:none}
 .note p{margin:0}.note video{width:100%;border:2px solid var(--ink);margin-bottom:10px;background:#000}
 .ilinks{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:14px}
 .ilinks button{min-height:44px;font-size:19px;text-decoration:underline wavy rgba(38,38,38,.45);text-underline-offset:6px}
+/* delivery window: the strip falls down the chute, like a real booth */
+.deliver{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;overflow-y:auto;
+padding:calc(18px + var(--safe-t)) 20px calc(24px + var(--safe-b));background:radial-gradient(120% 80% at 50% 30%,#7d1a27,#480b14 78%);color:#f3e9dc}
+.deliver.on{display:flex}
+.plaque{position:relative;padding:12px 30px 10px;border-radius:4px;text-align:center;color:#1d1d1d;font:700 clamp(17px,4.6vw,22px)/1.2 "Helvetica Neue",Arial,sans-serif;letter-spacing:.07em;
+background:linear-gradient(160deg,#f6f6f4,#c4c6c9 42%,#f0f0ee 62%,#b3b5b8);box-shadow:0 5px 12px rgba(0,0,0,.45),inset 0 1px 0 #fff}
+.plaque::before{content:"";position:absolute;inset:7px;pointer-events:none;background:
+radial-gradient(circle at 4px 4px,#777b80 2.6px,transparent 3.2px),radial-gradient(circle at calc(100% - 4px) 4px,#777b80 2.6px,transparent 3.2px),
+radial-gradient(circle at 4px calc(100% - 4px),#777b80 2.6px,transparent 3.2px),radial-gradient(circle at calc(100% - 4px) calc(100% - 4px),#777b80 2.6px,transparent 3.2px)}
+.plaque b{display:block}.plaque span{display:block;font-weight:400;letter-spacing:.02em}
+.chute{padding:14px;border-radius:7px;background:linear-gradient(100deg,#8f9296,#f3f3f1 22%,#b2b5b8 46%,#ebebe9 72%,#8a8d91);box-shadow:0 12px 26px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.45)}
+.win2{position:relative;width:min(60vw,calc(50vh * .52),250px);height:min(50vh,480px);overflow:hidden;cursor:pointer;
+background:linear-gradient(90deg,#1f1f1f,#4a4a47 28%,#383836 62%,#1c1c1c);box-shadow:inset 0 0 0 3px #7d8084,inset 8px 0 16px rgba(0,0,0,.7)}
+.bar{position:absolute;left:-4px;right:-4px;top:34%;height:12px;border-radius:6px;z-index:3;background:linear-gradient(#f6f6f4,#9da0a4 55%,#dcdddd);box-shadow:0 3px 6px rgba(0,0,0,.55)}
+.rod{position:absolute;left:24%;top:34%;bottom:0;width:9px;z-index:1;background:linear-gradient(90deg,#8f9296,#f3f3f1,#8f9296)}
+.dstrip{position:absolute;right:9%;bottom:5px;width:48%;z-index:2;transform:translateY(-150%)}
+.dstrip img{display:block;width:100%;height:auto;box-shadow:2px 5px 10px rgba(0,0,0,.55)}
+.dstrip.fall{animation:fall 1.15s forwards}
+.dstrip.fall img{animation:dev 4.5s .4s ease-out both}
+@keyframes fall{0%{transform:translateY(-150%);animation-timing-function:cubic-bezier(.55,0,1,.55)}70%{transform:translateY(0);animation-timing-function:ease-out}
+82%{transform:translateY(-5%) rotate(-1deg);animation-timing-function:ease-in}100%{transform:translateY(0) rotate(-1.6deg)}}
+.glass{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.16) 0 16%,transparent 28% 60%,rgba(255,255,255,.09) 68%,transparent 78%)}
+.dlabel{margin:0;font-size:22px;min-height:1.3em;text-align:center}
+.deliver .btn{background:#f3e9dc;color:#2b1a1d;border-color:#f3e9dc;box-shadow:none}
+.deliver .btn.ghost2{background:transparent;color:#f3e9dc;border-color:rgba(243,233,220,.6)}
+@media(prefers-reduced-motion:reduce){.dstrip.fall{animation:none;transform:none}}
 /* result */
 .sheet{position:fixed;inset:0;z-index:50;display:none;overflow-y:auto;background:inherit;padding:calc(16px + var(--safe-t)) 18px calc(28px + var(--safe-b))}
 .sheet.on{display:block}
@@ -319,6 +345,14 @@ details.set summary::-webkit-details-marker{display:none}
     </div>
     <p class="tiny center">booth spots come from OpenStreetMap, mapped by volunteers, so a few may be missing</p>
   </section>
+</div>
+
+<!-- DELIVERY WINDOW -->
+<div class="deliver" id="deliver" role="dialog" aria-modal="true" aria-label="Your strip is coming out">
+  <div class="plaque"><b>PHOTOS</b><b>READY IN</b><span>min. 4&frac12;</span></div>
+  <div class="chute"><div class="win2" id="win2" role="button" tabindex="0" aria-label="Take your strip out"><div class="rod"></div><div class="dstrip" id="dstrip"><img id="dimg" alt="your new strip"></div><div class="bar"></div><div class="glass"></div></div></div>
+  <p class="dlabel" id="dlabel">developing…</p>
+  <div class="actions"><button class="btn" id="takeOut" disabled>take it out</button><button class="btn ghost2" id="dAgain">take another</button></div>
 </div>
 
 <!-- RESULT -->
@@ -611,15 +645,25 @@ function drawRec() {
     x.fillStyle = '#262626'; x.font = hand(44); x.fillText(rv.pose, VW / 2, WIN.y + WIN.h + 95);
     drawCat(x, WIN.x + WIN.w - 175, WIN.y - 20 - 130 * 1.1, 1.1, '#262626', '#fbfaf5', wag);
   } else {
-    const el = (performance.now() - rv.t0) / 1000, s = rv.strip, sh = 900, sw = s.width * sh / s.height, sx = (VW - sw) / 2, top = 250;
-    x.fillStyle = '#1c1c1c'; x.strokeStyle = '#262626'; x.lineWidth = 3; x.beginPath(); x.rect(VW / 2 - 160, top - 12, 320, 24); x.fill(); x.stroke();
-    const k = Math.min(1, el / 2.2), y = top - sh + sh * (1 - Math.pow(1 - k, 2));
-    x.save(); x.beginPath(); x.rect(0, top + 12, VW, VH); x.clip();
-    x.drawImage(s, sx, y, sw, sh);
-    const dev = Math.min(1, Math.max(0, (el - 1) / 2.4)); if (dev < 1) { x.globalAlpha = (1 - dev) * .8; x.fillStyle = '#efece4'; x.fillRect(sx, y, sw, sh); x.globalAlpha = 1; }
+    const el = (performance.now() - rv.t0) / 1000, s = rv.strip;
+    const g = x.createRadialGradient(VW / 2, 380, 100, VW / 2, 640, 900); g.addColorStop(0, '#7d1a27'); g.addColorStop(1, '#480b14'); x.fillStyle = g; x.fillRect(0, 0, VW, VH);
+    const metal = (X, Y, W, H, dir) => { const m = x.createLinearGradient(X, Y, dir ? X + W : X + W * .3, dir ? Y : Y + H); m.addColorStop(0, '#8f9296'); m.addColorStop(.22, '#f3f3f1'); m.addColorStop(.46, '#b2b5b8'); m.addColorStop(.72, '#ebebe9'); m.addColorStop(1, '#8a8d91'); return m; };
+    x.fillStyle = metal(200, 90, 320, 150, 0); x.fillRect(200, 90, 320, 150);
+    x.fillStyle = '#777b80'; [[212, 102], [508, 102], [212, 228], [508, 228]].forEach(([a, b]) => { x.beginPath(); x.arc(a, b, 5, 0, 7); x.fill(); });
+    x.fillStyle = '#1d1d1d'; x.textAlign = 'center'; x.font = '700 34px Helvetica Neue, Arial, sans-serif'; x.fillText('PHOTOS', VW / 2, 142); x.fillText('READY IN', VW / 2, 184); x.font = '30px Helvetica Neue, Arial, sans-serif'; x.fillText('min. 4½', VW / 2, 222);
+    const WX = 218, WY = 318, WW = 284, WH = 724;
+    x.fillStyle = metal(200, 300, 320, 760, 1); x.fillRect(200, 300, 320, 760);
+    const ig = x.createLinearGradient(WX, 0, WX + WW, 0); ig.addColorStop(0, '#1f1f1f'); ig.addColorStop(.28, '#4a4a47'); ig.addColorStop(.62, '#383836'); ig.addColorStop(1, '#1c1c1c'); x.fillStyle = ig; x.fillRect(WX, WY, WW, WH);
+    x.save(); x.beginPath(); x.rect(WX, WY, WW, WH); x.clip();
+    const barY = WY + WH * .34; x.fillStyle = metal(WX + WW * .24, barY, 9, WH, 1); x.fillRect(WX + WW * .24, barY, 9, WH);
+    const sw = WW * .48, sh = s.height * sw / s.width, sx = WX + WW * .91 - sw, fy = WY + WH - 6 - sh, start = WY - sh * 1.05;
+    const k = Math.min(1, Math.max(0, (el - 1.1) / .8)), y = start + (fy - start) * k * k, land = el - 1.9, bounce = land > 0 && land < .35 ? -Math.sin(land / .35 * Math.PI) * 18 : 0;
+    x.drawImage(s, sx, y + bounce, sw, sh);
+    const dev = Math.min(1, Math.max(0, (el - 1.4) / 2.2)); if (dev < 1) { x.globalAlpha = (1 - dev) * .8; x.fillStyle = '#efece4'; x.fillRect(sx, y + bounce, sw, sh); x.globalAlpha = 1; }
+    x.fillStyle = metal(WX - 4, barY, WW + 8, 14, 0); x.fillRect(WX - 4, barY, WW + 8, 14);
+    const gl = x.createLinearGradient(WX, WY, WX + WW, WY + WH * .4); gl.addColorStop(0, 'rgba(255,255,255,.16)'); gl.addColorStop(.2, 'rgba(255,255,255,0)'); x.fillStyle = gl; x.fillRect(WX, WY, WW, WH);
     x.restore();
-    drawCat(x, VW - 200, top + sh - 70, .95, '#262626', '#fbfaf5', wag);
-    if (el > 2.6) { x.globalAlpha = Math.min(1, (el - 2.6) / .6); x.fillStyle = '#262626'; x.font = hand(46); x.fillText('printed for ' + CONFIG.name + ' ♡', VW / 2 - 60, top + sh + 80); x.globalAlpha = 1; }
+    if (el > 2.4) { x.globalAlpha = Math.min(1, (el - 2.4) / .6); x.fillStyle = '#f3e9dc'; x.font = hand(50); x.fillText('printed for ' + CONFIG.name + ' ♡', VW / 2, 1150); x.globalAlpha = 1; }
   }
   requestAnimationFrame(drawRec);
 }
@@ -691,16 +735,20 @@ function openSheet() {
 /* the strip slides out of the booth's slot; tap it to open */
 const printed = $('#printed');
 function printToSlot() {
-  if (printed.dataset.url) URL.revokeObjectURL(printed.dataset.url);
-  const u = URL.createObjectURL(st.stripBlob), im = new Image(); printed.dataset.url = u; im.src = u; im.alt = 'your new strip';
-  printed.innerHTML = ''; printed.append(im); printed.classList.remove('ready'); printed.classList.add('on');
-  whirr(); setTimeout(whirr, 1500);
-  $('.machine').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  catSay('printing… wait by the slot!', 3400);
-  setTimeout(() => { printed.classList.add('ready'); catSay('ready! tap your strip ↓', 5000); }, 3600);
+  const d = $('#deliver'), ds = $('#dstrip'), di = $('#dimg');
+  if (di.dataset.url) URL.revokeObjectURL(di.dataset.url);
+  const u = URL.createObjectURL(st.stripBlob); di.dataset.url = u; di.src = u;
+  ds.classList.remove('fall'); $('#takeOut').disabled = true; $('#dlabel').textContent = 'developing…';
+  d.classList.add('on'); document.body.style.overflow = 'hidden';
+  whirr(); setTimeout(whirr, 1300);
+  setTimeout(() => { void ds.offsetWidth; ds.classList.add('fall'); $('#dlabel').textContent = 'here it comes…'; }, 1900);
+  setTimeout(() => { noise(.14, 170, .7); noise(.05, 2400, .25); }, 1900 + 800);
+  setTimeout(() => { $('#dlabel').textContent = isBday ? 'happy birthday, ' + CONFIG.name + '! tap your strip' : 'ready! tap your strip'; $('#takeOut').disabled = false; }, 1900 + 1300);
 }
-printed.addEventListener('click', () => { if (printed.classList.contains('on')) { printed.classList.remove('ready'); openSheet(); } });
-printed.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); printed.click(); } });
+function takeOut() { if ($('#takeOut').disabled) return; $('#deliver').classList.remove('on'); openSheet(); }
+$('#win2').addEventListener('click', takeOut); $('#takeOut').addEventListener('click', takeOut);
+$('#win2').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); takeOut(); } });
+$('#dAgain').addEventListener('click', () => { if (st.busy) return; $('#deliver').classList.remove('on'); document.body.style.overflow = ''; });
 function setImg(blob, animate) {
   if (img.dataset.url) URL.revokeObjectURL(img.dataset.url);
   const u = URL.createObjectURL(blob); img.dataset.url = u; img.src = u;

@@ -1,12 +1,12 @@
 # Kat's Photobooth ✎
 
-A hand-drawn photobooth for Kat that's always open, on her phone or her computer. The booth is sketched in pencil, and the strips come out like a real booth's: thin black border, warm black and white.
+A hand-drawn photobooth for Kat that's always open, on her phone or her computer. The booth is sketched in pencil, and the strips come out like a real booth's, in warm black and white.
 
 ## What it does
 - **Start screen:** the booth from outside, with a red curtain and a little blob friend peeking around the side. Tap the curtain and it opens, and she's inside. Eva's note shows here the first time (and on her birthday); after that there's a "read Eva's note" link.
 - **Booth:** a pencil-sketch booth with the real camera inside. The green light means ready, and she presses the red button. Then a 3‑2‑1 countdown, flash and shutter sound for 3 or 4 poses.
 - **Strip look:** baby pink (default), cream or black border, rounded photos, little hand-drawn hearts, stars and sparkles on the border, and a handwritten "kat's photobooth ♡" with the date and the cat at the bottom. She can switch colours after taking it.
-- **The strip:** after the last photo it slides out of the booth's slot and develops, right on the page. Tap it to open it big. It has a thin black border with no text by default, in black & white, sepia or faded colour, and she can switch films afterwards. On Dec 20 it says "HAPPY BIRTHDAY KAT" underneath. Settings has an option to add her own words.
+- **The strip:** after the last photo, the screen turns into the booth's maroon wall with a chrome delivery window and a little metal sign ("PHOTOS READY IN min. 4½"). The strip develops, then drops down the chute and lands with a clunk. Tap it to take it out.
 - **Photos aren't flipped:** they're saved the way she sees them in the preview. There's a setting to flip them.
 - **Session video:** a 9:16 video of the countdown and flashes, ending with the strip printing. It's ready for Instagram Stories.
 - **Save for stories:** the strip on a mustard tile wall, sized for Instagram Stories or a lock screen.
