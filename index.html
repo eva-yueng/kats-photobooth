@@ -215,7 +215,9 @@ background:linear-gradient(90deg,#1f1f1f,#4a4a47 28%,#383836 62%,#1c1c1c);box-sh
 .res{max-width:760px;margin:0 auto;display:grid;gap:22px;justify-items:center;padding-top:8px}
 .resmain{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;width:100%;align-items:stretch}
 .out{display:grid;place-items:center}
-.out img{display:block;height:min(64vh,760px);width:auto;max-width:40vw;object-fit:contain;filter:drop-shadow(4px 8px 10px rgba(0,0,0,.28))}
+.out img{display:block;height:min(64vh,760px);width:auto;max-width:min(40vw,100%);object-fit:contain;filter:drop-shadow(4px 8px 10px rgba(0,0,0,.28))}
+.resmain.wide{grid-template-columns:1fr}.resmain.wide .tagme{display:none!important}.resmain.wide .ycap{order:-1;justify-self:center;padding-top:0}.resmain.wide .ycap svg{display:none}
+.resmain.wide .out img{height:auto;width:min(92vw,620px);max-width:none}
 .out img.pop{animation:pop .4s ease-out both}
 .ycap{align-self:start;padding-top:2vh;font-size:clamp(21px,5.6vw,48px);line-height:.95;transform:rotate(-4deg)}
 .ycap span{display:block;max-width:6em}
@@ -293,6 +295,7 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
 .modal{position:fixed;inset:0;z-index:70;display:none;place-items:center;padding:24px;background:rgba(251,250,245,.8)}
 .modal.on{display:grid}
 #appModal{z-index:95}
+.steps2{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:12px}.steps2 li{display:flex;align-items:center;gap:12px;font-size:19px;line-height:1.15}.steps2 svg,.steps2 img{flex:none;width:34px;height:34px}
 .modal .card{max-width:400px;background:var(--paper);padding:22px;transform:rotate(-1deg)}
 .modal h3{margin:0 0 6px;font-size:34px;font-weight:400;line-height:1}
 .modal p{margin:0 0 14px;font-size:20px}
@@ -373,7 +376,7 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
     </div>
 
     <div class="go">
-      <div class="seg who" id="whoSeg" role="group" aria-label="Who's in the photo"><button data-v="solo">just me</button><button data-v="group">group</button></div>
+      <div class="seg who" id="whoSeg" role="group" aria-label="Who's in the photo"><button data-v="group">group</button><button data-v="solo">just me</button></div>
       <div class="lightrow"><span class="light" id="light" aria-hidden="true"></span><span id="lightTxt">camera off</span></div>
       <div class="gorow">
         <button class="big" id="startBtn" aria-label="Start the booth">start</button>
@@ -390,6 +393,7 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
         <div class="row swatch"><span>strip colour</span><div class="seg" id="colSeg"><button data-v="pink"><i style="background:#f7cfd8"></i>pink</button><button data-v="white"><i style="background:#ffffff"></i>white</button><button data-v="black"><i style="background:#161412"></i>black</button><button data-v="cream"><i style="background:#f4efe4"></i>cream</button><button data-v="sky"><i style="background:#cfe1f3"></i>sky</button><button data-v="mint"><i style="background:#d3ecd9"></i>mint</button><button data-v="lilac"><i style="background:#e2d5f3"></i>lilac</button><button data-v="butter"><i style="background:#f9e9a6"></i>butter</button></div></div>
         <div class="row"><span>stickers on the strip (tap to mix)</span><div class="seg" id="stkSeg"><button data-v="stars">gold stars</button><button data-v="cat">cat</button><button data-v="ham">hamster</button></div></div>
         <div class="row"><span>film</span><div class="seg" id="filmSeg"><button data-v="classic">black &amp; white</button><button data-v="sepia">sepia</button><button data-v="colour">faded colour</button></div></div>
+        <div class="row"><span>layout</span><div class="seg" id="laySeg"><button data-v="strip">strip</button><button data-v="grid">2 × 2 grid (4 poses)</button></div></div>
         <div class="row"><span>poses</span><div class="seg" id="shotSeg"><button data-v="3">3</button><button data-v="4">4</button></div></div>
         <div class="row"><span>timer</span><div class="seg" id="timerSeg"><button data-v="3">3 sec</button><button data-v="5">5 sec</button></div></div>
         <label class="field"><span>words on the strip (optional)</span><input id="capSet" maxlength="24" autocomplete="off" placeholder="kat's photobooth"></label>
@@ -470,6 +474,7 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
     <div class="look sk hide" id="look">
       <div class="row redev swatch"><span>strip colour</span><div class="seg" id="colSeg2"><button data-v="pink"><i style="background:#f7cfd8"></i>pink</button><button data-v="white"><i style="background:#ffffff"></i>white</button><button data-v="black"><i style="background:#161412"></i>black</button><button data-v="cream"><i style="background:#f4efe4"></i>cream</button><button data-v="sky"><i style="background:#cfe1f3"></i>sky</button><button data-v="mint"><i style="background:#d3ecd9"></i>mint</button><button data-v="lilac"><i style="background:#e2d5f3"></i>lilac</button><button data-v="butter"><i style="background:#f9e9a6"></i>butter</button></div></div>
       <div class="row redev2"><span>stickers (tap to mix)</span><div class="seg" id="stkSeg2"><button data-v="stars">gold stars</button><button data-v="cat">cat</button><button data-v="ham">hamster</button></div></div>
+      <div class="row redev3"><span>layout</span><div class="seg" id="laySeg2"><button data-v="strip">strip</button><button data-v="grid">2 × 2 grid</button></div></div>
       <div class="row" id="redev"><span>film</span><div class="seg" id="filmSeg2"><button data-v="classic">b&amp;w</button><button data-v="sepia">sepia</button><button data-v="colour">colour</button></div></div>
       <video id="vidPrev" controls playsinline class="hide"></video>
       <p class="note">on iPhone, download opens the share sheet: tap Save Image to put it in Photos</p>
@@ -479,8 +484,13 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
 
 
 <div class="modal" id="appModal" role="dialog" aria-modal="true" aria-labelledby="appT"><div class="card sk">
-  <h3 id="appT">put the booth on your phone</h3>
-  <p>1. tap the <b>Share</b> button in Safari (the square with an arrow)<br>2. scroll down and tap <b>Add to Home Screen</b><br>3. tap <b>Add</b>, and the booth gets its own icon, like an app</p>
+  <h3 id="appT">keep the booth on your phone</h3>
+  <p class="tiny" style="margin:0 0 12px">it'll get its own icon and open like an app, no app store needed</p>
+  <ol class="steps2">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M5 11v9h14v-9"/></svg><span>tap <b>Share</b> at the bottom of Safari</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span>scroll down, tap <b>Add to Home Screen</b></span></li>
+    <li><img src="icon-180.png" alt="" width="34" height="34" style="border-radius:8px;border:1.5px solid #262626"><span>tap <b>Add</b>, and the booth is on your home screen</span></li>
+  </ol>
   <button class="btn ink" id="appOk">got it</button>
 </div></div>
 <nav class="tabs" aria-label="Sections">
@@ -564,8 +574,8 @@ const store = {
   set(k, v) { try { localStorage.setItem('kb-' + k, JSON.stringify(v)); } catch (e) {} }
 };
 const st = {
-  film: store.get('film2', 'classic'), shots: store.get('shots', 4), timer: store.get('timer', 3), rec: store.get('rec', true),
-  caption: store.get('caption2', CONFIG.caption), group: store.get('group', false), muted: store.get('muted', false), flipOut: store.get('flipOut', false), stk: store.get('stk3', { stars: true, cat: true, ham: true }), strip: store.get('stripCol', 'pink'), facing: 'user', stream: null, busy: false,
+  film: store.get('film2', 'classic'), shots: store.get('shots', 4), timer: store.get('timer2', 5), rec: store.get('rec', true),
+  caption: store.get('caption2', CONFIG.caption), group: store.get('group2', true), muted: store.get('muted', false), flipOut: store.get('flipOut', false), stk: store.get('stk3', { stars: true, cat: true, ham: true }), layout: store.get('layout', 'strip'), strip: store.get('stripCol', 'pink'), facing: 'user', stream: null, busy: false,
   frames: null, stripCanvas: null, stripBlob: null, videoBlob: null, rollId: null
 };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -586,8 +596,8 @@ const cam = $('#cam');
 const applyFilm = () => { cam.className = (st.facing === 'user' ? 'mirror ' : '') + 'f-' + st.film; };
 const lbl = () => { $('#startLbl').textContent = st.shots + ' poses · ' + st.timer + ' seconds each'; $('#bubble').innerHTML = '$0<br>=<br>' + st.shots + ' pics'; };
 const setFilm1 = seg($('#filmSeg'), st.film, v => { st.film = v; store.set('film2', v); applyFilm(); });
-seg($('#shotSeg'), st.shots, v => { st.shots = +v; store.set('shots', +v); lbl(); });
-const timerSet = seg($('#timerSeg'), st.timer, v => { st.timer = +v; store.set('timer', +v); lbl(); });
+const shotSet = seg($('#shotSeg'), st.shots, v => { st.shots = +v; store.set('shots', +v); lbl(); });
+const timerSet = seg($('#timerSeg'), st.timer, v => { st.timer = +v; store.set('timer2', +v); lbl(); });
 $('#recChk').checked = st.rec;
 $('#recChk').addEventListener('change', e => { st.rec = e.target.checked; store.set('rec', st.rec); });
 $('#capSet').value = st.caption;
@@ -595,10 +605,10 @@ $('#capSet').addEventListener('input', e => { st.caption = e.target.value.trim()
 $('#flipChk').checked = st.flipOut;
 $('#flipChk').addEventListener('change', e => { st.flipOut = e.target.checked; store.set('flipOut', st.flipOut); });
 const light = s => { $('#light').className = 'light' + (s ? ' ' + (s === 'go' ? 'lit' : s) : ''); $('#lightTxt').textContent = s === 'go' ? 'ready!' : s === 'busy' ? 'smile!' : 'camera off'; document.querySelector('.go').classList.toggle('busy', s === 'busy'); };
-const setWho = g => { st.group = g; store.set('group', g); FW = g ? 960 : 720; FH = g ? 720 : 800; document.querySelector('.stage').classList.toggle('group', g); };
+const setWho = g => { st.group = g; store.set('group2', g); FW = g ? 960 : 720; FH = g ? 720 : 800; document.querySelector('.stage').classList.toggle('group', g); };
 const whoSet = seg($('#whoSeg'), st.group ? 'group' : 'solo', v => {
   setWho(v === 'group');
-  if (v === 'group' && st.timer < 5) { st.timer = 5; store.set('timer', 5); timerSet(5); lbl(); toast('group mode: wider photos and 5 seconds to squeeze in'); }
+  if (v === 'group' && st.timer < 5) { st.timer = 5; store.set('timer2', 5); timerSet(5); lbl(); toast('group mode: wider photos and 5 seconds to squeeze in'); }
 });
 setWho(st.group);
 $('#muteChk').checked = !st.muted;
@@ -701,28 +711,28 @@ async function renderStrip(frames, film) {
   const FW = frames[0].width, FH = frames[0].height;
   await fontsReady; try { await friendImg.decode(); } catch (e) {}
   const col = STRIPS[st.strip] || STRIPS.pink, n = frames.length, M = 58, G = 34, F = 230;
-  const W = FW + 2 * M, H = M + n * FH + (n - 1) * G + F, c = mk(W, H), x = c.getContext('2d');
+  /* layout: classic strip (one column) or a 2 x 2 grid card for 4 photos */
+  const grid = st.layout === 'grid' && n === 4, cols = grid ? 2 : 1, rows = Math.ceil(n / cols);
+  const W = cols * FW + (cols - 1) * G + 2 * M, H = M + rows * FH + (rows - 1) * G + F, c = mk(W, H), x = c.getContext('2d');
+  const rects = frames.map((f, i) => [M + (i % cols) * (FW + G), M + Math.floor(i / cols) * (FH + G)]);
   x.fillStyle = col.bg; x.fillRect(0, 0, W, H);
   for (let i = 0; i < 1400; i++) { x.fillStyle = st.strip === 'black' ? `rgba(255,248,235,${Math.random() * .07})` : `rgba(80,40,40,${Math.random() * .05})`; x.fillRect(Math.random() * W, Math.random() * H, 1.5, 1.5); }
-  frames.forEach((f, i) => {
-    const y = M + i * (FH + G);
-    x.save(); rr(x, M, y, FW, FH, 16); x.clip(); x.drawImage(develop(f, film), M, y); x.restore();
-  });
+  frames.forEach((f, i) => { const [fx, fy0] = rects[i]; x.save(); rr(x, fx, fy0, FW, FH, 16); x.clip(); x.drawImage(develop(f, film), fx, fy0); x.restore(); });
   /* tiny doodles on the border: same spots every time for the same number of photos */
-  let seed = n * 97; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < n; i++) {
-    const y = M + i * (FH + G);
-    doodle(x, Math.floor(rnd() * 4), i % 2 ? W - M / 2 : M / 2, y + 90 + rnd() * (FH - 180), 40, col.dood);
-    doodle(x, Math.floor(rnd() * 4), i % 2 ? M / 2 : W - M / 2, y + 90 + rnd() * (FH - 180), 34, col.dood);
-    if (i < n - 1) doodle(x, i % 3, M + 80 + rnd() * (FW - 160), y + FH + G / 2, 28, col.dood);
-  }
+  let seed = n * 97 + (grid ? 7 : 0); const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  rects.forEach(([fx, fy0], i) => {
+    const left = fx - M / 2 < W / 2 && (i % cols === 0), sideX = left ? fx - M / 2 : fx + FW + M / 2;
+    if (i % cols === 0 || i % cols === cols - 1) doodle(x, Math.floor(rnd() * 4), i % cols === 0 ? M / 2 : W - M / 2, fy0 + 90 + rnd() * (FH - 180), 40, col.dood);
+    if (cols === 1) doodle(x, Math.floor(rnd() * 4), i % 2 ? M / 2 : W - M / 2, fy0 + 90 + rnd() * (FH - 180), 34, col.dood);
+    if (Math.floor(i / cols) < rows - 1) doodle(x, i % 3, fx + 80 + rnd() * (FW - 160), fy0 + FH + G / 2, 28, col.dood);
+  });
   /* gold star stickers on the photo corners */
   for (let i = 0; i < n && st.stk.stars; i++) {
-    const y = M + i * (FH + G), corners = [[M + 44, y + 44], [M + FW - 44, y + 44], [M + 44, y + FH - 44], [M + FW - 44, y + FH - 44]];
-    const a = corners[Math.floor(rnd() * 4)], b = corners[(corners.indexOf(a) + 1 + Math.floor(rnd() * 3)) % 4];
+    const [fx, y] = rects[i], corners = [[fx + 44, y + 44], [fx + FW - 44, y + 44], [fx + 44, y + FH - 44], [fx + FW - 44, y + FH - 44]];
+    const a = corners[Math.floor(rnd() * 4)], b = corners[(corners.indexOf(a) + 1 + Math.floor(rnd() * 3)) % 4], cx0 = fx + FW / 2;
     goldStar(x, a[0] + (rnd() - .5) * 20, a[1] + (rnd() - .5) * 20, 48 + rnd() * 16, rnd() - .5);
-    goldStar(x, a[0] + (a[0] < W / 2 ? 72 : -72), a[1] + (a[1] < y + FH / 2 ? 46 : -46), 26 + rnd() * 8, rnd() - .5);
-    goldStar(x, a[0] + (a[0] < W / 2 ? 18 : -18), a[1] + (a[1] < y + FH / 2 ? 84 : -84), 18 + rnd() * 6, rnd() - .5);
+    goldStar(x, a[0] + (a[0] < cx0 ? 72 : -72), a[1] + (a[1] < y + FH / 2 ? 46 : -46), 26 + rnd() * 8, rnd() - .5);
+    goldStar(x, a[0] + (a[0] < cx0 ? 18 : -18), a[1] + (a[1] < y + FH / 2 ? 84 : -84), 18 + rnd() * 6, rnd() - .5);
     if (rnd() > .35) goldStar(x, b[0], b[1], 36 + rnd() * 10, rnd() - .5);
   }
   /* bottom: handwritten title + date (+ the cat) */
@@ -861,7 +871,7 @@ async function session() {
     for (let n = st.timer; n > 0; n--) { $('#count').textContent = n; if (rv) rv.count = String(n); beep(n === 1 ? 1180 : 880); await sleep(1000); }
     $('#count').textContent = ''; if (rv) { rv.count = ''; rv.flash = 1; }
     flashEl.classList.remove('go'); void flashEl.offsetWidth; flashEl.classList.add('go'); shutter();
-    frames.push(grab());
+    frames.push(grab()); try { navigator.vibrate?.(40); } catch (e) {}
     await sleep(i < st.shots - 1 ? 900 : 300);
   }
   $('#pose').style.display = 'none'; if (rv) rv.pose = 'Developing…';
@@ -894,7 +904,7 @@ async function showStrip(frames, fresh, open = true) {
 }
 function openSheet() {
   $('#sheetTitle').textContent = isBday ? 'happy birthday, ' + CONFIG.name + '!' : 'your photostrip!';
-  $('#redev').classList.toggle('hide', !st.frames); document.querySelector('.redev').classList.toggle('hide', !st.frames); document.querySelector('.redev2').classList.toggle('hide', !st.frames); if (st.frames) syncStk(); if (st.frames) col2Set(st.strip); $('#lookBtn').classList.toggle('hide', !st.frames); $('#lookBtn').previousElementSibling.classList.toggle('hide', !st.frames); $('#look').classList.add('hide'); $('.delwrap').classList.add('hide'); $('#lookBtn').setAttribute('aria-expanded', 'false'); $('#delBtn').classList.add('hide'); 
+  $('#redev').classList.toggle('hide', !st.frames); document.querySelector('.redev').classList.toggle('hide', !st.frames); document.querySelector('.redev2').classList.toggle('hide', !st.frames); document.querySelector('.redev3').classList.toggle('hide', !st.frames || st.frames.length !== 4); if (st.frames) lay2Set(st.layout); if (st.frames) syncStk(); if (st.frames) col2Set(st.strip); $('#lookBtn').classList.toggle('hide', !st.frames); $('#lookBtn').previousElementSibling.classList.toggle('hide', !st.frames); $('#look').classList.add('hide'); $('.delwrap').classList.add('hide'); $('#lookBtn').setAttribute('aria-expanded', 'false'); $('#delBtn').classList.add('hide'); 
   if (st.frames) film2Set(st.film); showVideo();
   img.classList.remove('pop'); void img.offsetWidth; img.classList.add('pop');
   sheet.classList.add('on'); sheet.scrollTop = 0; document.body.style.overflow = 'hidden';
@@ -923,12 +933,25 @@ function printToSlot() {
     setTimeout(takeOut, 4300);
   }, wait);
 }
-function takeOut() { if (!delivering || !$('#dimg').src) return; delivering = false; $('#deliver').classList.remove('on'); openSheet(); setTimeout(() => toast('saved to my strips ♡'), 700); }
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('canvas'), x = c.getContext('2d'), W = c.width = innerWidth, H = c.height = innerHeight, cols = ['#f4a6b8', '#e4b43f', '#d8402f', '#cfe1f3', '#d3ecd9', '#262626'];
+  c.style.cssText = 'position:fixed;inset:0;z-index:200;pointer-events:none'; document.body.append(c);
+  const ps = Array.from({ length: 140 }, () => ({ x: Math.random() * W, y: -20 - Math.random() * H * .5, vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 3, r: Math.random() * 6, s: 5 + Math.random() * 6, c: cols[Math.floor(Math.random() * cols.length)] }));
+  const t0 = performance.now();
+  (function f(t) { x.clearRect(0, 0, W, H); ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.r += .1; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); }); if (t - t0 < 3200) requestAnimationFrame(f); else c.remove(); })(t0);
+}
+function takeOut() {
+  if (!delivering || !$('#dimg').src) return; delivering = false; $('#deliver').classList.remove('on'); openSheet(); setTimeout(() => toast('saved to my strips ♡'), 700);
+  if (isBday) confetti();
+  if (isMobile && !standalone && !store.get('appAsked', false)) setTimeout(() => { store.set('appAsked', true); offerApp(); }, 3500);
+}
 $('#win2').addEventListener('click', takeOut);
 $('#win2').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); takeOut(); } });
 function setImg(blob, animate) {
   if (img.dataset.url) URL.revokeObjectURL(img.dataset.url);
   const u = URL.createObjectURL(blob); img.dataset.url = u; img.src = u;
+  img.onload = () => document.querySelector('.resmain').classList.toggle('wide', img.naturalWidth / img.naturalHeight > .7);
   
 }
 function showVideo() {
@@ -940,7 +963,12 @@ function showVideo() {
   $('#saveVid').disabled = !st.videoBlob;
   $('#saveVid').querySelector('small').textContent = st.videoBlob ? 'video' : 'finishing…';
 }
-let col2Set;
+let col2Set, lay2Set;
+const setLay1 = seg($('#laySeg'), st.layout, v => { st.layout = v; store.set('layout', v); lay2Set(v); if (v === 'grid' && st.shots !== 4) { st.shots = 4; store.set('shots', 4); shotSet(4); lbl(); } });
+lay2Set = seg($('#laySeg2'), st.layout, async v => {
+  st.layout = v; store.set('layout', v); setLay1(v);
+  if (!st.frames) return; st.stripCanvas = await renderStrip(st.frames, st.film); st.stripBlob = await toBlob(st.stripCanvas); setImg(st.stripBlob, false); rollUpdate({ strip: st.stripBlob });
+});
 function segMulti(el, onChange) {
   const sync = () => el.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(!!st.stk[b.dataset.v])));
   el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.stk[b.dataset.v] = !st.stk[b.dataset.v]; store.set('stk3', st.stk); syncStk(); onChange(); });
@@ -1051,7 +1079,7 @@ async function renderRoll() {
 function openRoll(it) {
   st.frames = null; st.stripCanvas = null; st.rollId = it.id; st.stripBlob = it.strip; st.videoBlob = it.video || null;
   setImg(it.strip, false); img.classList.remove('pop'); void img.offsetWidth; img.classList.add('pop'); $('#sheetTitle').textContent = 'from ' + new Date(it.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + '!';
-  $('#redev').classList.add('hide'); document.querySelector('.redev').classList.add('hide'); $('#delBtn').classList.remove('hide'); $('#lookBtn').classList.add('hide'); $('#lookBtn').previousElementSibling.classList.add('hide'); $('#look').classList.add('hide'); $('.delwrap').classList.remove('hide'); showVideo();
+  $('#redev').classList.add('hide'); document.querySelector('.redev').classList.add('hide'); document.querySelector('.redev2').classList.add('hide'); document.querySelector('.redev3').classList.add('hide'); $('#delBtn').classList.remove('hide'); $('#lookBtn').classList.add('hide'); $('#lookBtn').previousElementSibling.classList.add('hide'); $('#look').classList.add('hide'); $('.delwrap').classList.remove('hide'); showVideo();
   sheet.classList.add('on'); sheet.scrollTop = 0; document.body.style.overflow = 'hidden';
 }
 $('#delBtn').addEventListener('click', async () => {
@@ -1302,6 +1330,7 @@ $('#dblob .ham').addEventListener('animationend', e => e.currentTarget.classList
 blob.addEventListener('click', e => { e.stopPropagation(); audio(); blob.classList.remove('boing'); void blob.getBoundingClientRect(); setTimeout(() => blob.classList.add('boing'), 0); beep(1400, .08, .08); setTimeout(() => beep(1800, .1, .07), 90); });
 blob.addEventListener('animationend', () => blob.classList.remove('boing'));
 if (isBday) { $('#isub').textContent = 'happy birthday, ' + CONFIG.name + '!'; }
+else { const b = new Date(now.getFullYear(), CONFIG.birthday.month - 1, CONFIG.birthday.day), d = Math.ceil((b - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5); if (d > 0 && d <= 30) $('#isub').textContent = d === 1 ? 'your birthday is tomorrow! ♡' : d + ' days until your birthday ♡'; }
 /* birthday wording for the week around her birthday (and her first visit in December), everyday wording otherwise */
 const bdayWeek = (() => { const b = new Date(now.getFullYear(), CONFIG.birthday.month - 1, CONFIG.birthday.day); return Math.abs(now - b) < 7 * 864e5 || (!store.get('welcomed', false) && now.getMonth() === CONFIG.birthday.month - 1); })();
 $('#wNote').textContent = bdayWeek ? CONFIG.birthdayNote : CONFIG.note; $('#wSig').textContent = CONFIG.signoff;
@@ -1325,6 +1354,10 @@ let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 if (standalone) $('#installBtn').classList.add('hide');
+async function offerApp() {
+  if (installEvt) { installEvt.prompt(); try { await installEvt.userChoice; } catch (e) {} installEvt = null; return; }
+  if (isIOS) $('#appModal').classList.add('on');
+}
 $('#installBtn').addEventListener('click', async () => {
   if (installEvt) { installEvt.prompt(); try { await installEvt.userChoice; } catch (e) {} installEvt = null; return; }
   if (isIOS) { $('#appModal').classList.add('on'); return; }
@@ -1344,7 +1377,7 @@ addEventListener('keydown', e => {
   if (e.target !== document.body || sheet.classList.contains('on') || !$('[data-view="booth"]').classList.contains('on')) return;
   e.preventDefault(); session();
 });
-if (isIOS && !navigator.standalone && !store.get('hintX', false)) $('#installHint').classList.add('on');
+
 $('#hintX').addEventListener('click', () => { $('#installHint').classList.remove('on'); store.set('hintX', true); });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }

@@ -4,7 +4,10 @@ A hand-drawn photobooth for Kat that's always open, on her phone or her computer
 
 ## What it does
 - **Start screen:** the booth from outside, with a red curtain and Eva's friend's drawing standing next to it. Tap the curtain and it opens, and she's inside. Eva's note shows here the first time (and on her birthday); after that there's a "read Eva's note" link.
-- **Just me / group:** a switch above the start button. Group mode takes wider photos and gives 5 seconds per pose so everyone can squeeze in.
+- **Group / just me:** a switch above the start button; group is the default (wider photos, 5 seconds per pose).
+- **Layout:** classic strip or a 2 × 2 grid card (great for groups).
+- **Birthday touches:** a countdown on the start screen in the 30 days before Dec 20, and confetti when her strip prints on the day.
+- **Add to phone:** after the first strip on a phone, a short illustrated guide shows how to put the booth on the home screen.
 - **Get the app:** on the start screen. On Android/desktop Chrome it installs the booth; on iPhone it shows the 3 Add to Home Screen steps.
 - **Desktop:** camera on the left, controls on the right; the booth finder shows the map beside the list.
 - **Sounds:** can be switched off in settings.
