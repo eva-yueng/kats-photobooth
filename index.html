@@ -9,6 +9,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Kat Booth">
+<meta name="description" content="A little hand-drawn photobooth that's always open. Four poses, one strip.">
+<meta property="og:title" content="Kat's photobooth!">
+<meta property="og:description" content="A little photobooth that's always open. Step inside: four poses, one strip.">
+<meta property="og:image" content="https://eva-yueng.github.io/kats-photobooth/og.png">
+<meta property="og:url" content="https://eva-yueng.github.io/kats-photobooth/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -51,8 +58,8 @@ h1{margin:0;font-size:clamp(38px,10vw,52px);line-height:1;font-weight:400;displa
 .catwrap svg{display:block;width:100%;height:auto;overflow:visible}
 .catwrap.hop svg{animation:hop .4s ease-out}
 @keyframes hop{40%{transform:translateY(-12px) rotate(-3deg)}}
-#tail{transform-box:view-box;transform-origin:160px 78px;animation:wag 2.4s ease-in-out infinite}
-.purr #tail{animation-duration:.5s}
+.tailg{transform-box:view-box;transform-origin:160px 78px;animation:wag 2.4s ease-in-out infinite}
+.purr .tailg{animation-duration:.5s}
 @keyframes wag{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
 .eye-o{transform-box:fill-box;transform-origin:center;transition:transform .08s}
 .blink .eye-o{transform:scaleY(.12)}
@@ -97,7 +104,13 @@ display:grid;place-content:center;text-align:center;line-height:.95;font-size:19
 .big{width:58px;height:58px;border-radius:50%;border:2px solid var(--ink);background:radial-gradient(circle at 35% 30%,#ff7a68,var(--red) 60%,#a82a1d);box-shadow:3px 3px 0 var(--ink)}
 .big:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .big:disabled{filter:grayscale(.5);opacity:.6}
-.slot{width:16px;height:46px;border:2px solid var(--ink);border-radius:4px 6px 3px 5px;background:#1c1c1c}
+.slot{position:relative;width:58px;height:10px;border:2px solid var(--ink);border-radius:4px 6px 3px 5px;background:#1c1c1c}
+.printed{position:absolute;left:50%;top:3px;width:46px;margin-left:-23px;z-index:9;overflow:hidden;display:none;padding:0 4px 8px;cursor:pointer}
+.printed.on{display:block}
+.printed img{display:block;width:100%;height:auto;box-shadow:2px 4px 6px rgba(0,0,0,.25);animation:drop 3.4s cubic-bezier(.3,.1,.3,1) both,dev 5s 1.8s ease-out both}
+.printed.ready img{animation:wiggle 1.4s ease-in-out infinite;transform-origin:top center}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(2.5deg)}75%{transform:rotate(-2.5deg)}}
+.machine{padding-bottom:20px}
 #startLbl{text-align:center;margin:16px 0 0;color:var(--pencil);font-size:18px}
 
 /* buttons, selections */
@@ -120,18 +133,40 @@ details.set summary::-webkit-details-marker{display:none}
 .note{margin:0;font-size:17px;color:#444}
 .linkish{text-decoration:underline;cursor:pointer}
 
+/* start screen: the booth from outside */
+.intro{position:fixed;inset:0;z-index:80;background:var(--paper);overflow-y:auto;display:none;padding:calc(16px + var(--safe-t)) 18px calc(28px + var(--safe-b))}
+.intro.on{display:block}
+.intro.leaving{animation:fadeout .4s .8s forwards}
+@keyframes fadeout{to{opacity:0;visibility:hidden}}
+.intro-in{max-width:520px;margin:0 auto;display:grid;justify-items:center;gap:4px;text-align:center}
+.isub{margin:0;color:var(--pencil);font-size:18px}
+.boothbtn{display:block;width:min(92vw,calc(58vh * .84),440px);padding:0;margin-top:8px}
+.boothbtn svg{display:block;width:100%;height:auto;overflow:visible}
+#curtain{transform-box:view-box;transform-origin:48px 94px;transition:transform .85s cubic-bezier(.7,0,.2,1)}
+@media(hover:hover){.boothbtn:hover #curtain{transform:scaleX(.93)}}
+.intro.leaving #curtain{transform:scaleX(.13)}
+.blob{transform-box:view-box;transform-origin:12px 403px;cursor:pointer;animation:peek 3.2s ease-in-out infinite}
+@keyframes peek{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px) rotate(-4deg)}}
+.blob.boing{animation:boing .5s ease-out}
+@keyframes boing{30%{transform:scale(1.12,.86)}60%{transform:scale(.94,1.08)}}
+.blob .cheek{transition:opacity .2s}.blob.boing .cheek{opacity:1}
+.tapme{font-size:25px;margin:6px 0 2px;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(-4px)}}
+.note{max-width:420px;width:100%;margin-top:10px;padding:16px 18px;text-align:left;font-size:20px;line-height:1.25;transform:rotate(-1deg);background:var(--paper)}
+.note p{margin:0}.note video{width:100%;border:2px solid var(--ink);margin-bottom:10px;background:#000}
+.ilinks{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.ilinks button{min-height:44px;font-size:19px;text-decoration:underline wavy rgba(38,38,38,.45);text-underline-offset:6px}
 /* result */
 .sheet{position:fixed;inset:0;z-index:50;display:none;overflow-y:auto;background:inherit;padding:calc(16px + var(--safe-t)) 18px calc(28px + var(--safe-b))}
 .sheet.on{display:block}
 .sheet-in{max-width:880px;margin:0 auto;display:grid;gap:22px;justify-items:center}
 @media(min-width:800px){.sheet-in{grid-template-columns:auto minmax(0,380px);align-items:start;padding-top:20px}}
 .out{display:grid;justify-items:center}
-.out .mouth{width:min(230px,60vw);height:20px;border:2px solid var(--ink);border-radius:10px 14px 9px 12px;background:#1c1c1c;position:relative;z-index:2}
-.out .clip{overflow:hidden;margin-top:-10px;padding:0 12px 14px}
 .out img{display:block;height:min(68vh,820px);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(3px 6px 6px rgba(0,0,0,.25))}
-.out img.drop{animation:drop 2.6s cubic-bezier(.3,.1,.3,1) both,dev 5s 1.4s ease-out both}
+.out img.pop{animation:pop .4s ease-out both}
+@keyframes pop{from{opacity:0;transform:translateY(-14px) rotate(-2deg)}to{opacity:1;transform:none}}
 @keyframes drop{from{transform:translateY(-102%)}to{transform:none}}
-@keyframes dev{0%{opacity:.4;filter:brightness(2.2) contrast(.2)}100%{opacity:1;filter:drop-shadow(3px 6px 6px rgba(0,0,0,.25))}}
+@keyframes dev{0%{filter:brightness(2.2) contrast(.2)}100%{filter:none}}
 .side{width:100%;display:grid;gap:14px;align-content:start;padding:18px}
 .side h2{margin:0;font-size:36px;font-weight:400;line-height:1}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
@@ -182,10 +217,20 @@ details.set summary::-webkit-details-marker{display:none}
 .toast.on{opacity:1}
 .hide{display:none!important}
 @media(max-width:420px){.eye{width:50px;right:calc(100% + 2px);font-size:14px}.eye svg{width:44px}.bubble{width:66px;height:66px;font-size:16px;left:calc(100% - 22px)}.step{font-size:14px;padding:2px 6px}.lower{grid-template-columns:minmax(0,1fr) 74px}}
-@media(prefers-reduced-motion:reduce){#tail,.catwrap.hop svg,.heart{animation:none}.out img.drop{animation:none}.flash.go{animation-duration:.01s}.light.busy{animation:none}}
+@media(prefers-reduced-motion:reduce){.tailg,.tapme,#curtain,.blob,.printed img,.catwrap.hop svg,.heart{animation:none}.out img.drop{animation:none}.flash.go{animation-duration:.01s}.light.busy{animation:none}}
 </style>
 </head>
 <body>
+<div class="intro on" id="intro">
+  <div class="intro-in">
+    <h1>Kat's photobooth!</h1>
+    <p class="isub" id="isub">always open · no coins needed</p>
+    <button class="boothbtn" id="boothBtn" aria-label="Open the curtain and step inside"><svg id="boothSvg" viewBox="-34 0 394 420" aria-hidden="true"></svg></button>
+    <p class="tapme">tap the curtain to step inside</p>
+    <div class="note sk hide" id="note"><video id="memVid" class="hide" controls playsinline></video><p id="wNote"></p></div>
+    <div class="ilinks"><button id="noteBtn" class="hide">read Eva's note</button><button id="shareBooth">send this booth to a friend</button></div>
+  </div>
+</div>
 <div class="app">
   <header>
     <h1>
@@ -224,7 +269,7 @@ details.set summary::-webkit-details-marker{display:none}
       <div class="machine sk">
         <span class="light" id="light" aria-hidden="true"></span>
         <button class="big" id="startBtn" aria-label="Start the booth"></button>
-        <span class="slot" aria-hidden="true"></span>
+        <span class="slot"><span class="printed" id="printed" role="button" tabindex="0" aria-label="Open your strip"></span></span>
       </div>
     </div>
     <p id="startLbl">4 poses · 3 seconds each</p>
@@ -239,7 +284,7 @@ details.set summary::-webkit-details-marker{display:none}
         <label class="chk"><input type="checkbox" id="recChk"> record a video of the session</label>
         <label class="chk"><input type="checkbox" id="catChk"> put the little cat on my strips</label>
         <label class="chk"><input type="checkbox" id="flipChk"> flip the final photos (like a regular camera)</label>
-        <div><button class="btn" id="flipBtn">switch to back camera</button></div>
+        <div class="actions"><button class="btn" id="flipBtn">switch to back camera</button><button class="btn" id="shareBooth2">send this booth to a friend</button></div>
         <p class="note">no camera handy? <label class="linkish" for="pick">make a strip from your photos</label> (up to 4)</p>
         <input type="file" id="pick" accept="image/*" multiple class="hide">
       </div>
@@ -278,29 +323,22 @@ details.set summary::-webkit-details-marker{display:none}
 <!-- RESULT -->
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="sheet-in">
-    <div class="out"><div class="mouth"></div><div class="clip"><img id="stripImg" alt="Photo strip"></div></div>
+    <div class="out"><img id="stripImg" alt="Photo strip"></div>
     <div class="side sk">
       <h2 id="sheetTitle">printing…</h2>
       <div class="actions">
         <button class="btn ink" id="saveStrip">save strip</button>
-        <button class="btn" id="saveWall">save wallpaper</button>
+        <button class="btn" id="saveWall">save for stories</button>
         <button class="btn" id="saveVid">save video</button>
       </div>
       <div class="row" id="redev"><span>film</span><div class="seg" id="filmSeg2"><button data-v="classic">b&amp;w</button><button data-v="sepia">sepia</button><button data-v="colour">colour</button></div></div>
       <video id="vidPrev" controls playsinline class="hide"></video>
-      <p class="note">on iPhone, save opens the share sheet: tap Save Image or Save Video to put it in Photos. the wallpaper is the strip on a yellow tile wall, sized for Stories</p>
+      <p class="note">on iPhone, save opens the share sheet: tap Save Image or Save Video to put it in Photos. "save for stories" puts the strip on a yellow tile wall, sized for Instagram Stories or a lock screen</p>
       <div class="actions"><button class="btn" id="again">take another</button><button class="btn hide" id="delBtn">delete</button></div>
     </div>
   </div>
 </div>
 
-<!-- WELCOME -->
-<div class="modal" id="welcome"><div class="card sk">
-  <h3 id="wTitle">hi Kat!</h3>
-  <video id="memVid" class="hide" controls playsinline></video>
-  <p id="wNote"></p>
-  <button class="btn ink" id="wGo">step inside</button>
-</div></div>
 
 <nav class="tabs" aria-label="Sections">
   <a href="#booth" data-tab="booth" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 7.5h17v12.5h-17z"/><circle cx="12" cy="13.5" r="3.6"/><path d="M8 7.5l1.6-3h4.8l1.6 3"/></svg>booth</a>
@@ -578,6 +616,7 @@ async function session() {
   audio();
   if (!st.stream && !(await startCam())) return;
   st.busy = true; $('#startBtn').disabled = true; light('busy');
+  printed.classList.remove('on', 'ready');
   const frames = [];
   startRecorder(); await sleep(400);
   for (let i = 0; i < st.shots; i++) {
@@ -590,9 +629,8 @@ async function session() {
     frames.push(grab());
     await sleep(i < st.shots - 1 ? 900 : 300);
   }
-  $('#pose').style.display = 'none'; if (rv) rv.pose = 'Developing…'; catSay('purrfect! printing…', 1800);
-  whirr();
-  await showStrip(frames, true);
+  $('#pose').style.display = 'none'; if (rv) rv.pose = 'Developing…';
+  await showStrip(frames, true, false);
   st.videoBlob = await finishRecorder(st.stripCanvas);
   if (st.videoBlob) { await rollUpdate({ video: st.videoBlob }); }
   st.busy = false; $('#startBtn').disabled = false; light(st.stream ? 'go' : ''); showVideo();
@@ -603,29 +641,45 @@ $('#pick').addEventListener('change', async e => {
   const frames = [];
   for (const f of files) { try { const im = await createImageBitmap(f), c = mk(FW, FH); crop(im, im.width, im.height, c.getContext('2d'), 0, 0, FW, FH, false); frames.push(c); } catch (err) {} }
   if (!frames.length) return files.length && toast('Those photos could not be opened.');
-  audio(); whirr(); showStrip(frames, true);
+  audio(); if (location.hash !== '#booth') location.hash = '#booth'; $('details.set').open = false; showStrip(frames, true, false);
 });
 
 /* ---------- result ---------- */
 const sheet = $('#sheet'), img = $('#stripImg');
 let film2Set;
-async function showStrip(frames, fresh) {
+async function showStrip(frames, fresh, open = true) {
   st.frames = frames;
   if (fresh) { st.rollId = null; st.videoBlob = null; }
   st.stripCanvas = await renderStrip(frames, st.film);
   st.stripBlob = await toBlob(st.stripCanvas);
-  setImg(st.stripBlob, fresh);
-  $('#sheetTitle').textContent = 'printing…';
-  setTimeout(() => { $('#sheetTitle').textContent = isBday ? 'happy birthday, ' + CONFIG.name + '!' : 'here’s your strip!'; }, fresh ? 3800 : 0);
-  $('#redev').classList.remove('hide'); $('#delBtn').classList.add('hide'); $('#again').textContent = 'take another';
-  film2Set(st.film); showVideo();
-  sheet.classList.add('on'); sheet.scrollTop = 0; document.body.style.overflow = 'hidden';
+  setImg(st.stripBlob, false);
   if (fresh) await rollSave();
+  if (open) openSheet(); else printToSlot();
 }
+function openSheet() {
+  $('#sheetTitle').textContent = isBday ? 'happy birthday, ' + CONFIG.name + '!' : 'here’s your strip!';
+  $('#redev').classList.toggle('hide', !st.frames); $('#delBtn').classList.add('hide'); $('#again').textContent = 'take another';
+  if (st.frames) film2Set(st.film); showVideo();
+  img.classList.remove('pop'); void img.offsetWidth; img.classList.add('pop');
+  sheet.classList.add('on'); sheet.scrollTop = 0; document.body.style.overflow = 'hidden';
+}
+/* the strip slides out of the booth's slot; tap it to open */
+const printed = $('#printed');
+function printToSlot() {
+  if (printed.dataset.url) URL.revokeObjectURL(printed.dataset.url);
+  const u = URL.createObjectURL(st.stripBlob), im = new Image(); printed.dataset.url = u; im.src = u; im.alt = 'your new strip';
+  printed.innerHTML = ''; printed.append(im); printed.classList.remove('ready'); printed.classList.add('on');
+  whirr(); setTimeout(whirr, 1500);
+  $('.machine').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  catSay('printing… wait by the slot!', 3400);
+  setTimeout(() => { printed.classList.add('ready'); catSay('ready! tap your strip ↓', 5000); }, 3600);
+}
+printed.addEventListener('click', () => { if (printed.classList.contains('on')) { printed.classList.remove('ready'); openSheet(); } });
+printed.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); printed.click(); } });
 function setImg(blob, animate) {
   if (img.dataset.url) URL.revokeObjectURL(img.dataset.url);
   const u = URL.createObjectURL(blob); img.dataset.url = u; img.src = u;
-  img.classList.remove('drop'); if (animate) { void img.offsetWidth; img.classList.add('drop'); }
+  
 }
 function showVideo() {
   const v = $('#vidPrev');
@@ -698,7 +752,7 @@ async function renderRoll() {
 }
 function openRoll(it) {
   st.frames = null; st.stripCanvas = null; st.rollId = it.id; st.stripBlob = it.strip; st.videoBlob = it.video || null;
-  setImg(it.strip, false); $('#sheetTitle').textContent = new Date(it.date).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+  setImg(it.strip, false); img.classList.remove('pop'); void img.offsetWidth; img.classList.add('pop'); $('#sheetTitle').textContent = new Date(it.date).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
   $('#redev').classList.add('hide'); $('#delBtn').classList.remove('hide'); $('#again').textContent = 'back'; showVideo();
   sheet.classList.add('on'); sheet.scrollTop = 0; document.body.style.overflow = 'hidden';
 }
@@ -789,11 +843,12 @@ addEventListener('hashchange', () => { if (location.hash === '#find' && lastPlac
 
 /* ---------- the cat ---------- */
 const catEl = $('#cat'), catSvg = $('#catSvg'), sayEl = $('#say');
-catSvg.innerHTML = `<g id="tail"><path d="${CAT.tail}" stroke="#262626" stroke-width="12"/><path d="${CAT.tail}" stroke="#fbfaf5" stroke-width="7"/></g>
+const catMarkup = () => `<g class="tailg"><path d="${CAT.tail}" stroke="#262626" stroke-width="12"/><path d="${CAT.tail}" stroke="#fbfaf5" stroke-width="7"/></g>
 <path d="${CAT.body}" fill="#fbfaf5" stroke="#262626" stroke-width="2.6"/><path d="${CAT.stripesB}" stroke="#262626" stroke-width="2.4"/>
 <path d="${CAT.head}" fill="#fbfaf5" stroke="#262626" stroke-width="2.6"/><path d="${CAT.face}" stroke="#262626" stroke-width="2.4"/>
-<g id="eyes"><circle class="eye-o" cx="49" cy="58" r="2.8" fill="#262626"/><circle class="eye-o" cx="63" cy="58" r="2.8" fill="#262626"/><path class="happy" d="${CAT.happy}" stroke="#262626" stroke-width="2.4"/></g>`;
-const eyes = $('#eyes');
+<g class="eyes"><circle class="eye-o" cx="49" cy="58" r="2.8" fill="#262626"/><circle class="eye-o" cx="63" cy="58" r="2.8" fill="#262626"/><path class="happy" d="${CAT.happy}" stroke="#262626" stroke-width="2.4"/></g>`;
+catSvg.innerHTML = catMarkup();
+const eyes = catSvg.querySelector('.eyes');
 let sayT;
 function catSay(t, ms = 2200) { sayEl.textContent = t; sayEl.classList.add('on'); clearTimeout(sayT); sayT = setTimeout(() => sayEl.classList.remove('on'), ms); }
 function meow() {
@@ -850,7 +905,7 @@ addEventListener('pointermove', e => {
   eyes.setAttribute('transform', `translate(${(dx / d * k).toFixed(2)} ${(dy / d * k).toFixed(2)})`);
 }, { passive: true });
 (function blink() { setTimeout(() => { catEl.classList.add('blink'); setTimeout(() => { catEl.classList.remove('blink'); blink(); }, 140); }, 2500 + Math.random() * 3500); })();
-setTimeout(() => { if (!taps && !st.busy && !document.hidden) catSay('psst… tap me!', 2600); }, 9000);
+setTimeout(() => { if (!taps && !st.busy && !document.hidden && !$('#intro').classList.contains('on')) catSay('psst… tap me!', 2600); }, 9000);
 
 /* ---------- views, welcome, install hint ---------- */
 function route() {
@@ -862,11 +917,68 @@ function route() {
   if (sheet.classList.contains('on') && !st.busy) closeSheet();
 }
 addEventListener('hashchange', route); route();
-$('#wTitle').textContent = isBday ? 'happy birthday, ' + CONFIG.name + '!' : 'hi ' + CONFIG.nickname + '!';
+const intro = $('#intro');
+const BLOB = `<g class="blob" id="blob"><path d="M-12 403 C-18 366 -8 342 12 340 C32 338 42 366 38 403 Z" fill="#fbfaf5" stroke="#262626" stroke-width="2.2"/>
+<circle cx="5" cy="362" r="2.3" fill="#262626"/><circle cx="20" cy="362" r="2.3" fill="#262626"/>
+<path d="M8.5 369 Q10.5 372 12.5 369 Q14.5 372 16.5 369" fill="none" stroke="#262626" stroke-width="1.6" stroke-linecap="round"/>
+<ellipse class="cheek" cx="-2" cy="369" rx="4.5" ry="3" fill="#f4a6b8" opacity=".75"/><ellipse class="cheek" cx="27" cy="369" rx="4.5" ry="3" fill="#f4a6b8" opacity=".75"/>
+<path d="M-13 384 Q-21 381 -19 374" fill="none" stroke="#262626" stroke-width="1.8" stroke-linecap="round"/></g>`;
+const folds = [64, 82, 100, 118, 136, 154, 170].map(x => `M${x} 97 Q${x - 4} 200 ${x + 2} 318`).join(' ');
+$('#boothSvg').innerHTML = `<g fill="none" stroke="#262626" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-30 403 H354" stroke-width="2.2"/>
+${BLOB}
+<rect x="30" y="74" width="222" height="328" fill="#fbfaf5" stroke-width="2.6"/>
+<path d="M26 71 L255 76 L249 405 L33 400 Z" stroke-width="1.2" opacity=".5"/>
+<rect x="62" y="22" width="158" height="44" rx="6" fill="#262626" stroke="none"/>
+<text x="141" y="54" text-anchor="middle" font-size="29" fill="#fbfaf5" stroke="none" font-family="Gochi Hand,cursive" letter-spacing="3">PHOTOS</text>
+<path d="M92 66 V74 M190 66 V74" stroke-width="2"/>
+<rect x="46" y="92" width="134" height="252" fill="#ecebe5" stroke-width="2.2"/>
+<rect x="86" y="290" width="54" height="10" rx="3" fill="#fbfaf5" stroke-width="2"/><path d="M96 300 V342 M130 300 V342" stroke-width="2.2"/>
+<g id="curtain"><path d="M48 95 H180 V318 Q171 330 162 318 Q153 330 144 318 Q135 330 126 318 Q117 330 108 318 Q99 330 90 318 Q81 330 72 318 Q63 330 54 318 L48 322 Z" fill="#d8402f" stroke-width="2.2"/><path d="${folds}" stroke-width="1.4" opacity=".55"/></g>
+<path d="M40 93 H186" stroke-width="3.2"/>
+<ellipse cx="216" cy="122" rx="25" ry="24" fill="#fbfaf5" stroke-width="2"/>
+<text x="216" y="118" text-anchor="middle" font-size="16" fill="#262626" stroke="none" font-family="Gochi Hand,cursive">$0 =</text>
+<text x="216" y="135" text-anchor="middle" font-size="14" fill="#262626" stroke="none" font-family="Gochi Hand,cursive">4 pics</text>
+<rect x="208" y="160" width="16" height="4" rx="1" fill="#262626" stroke="none"/>
+<circle cx="216" cy="190" r="5" fill="#3cbf55" stroke-width="1.8"/><circle cx="216" cy="215" r="11" fill="#d8402f" stroke-width="2"/>
+<text x="216" y="260" text-anchor="middle" font-size="15" fill="#262626" stroke="none" font-family="Gochi Hand,cursive">photos</text>
+<text x="216" y="277" text-anchor="middle" font-size="15" fill="#262626" stroke="none" font-family="Gochi Hand,cursive">here ↓</text>
+<rect x="195" y="288" width="42" height="7" rx="2" fill="#1c1c1c" stroke-width="1.6"/>
+<rect x="203" y="293" width="26" height="84" fill="#161412" stroke="none"/>
+${[0, 1, 2, 3].map(i => `<rect x="206" y="${296 + i * 20}" width="20" height="17" fill="${['#8a857c', '#6f6a62', '#9a958b', '#7b766e'][i]}" stroke="none"/>`).join('')}
+</g><g transform="translate(258 331) scale(.52)">${catMarkup()}</g>`;
+const blob = $('#blob');
+blob.addEventListener('click', e => { e.stopPropagation(); audio(); blob.classList.remove('boing'); void blob.getBBox(); setTimeout(() => blob.classList.add('boing'), 0); beep(1400, .08, .08); setTimeout(() => beep(1800, .1, .07), 90); });
+blob.addEventListener('animationend', () => blob.classList.remove('boing'));
+if (isBday) { $('#isub').textContent = 'happy birthday, ' + CONFIG.name + '!'; }
 $('#wNote').textContent = CONFIG.note + ' — ' + CONFIG.from;
 if (CONFIG.memoryVideo) { const mv = $('#memVid'); mv.src = CONFIG.memoryVideo; mv.classList.remove('hide'); }
-if (!store.get('welcomed', false) || (isBday && store.get('bdaySeen', '') !== String(now.getFullYear()))) $('#welcome').classList.add('on');
-$('#wGo').addEventListener('click', () => { $('#welcome').classList.remove('on'); setTimeout(() => catSay('hi ' + CONFIG.name + '! meow', 2400), 600); $('#memVid').pause(); store.set('welcomed', true); if (isBday) store.set('bdaySeen', String(now.getFullYear())); audio(); startCam(); });
+const showNote = !store.get('welcomed', false) || (isBday && store.get('bdaySeen', '') !== String(now.getFullYear()));
+$('#note').classList.toggle('hide', !showNote); $('#noteBtn').classList.toggle('hide', showNote);
+$('#noteBtn').addEventListener('click', () => { $('#note').classList.remove('hide'); $('#noteBtn').classList.add('hide'); });
+let entering = false;
+function enterBooth() {
+  if (entering) return; entering = true; audio(); noise(.45, 1400, .18);
+  store.set('welcomed', true); if (isBday) store.set('bdaySeen', String(now.getFullYear())); $('#memVid').pause();
+  if (location.hash && location.hash !== '#booth') location.hash = '#booth';
+  intro.classList.add('leaving'); startCam();
+  setTimeout(() => { intro.classList.remove('on', 'leaving'); entering = false; catSay(isBday ? 'happy birthday, ' + CONFIG.name + '! meow' : 'hi ' + CONFIG.name + '! meow', 2600); }, 1250);
+}
+$('#boothBtn').addEventListener('click', enterBooth);
+if (/^#(roll|find)$/.test(location.hash)) intro.classList.remove('on');
+async function shareBooth() {
+  const url = location.href.split('#')[0];
+  if (navigator.share) { try { await navigator.share({ title: "Kat's photobooth!", text: 'step inside my little photobooth ♡', url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(url); toast('link copied! paste it to a friend'); } catch (e) { toast(url, 6000); }
+}
+$('#shareBooth').addEventListener('click', shareBooth); $('#shareBooth2').addEventListener('click', shareBooth);
+/* desktop: space or enter starts the booth */
+addEventListener('keydown', e => {
+  if (e.key !== ' ' && e.key !== 'Enter') return;
+  if (intro.classList.contains('on')) { if (e.target === document.body) { e.preventDefault(); enterBooth(); } return; }
+  if (e.target !== document.body || sheet.classList.contains('on') || !$('[data-view="booth"]').classList.contains('on')) return;
+  e.preventDefault(); session();
+});
 if (isIOS && !navigator.standalone && !store.get('hintX', false)) $('#installHint').classList.add('on');
 $('#hintX').addEventListener('click', () => { $('#installHint').classList.remove('on'); store.set('hintX', true); });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

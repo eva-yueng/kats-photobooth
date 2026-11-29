@@ -3,11 +3,14 @@
 A hand-drawn photobooth for Kat that's always open, on her phone or her computer. The booth is sketched in pencil, and the strips come out like a real booth's: thin black border, warm black and white.
 
 ## What it does
+- **Start screen:** the booth from outside, with a red curtain and a little blob friend peeking around the side. Tap the curtain and it opens, and she's inside. Eva's note shows here the first time (and on her birthday); after that there's a "read Eva's note" link.
 - **Booth:** a pencil-sketch booth with the real camera inside. The green light means ready, and she presses the red button. Then a 3‑2‑1 countdown, flash and shutter sound for 3 or 4 poses.
-- **The strip:** it prints out of the slot and develops. It has a thin black border with no text by default, in black & white, sepia or faded colour, and she can switch films afterwards. On Dec 20 it says "HAPPY BIRTHDAY KAT" underneath. Settings has an option to add her own words.
+- **The strip:** after the last photo it slides out of the booth's slot and develops, right on the page. Tap it to open it big. It has a thin black border with no text by default, in black & white, sepia or faded colour, and she can switch films afterwards. On Dec 20 it says "HAPPY BIRTHDAY KAT" underneath. Settings has an option to add her own words.
 - **Photos aren't flipped:** they're saved the way she sees them in the preview. There's a setting to flip them.
 - **Session video:** a 9:16 video of the countdown and flashes, ending with the strip printing. It's ready for Instagram Stories.
-- **Wallpaper:** the strip on a mustard tile wall, sized for a phone.
+- **Save for stories:** the strip on a mustard tile wall, sized for Instagram Stories or a lock screen.
+- **Sharing:** "send this booth to a friend" shares the link; the link shows a drawn preview of the booth in iMessage, WhatsApp and Instagram DMs.
+- **Desktop:** press space to step inside and to start a session.
 - **Save to Photos:** on iPhone, "save" opens the share sheet, where she taps *Save Image* or *Save Video*. On a computer, the file downloads.
 - **The cat:** a little doodle cat stands on the booth. Tap it to hear a meow and see hearts. Press and hold for a purr. Its eyes follow her finger, it wags its tail, and it cheers her on during the countdown. Tap it 7 times for a note from Eva. Settings has "put the little cat on my strips".
 - **My roll:** every strip she takes is kept on her device.
