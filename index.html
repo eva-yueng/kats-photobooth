@@ -102,7 +102,7 @@ display:grid;place-content:center;text-align:center;line-height:.95;font-size:19
 .light.go{background:var(--green);box-shadow:0 0 10px 2px rgba(60,191,85,.6)}
 .light.busy{background:var(--red);box-shadow:0 0 10px 2px rgba(216,64,47,.5);animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.35}}
-.big{width:58px;height:58px;border-radius:50%;border:2px solid var(--ink);background:radial-gradient(circle at 35% 30%,#ff7a68,var(--red) 60%,#a82a1d);box-shadow:3px 3px 0 var(--ink)}
+.big{border-radius:50%;border:2px solid var(--ink);background:radial-gradient(circle at 35% 30%,#ff7a68,var(--red) 60%,#a82a1d);box-shadow:3px 3px 0 var(--ink)}
 .big:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .big:disabled{filter:grayscale(.5);opacity:.6}
 .slot{position:relative;width:58px;height:10px;border:2px solid var(--ink);border-radius:4px 6px 3px 5px;background:#1c1c1c}
@@ -112,7 +112,15 @@ display:grid;place-content:center;text-align:center;line-height:.95;font-size:19
 .printed.ready img{animation:wiggle 1.4s ease-in-out infinite;transform-origin:top center}
 @keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(2.5deg)}75%{transform:rotate(-2.5deg)}}
 .machine{padding-bottom:20px}
-#startLbl{text-align:center;margin:16px 0 0;color:var(--pencil);font-size:18px}
+#startLbl{text-align:center;margin:4px 0 0;color:var(--pencil);font-size:16px}
+.go{display:grid;justify-items:center;gap:10px;margin-top:30px}
+.lightrow{display:flex;align-items:center;gap:8px;font-size:19px;color:var(--pencil)}
+.gorow{position:relative}
+.big{width:100px;height:100px;font:400 26px/1 "Gochi Hand",cursive;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.presshint{position:absolute;left:calc(100% + 8px);top:2px;width:118px;font-size:21px;line-height:1.05;transform:rotate(-6deg);pointer-events:none;transition:opacity .2s}
+.presshint svg{display:block;width:54px;margin:0 0 2px -6px}
+.busy .presshint{opacity:0}
+.howto{margin:2px 0 0;font-size:16px;color:var(--pencil);text-align:center;max-width:30em}
 
 /* buttons, selections */
 .btn{min-height:46px;padding:2px 18px 0;border:2px solid var(--ink);border-radius:var(--wob);font-size:21px;background:var(--paper);box-shadow:2px 3px 0 var(--ink);display:inline-flex;align-items:center;gap:8px}
@@ -262,6 +270,8 @@ background:linear-gradient(90deg,#1f1f1f,#4a4a47 28%,#383836 62%,#1c1c1c);box-sh
 .tabs svg{width:26px;height:26px}
 .toast{position:fixed;left:50%;bottom:calc(84px + var(--safe-b));transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:var(--wob);font-size:18px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
+.sheet.on~.toast{bottom:auto;top:calc(14px + var(--safe-t))}
+.lightrow .light{flex:none}
 .hide{display:none!important}
 @media(max-width:420px){.eye{width:50px;right:calc(100% + 2px);font-size:14px}.eye svg{width:44px}.bubble{width:66px;height:66px;font-size:16px;left:calc(100% - 22px)}.step{font-size:14px;padding:2px 6px}.lower{grid-template-columns:minmax(0,1fr) 74px}}
 @media(prefers-reduced-motion:reduce){.tailg,.tapme,#curtain,.blob,.printed img,.catwrap.hop svg,.heart{animation:none}.out img.drop{animation:none}.flash.go{animation-duration:.01s}.light.busy{animation:none}}
@@ -308,17 +318,14 @@ background:linear-gradient(90deg,#1f1f1f,#4a4a47 28%,#383836 62%,#1c1c1c);box-sh
       <div class="bubble" id="bubble">$0<br>=<br>4 pics</div>
     </div>
 
-    <div class="lower">
-      <div class="steps sk">
-        <div class="step"><b>1</b>get comfy, eyes at the arrow</div>
-        <div class="step"><b>2</b>wait for the green light, press red</div>
-        <div class="step"><b>3</b>wait by the slot for your strip!</div>
+    <div class="go">
+      <div class="lightrow"><span class="light" id="light" aria-hidden="true"></span><span id="lightTxt">camera off</span></div>
+      <div class="gorow">
+        <button class="big" id="startBtn" aria-label="Start the booth">start</button>
+        <span class="presshint" id="pressHint" aria-hidden="true"><svg viewBox="0 0 60 34" fill="none" stroke="#262626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M56 6 C44 2 24 6 8 22 M8 11 L7 23 L19 22"/></svg>press to start!</span>
       </div>
-      <div class="machine sk">
-        <span class="light" id="light" aria-hidden="true"></span>
-        <button class="big" id="startBtn" aria-label="Start the booth"></button>
-        <span class="slot"><span class="printed" id="printed" role="button" tabindex="0" aria-label="Open your strip"></span></span>
-      </div>
+      <p class="howto">eyes at the arrow · wait for green · press red · your strip prints!</p>
+      <span class="slot hide"><span class="printed" id="printed"></span></span>
     </div>
     <p id="startLbl">4 poses · 3 seconds each</p>
 
@@ -342,7 +349,7 @@ background:linear-gradient(90deg,#1f1f1f,#4a4a47 28%,#383836 62%,#1c1c1c);box-sh
 
   <!-- ROLL -->
   <section data-view="roll">
-    <h2 class="vh">your roll</h2>
+    <h2 class="vh">my strips</h2>
     <div class="roll" id="roll"></div>
     <p class="empty hide" id="rollEmpty">no strips yet! step into the booth and they'll collect here</p>
   </section>
@@ -391,7 +398,7 @@ background:linear-gradient(90deg,#1f1f1f,#4a4a47 28%,#383836 62%,#1c1c1c);box-sh
       <button class="rb" id="saveStrip"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>download</button>
       <button class="rb" id="shareStrip"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>share</button>
       <button class="rb" id="printStrip"><svg viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>print</button>
-      <button class="rb" id="again"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>restart</button>
+      <button class="rb" id="again"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>new strip</button>
     </div>
     <div class="more">
       <button class="ib" id="saveVid" aria-label="Save the video"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3z"/></svg><small>video</small></button><span class="hide"></span>
@@ -411,7 +418,7 @@ background:linear-gradient(90deg,#1f1f1f,#4a4a47 28%,#383836 62%,#1c1c1c);box-sh
 
 <nav class="tabs" aria-label="Sections">
   <a href="#booth" data-tab="booth" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 7.5h17v12.5h-17z"/><circle cx="12" cy="13.5" r="3.6"/><path d="M8 7.5l1.6-3h4.8l1.6 3"/></svg>booth</a>
-  <a href="#roll" data-tab="roll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7.5 2h9v20h-9z"/><path d="M9.5 4.5h5v4h-5zM9.5 10.5h5v4h-5z"/></svg>my roll</a>
+  <a href="#roll" data-tab="roll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7.5 2h9v20h-9z"/><path d="M9.5 4.5h5v4h-5zM9.5 10.5h5v4h-5z"/></svg>my strips</a>
   <a href="#find" data-tab="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>find a booth</a>
 </nav>
 <div class="toast" id="toast" role="status"></div>
@@ -492,7 +499,7 @@ $('#catChk').checked = st.catOn;
 $('#catChk').addEventListener('change', e => { st.catOn = e.target.checked; store.set('catOn2', st.catOn); });
 $('#flipChk').checked = st.flipOut;
 $('#flipChk').addEventListener('change', e => { st.flipOut = e.target.checked; store.set('flipOut', st.flipOut); });
-const light = s => { $('#light').className = 'light' + (s ? ' ' + s : ''); };
+const light = s => { $('#light').className = 'light' + (s ? ' ' + s : ''); $('#lightTxt').textContent = s === 'go' ? 'ready!' : s === 'busy' ? 'smile!' : 'camera off'; document.querySelector('.go').classList.toggle('busy', s === 'busy'); };
 lbl(); applyFilm();
 
 /* ---------- sound ---------- */
@@ -796,7 +803,7 @@ function printToSlot() {
   setTimeout(() => { noise(.14, 170, .7); noise(.05, 2400, .25); }, 1900 + 800);
   setTimeout(() => { $('#dlabel').textContent = isBday ? 'happy birthday, ' + CONFIG.name + '! tap your strip' : 'ready! tap your strip'; $('#takeOut').disabled = false; }, 1900 + 1300);
 }
-function takeOut() { if ($('#takeOut').disabled) return; $('#deliver').classList.remove('on'); openSheet(); }
+function takeOut() { if ($('#takeOut').disabled) return; $('#deliver').classList.remove('on'); openSheet(); setTimeout(() => toast('saved to my strips ♡'), 700); }
 $('#win2').addEventListener('click', takeOut); $('#takeOut').addEventListener('click', takeOut);
 $('#win2').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); takeOut(); } });
 $('#dAgain').addEventListener('click', () => { if (st.busy) return; $('#deliver').classList.remove('on'); document.body.style.overflow = ''; });
