@@ -5,7 +5,7 @@ A hand-drawn photobooth for Kat that's always open, on her phone or her computer
 ## What it does
 - **Start screen:** the booth from outside, with a red curtain and a little hamster friend next to it. Tap the curtain and it opens, and she's inside. Eva's note shows here the first time (and on her birthday); after that there's a "read Eva's note" link.
 - **Booth:** a pencil-sketch booth with the real camera inside. The green light means ready, and she presses the red button. Then a 3‑2‑1 countdown, flash and shutter sound for 3 or 4 poses.
-- **Strip look:** 7 border colours (pink, cream, black, sky, mint, lilac, butter), stickers at the bottom (cat, hamster, both or none), rounded photos, gold star stickers on the photo corners, little hand-drawn hearts, stars and sparkles on the border, and a handwritten "kat's photobooth ♡" with the date and the cat at the bottom. She can switch colours after taking it.
+- **Strip look:** 8 border colours (pink, white, black, cream, sky, mint, lilac, butter), stickers she can mix (gold stars, cat, hamster), rounded photos, gold star stickers on the photo corners, little hand-drawn hearts, stars and sparkles on the border, and a handwritten "kat's photobooth ♡" with the date and the cat at the bottom. She can switch colours after taking it.
 - **The strip:** after the last photo, a chrome delivery window appears under a little metal sign ("PHOTOS READY IN 3 sec."), with the blob peeking beside it. The strip develops, then drops down the chute and lands with a clunk. Tap it to take it out.
 - **Photos aren't flipped:** they're saved the way she sees them in the preview. There's a setting to flip them.
 - **Session video:** a 9:16 video of the countdown and flashes, ending with the strip printing. It's ready for Instagram Stories.
@@ -16,7 +16,7 @@ A hand-drawn photobooth for Kat that's always open, on her phone or her computer
 - **Save to Photos:** on iPhone, "save" opens the share sheet, where she taps *Save Image* or *Save Video*. On a computer, the file downloads.
 - **The cat:** a little doodle cat stands on the booth. Tap it to hear a meow and see hearts. Press and hold for a purr. Its eyes follow her finger, it wags its tail, and it cheers her on during the countdown. Tap it 7 times for a note from Eva. Settings has "put the little cat on my strips".
 - **My strips:** every strip she takes is kept on her device, grouped by year and month (older years fold away), with thumbnails that load as she scrolls, so it stays fast even with hundreds.
-- **Find a booth:** tap "booths near me" or type a city. Booths show up on a hand-drawn radar with her as the cat in the middle, plus a list with walking time and a directions button that opens Maps. It remembers her last search.
+- **Find a booth:** a real map with her as the little cat and booths as numbered pins, plus her neighbourhood name. Tap "booths near me" or type a city. Booths show up on a hand-drawn radar with her as the cat in the middle, plus a list with walking time and a directions button that opens Maps. It remembers her last search.
 - **No camera?** Settings has "make a strip from your photos".
 - Works offline after the first visit. Nothing is uploaded anywhere.
 
@@ -40,7 +40,7 @@ On a computer, Chrome or Edge shows an "Install" icon in the address bar. Otherw
 
 ## 3. Personalise (optional)
 Open `index.html` and find `CONFIG` near the top of the script:
-- `note`: the welcome message she sees first, and again every Dec 20.
+- `birthdayNote` / `note` / `signoff`: the welcome note. The birthday version shows during the week of Dec 20 (and on her first visit in December); the everyday one shows otherwise.
 - `caption`: default words under the photos (empty = clean strip, like a real booth).
 - `memoryVideo`: to show the video you two made in the welcome card, put the file in this folder (e.g. `memory.mp4`) and set `memoryVideo: 'memory.mp4'`. Keep it under ~50 MB.
 

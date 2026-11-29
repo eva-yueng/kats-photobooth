@@ -1,6 +1,6 @@
 // Works offline after the first visit. The page itself is always fetched fresh when online,
 // so updates show up right away; the saved copy is only used when there's no connection.
-const CACHE = 'kitty-kat-booth-v14';
+const CACHE = 'kitty-kat-booth-v15';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });

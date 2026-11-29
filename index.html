@@ -21,6 +21,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
 /*
@@ -171,7 +172,7 @@ details.set summary::-webkit-details-marker{display:none}
 .tapme{font-size:25px;margin:6px 0 2px;animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(-4px)}}
 .note{max-width:420px;width:100%;margin-top:10px;padding:16px 18px;text-align:left;font-size:20px;line-height:1.25;transform:rotate(-1deg);background:var(--paper)}
-.note p{margin:0}.note video{width:100%;border:2px solid var(--ink);margin-bottom:10px;background:#000}
+.note p{margin:0}.note .sig{margin-top:10px;text-align:right;font-size:22px}.note video{width:100%;border:2px solid var(--ink);margin-bottom:10px;background:#000}
 .ilinks{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:14px}
 .ilinks button{min-height:44px;font-size:19px;text-decoration:underline wavy rgba(38,38,38,.45);text-underline-offset:6px}
 /* delivery window: the strip falls down the chute, like a real booth */
@@ -189,12 +190,11 @@ radial-gradient(circle at 4px calc(100% - 4px),#777b80 2.6px,transparent 3.2px),
 background:linear-gradient(90deg,#1f1f1f,#4a4a47 28%,#383836 62%,#1c1c1c);box-shadow:inset 0 0 0 3px #7d8084,inset 8px 0 16px rgba(0,0,0,.7)}
 .bar{position:absolute;left:-4px;right:-4px;top:34%;height:12px;border-radius:6px;z-index:3;background:linear-gradient(#f6f6f4,#9da0a4 55%,#dcdddd);box-shadow:0 3px 6px rgba(0,0,0,.55)}
 .rod{position:absolute;left:24%;top:34%;bottom:0;width:9px;z-index:1;background:linear-gradient(90deg,#8f9296,#f3f3f1,#8f9296)}
-.dstrip{position:absolute;right:9%;bottom:5px;width:48%;z-index:2;transform:translateY(-150%)}
+.dstrip{position:absolute;left:50%;bottom:6px;width:52%;margin-left:-26%;z-index:2;transform:translateY(-150%)}
 .dstrip img{display:block;width:100%;height:auto;box-shadow:2px 5px 10px rgba(0,0,0,.55)}
-.dstrip.fall{animation:fall 1.15s forwards}
-.dstrip.fall img{animation:dev 4.5s .4s ease-out both}
-@keyframes fall{0%{transform:translateY(-150%);animation-timing-function:cubic-bezier(.55,0,1,.55)}70%{transform:translateY(0);animation-timing-function:ease-out}
-82%{transform:translateY(-5%) rotate(-1deg);animation-timing-function:ease-in}100%{transform:translateY(0) rotate(-1.6deg)}}
+.dstrip.fall{animation:fall 3.4s forwards}
+.dstrip.fall img{animation:dev 4.8s .6s ease-out both}
+@keyframes fall{0%{transform:translateY(-150%);animation-timing-function:cubic-bezier(.3,.15,.35,1)}88%{transform:translateY(0);animation-timing-function:ease-in-out}94%{transform:translateY(-1.5%) rotate(-.6deg)}100%{transform:translateY(0) rotate(-1deg)}}
 .glass{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.16) 0 16%,transparent 28% 60%,rgba(255,255,255,.09) 68%,transparent 78%)}
 .dblob{position:absolute;left:-66px;bottom:-4px;width:66px;overflow:visible;cursor:pointer}
 .dlabel{margin:0;font-size:22px;min-height:1.3em;text-align:center}
@@ -261,6 +261,16 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
 .search input{flex:1;min-height:48px;border:0;border-bottom:2px solid var(--ink);background:transparent;padding:0 4px;font-size:21px}
 .tiny{margin:0;font-size:15px;color:var(--pencil)}.center{text-align:center;margin-top:18px}
 .status{text-align:center;font-size:20px;margin:18px 0 6px;min-height:1em}
+.mapbox{height:min(56vh,400px);margin:8px 0 18px;padding:0;overflow:hidden}
+#map{position:absolute;inset:3px;border-radius:inherit;font-family:"Gochi Hand",cursive}
+#map .leaflet-tile-pane{filter:saturate(.45) sepia(.12) brightness(1.03)}
+.bpin{width:24px;height:36px;background:#161412;color:#fbfaf5;border:2px solid #fbfaf5;border-radius:3px;display:grid;place-items:center;font:18px/1 "Gochi Hand",cursive;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.bpin.sel{background:var(--red);transform:scale(1.2)}
+.mepin{width:46px;height:46px}
+.mepin svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.mepin::after{content:"you";position:absolute;left:50%;top:100%;transform:translateX(-50%);font:16px "Gochi Hand",cursive;background:var(--paper);padding:0 6px;border:1.5px solid var(--ink);border-radius:8px}
+.here{text-align:center;margin:-2px 0 8px;font-size:18px;color:var(--pencil)}
+.leaflet-container a.leaflet-popup-close-button{display:none}
 .radar{margin:8px auto 18px;width:min(100%,340px);aspect-ratio:1;padding:6px}
 .radar svg{display:block;width:100%;height:100%;overflow:visible}
 .radar .pin{cursor:pointer}
@@ -303,7 +313,7 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
     <p class="isub" id="isub">always open · no coins needed</p>
     <button class="boothbtn" id="boothBtn" aria-label="Open the curtain and step inside"><svg id="boothSvg" viewBox="-70 0 430 420" aria-hidden="true"></svg></button>
     <p class="tapme">tap the curtain to step inside</p>
-    <div class="note sk hide" id="note"><video id="memVid" class="hide" controls playsinline></video><p id="wNote"></p></div>
+    <div class="note sk hide" id="note"><video id="memVid" class="hide" controls playsinline></video><p id="wNote"></p><p class="sig" id="wSig"></p></div>
     <div class="ilinks"><button id="noteBtn" class="hide">read Eva's note</button><button id="shareBooth">send this booth to a friend</button></div>
   </div>
 </div>
@@ -355,8 +365,8 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
     <details class="set">
       <summary>settings ✎</summary>
       <div class="setin sk">
-        <div class="row swatch"><span>strip colour</span><div class="seg" id="colSeg"><button data-v="pink"><i style="background:#f7cfd8"></i>pink</button><button data-v="cream"><i style="background:#f4efe4"></i>cream</button><button data-v="black"><i style="background:#161412"></i>black</button><button data-v="sky"><i style="background:#cfe1f3"></i>sky</button><button data-v="mint"><i style="background:#d3ecd9"></i>mint</button><button data-v="lilac"><i style="background:#e2d5f3"></i>lilac</button><button data-v="butter"><i style="background:#f9e9a6"></i>butter</button></div></div>
-        <div class="row"><span>stickers on the strip</span><div class="seg" id="stkSeg"><button data-v="both">cat + hamster</button><button data-v="cat">cat</button><button data-v="ham">hamster</button><button data-v="none">none</button></div></div>
+        <div class="row swatch"><span>strip colour</span><div class="seg" id="colSeg"><button data-v="pink"><i style="background:#f7cfd8"></i>pink</button><button data-v="white"><i style="background:#ffffff"></i>white</button><button data-v="black"><i style="background:#161412"></i>black</button><button data-v="cream"><i style="background:#f4efe4"></i>cream</button><button data-v="sky"><i style="background:#cfe1f3"></i>sky</button><button data-v="mint"><i style="background:#d3ecd9"></i>mint</button><button data-v="lilac"><i style="background:#e2d5f3"></i>lilac</button><button data-v="butter"><i style="background:#f9e9a6"></i>butter</button></div></div>
+        <div class="row"><span>stickers on the strip (tap to mix)</span><div class="seg" id="stkSeg"><button data-v="stars">gold stars</button><button data-v="cat">cat</button><button data-v="ham">hamster</button></div></div>
         <div class="row"><span>film</span><div class="seg" id="filmSeg"><button data-v="classic">black &amp; white</button><button data-v="sepia">sepia</button><button data-v="colour">faded colour</button></div></div>
         <div class="row"><span>poses</span><div class="seg" id="shotSeg"><button data-v="3">3</button><button data-v="4">4</button></div></div>
         <div class="row"><span>timer</span><div class="seg" id="timerSeg"><button data-v="3">3 sec</button><button data-v="5">5 sec</button></div></div>
@@ -390,8 +400,10 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
       <p class="tiny">your location is only used for this search and never saved</p>
     </div>
     <p class="status" id="locStatus" aria-live="polite"></p>
+    <p class="here hide" id="here"></p>
     <div id="results" class="hide">
-      <div class="radar"><svg id="radar" viewBox="0 0 320 320" aria-label="Map of nearby booths around you"></svg></div>
+      <div class="mapbox sk" id="mapbox"><div id="map"></div></div>
+      <div class="radar hide" id="radarBox"><svg id="radar" viewBox="0 0 320 320" aria-label="Map of nearby booths around you"></svg></div>
       <ol class="list" id="locList"></ol>
     </div>
     <div id="noneBox" class="none sk hide">
@@ -405,7 +417,7 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
 <!-- DELIVERY WINDOW -->
 <div class="deliver" id="deliver" role="dialog" aria-modal="true" aria-label="Your strip is coming out">
   <div class="plaque"><b>PHOTOS</b><b>READY IN</b><span>3 sec.</span></div>
-  <div class="chute"><svg class="dblob" id="dblob" viewBox="0 0 120 112" aria-hidden="true"></svg><div class="win2" id="win2" role="button" tabindex="0" aria-label="Take your strip out"><div class="rod"></div><div class="dstrip" id="dstrip"><img id="dimg" alt="your new strip"></div><div class="bar"></div><div class="glass"></div></div></div>
+  <div class="chute"><svg class="dblob" id="dblob" viewBox="0 0 120 112" aria-hidden="true"></svg><div class="win2" id="win2" role="button" tabindex="0" aria-label="Take your strip out"><div class="dstrip" id="dstrip"><img id="dimg" alt="your new strip"></div><div class="glass"></div></div></div>
   <p class="dlabel" id="dlabel">developing…</p>
 </div>
 
@@ -433,8 +445,8 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
       <button class="ib hide" id="delBtn" aria-label="Delete this strip"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg><small>delete</small></button>
     </div>
     <div class="look sk hide" id="look">
-      <div class="row redev swatch"><span>strip colour</span><div class="seg" id="colSeg2"><button data-v="pink"><i style="background:#f7cfd8"></i>pink</button><button data-v="cream"><i style="background:#f4efe4"></i>cream</button><button data-v="black"><i style="background:#161412"></i>black</button><button data-v="sky"><i style="background:#cfe1f3"></i>sky</button><button data-v="mint"><i style="background:#d3ecd9"></i>mint</button><button data-v="lilac"><i style="background:#e2d5f3"></i>lilac</button><button data-v="butter"><i style="background:#f9e9a6"></i>butter</button></div></div>
-      <div class="row redev2"><span>stickers</span><div class="seg" id="stkSeg2"><button data-v="both">cat + hamster</button><button data-v="cat">cat</button><button data-v="ham">hamster</button><button data-v="none">none</button></div></div>
+      <div class="row redev swatch"><span>strip colour</span><div class="seg" id="colSeg2"><button data-v="pink"><i style="background:#f7cfd8"></i>pink</button><button data-v="white"><i style="background:#ffffff"></i>white</button><button data-v="black"><i style="background:#161412"></i>black</button><button data-v="cream"><i style="background:#f4efe4"></i>cream</button><button data-v="sky"><i style="background:#cfe1f3"></i>sky</button><button data-v="mint"><i style="background:#d3ecd9"></i>mint</button><button data-v="lilac"><i style="background:#e2d5f3"></i>lilac</button><button data-v="butter"><i style="background:#f9e9a6"></i>butter</button></div></div>
+      <div class="row redev2"><span>stickers (tap to mix)</span><div class="seg" id="stkSeg2"><button data-v="stars">gold stars</button><button data-v="cat">cat</button><button data-v="ham">hamster</button></div></div>
       <div class="row" id="redev"><span>film</span><div class="seg" id="filmSeg2"><button data-v="classic">b&amp;w</button><button data-v="sepia">sepia</button><button data-v="colour">colour</button></div></div>
       <video id="vidPrev" controls playsinline class="hide"></video>
       <p class="note">on iPhone, download opens the share sheet: tap Save Image to put it in Photos</p>
@@ -458,7 +470,9 @@ const CONFIG = {
   from: 'Eva',
   birthday: { month: 12, day: 20 },
   caption: '',                       // words under the photos; '' = clean strip like a real booth
-  note: "For every time there's no photobooth nearby, this one's always open. Four poses, one strip, as many retakes as you want. Happy birthday, Kitty Kat Meow!",
+  birthdayNote: "Happy birthday, Kitty Kat Meow! You love a photobooth, and there's never one around when you want it, so I made you one that's always open. Four poses, one strip, as many retakes as you want.",
+  note: "Your photobooth is always open. Four poses, one strip, as many retakes as you want.",   // shown on other days
+  signoff: 'love, Eva ♡',
   instagram: '',             // shown as "tag me" next to the strip; set to '' to hide it
   memoryVideo: ''                    // e.g. 'memory.mp4' — put the file next to index.html to show it in the welcome card
 };
@@ -521,7 +535,7 @@ const store = {
 };
 const st = {
   film: store.get('film2', 'classic'), shots: store.get('shots', 4), timer: store.get('timer', 3), rec: store.get('rec', true),
-  caption: store.get('caption2', CONFIG.caption), flipOut: store.get('flipOut', false), stickers: store.get('stickers', 'both'), strip: store.get('stripCol', 'pink'), facing: 'user', stream: null, busy: false,
+  caption: store.get('caption2', CONFIG.caption), flipOut: store.get('flipOut', false), stk: store.get('stk3', { stars: true, cat: true, ham: true }), strip: store.get('stripCol', 'pink'), facing: 'user', stream: null, busy: false,
   frames: null, stripCanvas: null, stripBlob: null, videoBlob: null, rollId: null
 };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -628,7 +642,7 @@ function develop(src, film) {
   return c;
 }
 function rr(x, X, Y, W, H, R) { x.beginPath(); x.moveTo(X + R, Y); x.arcTo(X + W, Y, X + W, Y + H, R); x.arcTo(X + W, Y + H, X, Y + H, R); x.arcTo(X, Y + H, X, Y, R); x.arcTo(X, Y, X + W, Y, R); x.closePath(); }
-const STRIPS = { pink: { bg: '#f7cfd8', ink: '#4a2a33', dood: '#c2566f' }, cream: { bg: '#f4efe4', ink: '#2b2622', dood: '#d8402f' }, black: { bg: '#161412', ink: '#efe8dc', dood: '#efe8dc' }, sky: { bg: '#cfe1f3', ink: '#1f3550', dood: '#4a7fb8' }, mint: { bg: '#d3ecd9', ink: '#1f3d2a', dood: '#3f8f5d' }, lilac: { bg: '#e2d5f3', ink: '#352a4a', dood: '#8a67c2' }, butter: { bg: '#f9e9a6', ink: '#3d3218', dood: '#c98a1a' } };
+const STRIPS = { pink: { bg: '#f7cfd8', ink: '#4a2a33', dood: '#c2566f' }, cream: { bg: '#f4efe4', ink: '#2b2622', dood: '#d8402f' }, black: { bg: '#161412', ink: '#efe8dc', dood: '#efe8dc' }, white: { bg: '#ffffff', ink: '#262626', dood: '#e08aa0' }, sky: { bg: '#cfe1f3', ink: '#1f3550', dood: '#4a7fb8' }, mint: { bg: '#d3ecd9', ink: '#1f3d2a', dood: '#3f8f5d' }, lilac: { bg: '#e2d5f3', ink: '#352a4a', dood: '#8a67c2' }, butter: { bg: '#f9e9a6', ink: '#3d3218', dood: '#c98a1a' } };
 function doodle(x, kind, cx, cy, s, col) {
   x.save(); x.translate(cx, cy); x.strokeStyle = x.fillStyle = col; x.lineWidth = 3.4; x.lineCap = 'round'; x.lineJoin = 'round';
   if (kind === 0) { x.beginPath(); x.moveTo(0, s * .45); x.bezierCurveTo(-s, -s * .2, -s * .5, -s * .9, 0, -s * .35); x.bezierCurveTo(s * .5, -s * .9, s, -s * .2, 0, s * .45); x.fill(); }
@@ -664,7 +678,7 @@ async function renderStrip(frames, film) {
     if (i < n - 1) doodle(x, i % 3, M + 80 + rnd() * (FW - 160), y + FH + G / 2, 28, col.dood);
   }
   /* gold star stickers on the photo corners */
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n && st.stk.stars; i++) {
     const y = M + i * (FH + G), corners = [[M + 44, y + 44], [M + FW - 44, y + 44], [M + 44, y + FH - 44], [M + FW - 44, y + FH - 44]];
     const a = corners[Math.floor(rnd() * 4)], b = corners[(corners.indexOf(a) + 1 + Math.floor(rnd() * 3)) % 4];
     goldStar(x, a[0] + (rnd() - .5) * 20, a[1] + (rnd() - .5) * 20, 48 + rnd() * 16, rnd() - .5);
@@ -674,7 +688,7 @@ async function renderStrip(frames, film) {
   }
   /* bottom: handwritten title + date (+ the cat) */
   const cap = captionText() || "kat's photobooth", fy = H - F;
-  const stk = st.stickers, side = stk !== 'none', catW = stk === 'both' ? 300 : stk === 'cat' ? 190 : stk === 'ham' ? 130 : 0;
+  const stk = st.stk.cat && st.stk.ham ? 'both' : st.stk.cat ? 'cat' : st.stk.ham ? 'ham' : 'none', side = stk !== 'none', catW = stk === 'both' ? 300 : stk === 'cat' ? 190 : stk === 'ham' ? 130 : 0;
   x.fillStyle = col.ink; x.textAlign = side ? 'left' : 'center';
   let fs = 80; do { x.font = fs + 'px "Gochi Hand","Comic Sans MS",cursive'; fs -= 2; } while (x.measureText(cap).width > W - 130 - catW - 70 && fs > 26);
   const tx = side ? M + 4 : W / 2, tw = x.measureText(cap).width;
@@ -768,23 +782,21 @@ function drawRec() {
     x.fillStyle = metal(200, 300, 320, 760, 1); x.fillRect(200, 300, 320, 760);
     const ig = x.createLinearGradient(WX, 0, WX + WW, 0); ig.addColorStop(0, '#1f1f1f'); ig.addColorStop(.28, '#4a4a47'); ig.addColorStop(.62, '#383836'); ig.addColorStop(1, '#1c1c1c'); x.fillStyle = ig; x.fillRect(WX, WY, WW, WH);
     x.save(); x.beginPath(); x.rect(WX, WY, WW, WH); x.clip();
-    const barY = WY + WH * .34; x.fillStyle = metal(WX + WW * .24, barY, 9, WH, 1); x.fillRect(WX + WW * .24, barY, 9, WH);
-    const sw = WW * .48, sh = s.height * sw / s.width, sx = WX + WW * .91 - sw, fy = WY + WH - 6 - sh, start = WY - sh * 1.05;
-    const k = Math.min(1, Math.max(0, (el - 1.1) / .8)), y = start + (fy - start) * k * k, land = el - 1.9, bounce = land > 0 && land < .35 ? -Math.sin(land / .35 * Math.PI) * 18 : 0;
+    const sw = WW * .52, sh = s.height * sw / s.width, sx = WX + (WW - sw) / 2, fy = WY + WH - 6 - sh, start = WY - sh * 1.05;
+    const k = Math.min(1, Math.max(0, (el - 1.1) / 3)), y = start + (fy - start) * (1 - Math.pow(1 - k, 2.2)), bounce = 0;
     x.drawImage(s, sx, y + bounce, sw, sh);
     const dev = Math.min(1, Math.max(0, (el - 1.4) / 2.2)); if (dev < 1) { x.globalAlpha = (1 - dev) * .8; x.fillStyle = '#efece4'; x.fillRect(sx, y + bounce, sw, sh); x.globalAlpha = 1; }
-    x.fillStyle = metal(WX - 4, barY, WW + 8, 14, 0); x.fillRect(WX - 4, barY, WW + 8, 14);
     const gl = x.createLinearGradient(WX, WY, WX + WW, WY + WH * .4); gl.addColorStop(0, 'rgba(255,255,255,.16)'); gl.addColorStop(.2, 'rgba(255,255,255,0)'); x.fillStyle = gl; x.fillRect(WX, WY, WW, WH);
     x.restore();
     drawHam(x, 106, 1060 - 106 * .75, .75, '#262626', '#fbfaf5');
-    if (el > 2.4) { x.globalAlpha = Math.min(1, (el - 2.4) / .6); x.fillStyle = '#262626'; x.font = hand(50); x.fillText('printed for ' + CONFIG.name + ' ♡', VW / 2, 1150); x.globalAlpha = 1; }
+    if (el > 4.2) { x.globalAlpha = Math.min(1, (el - 4.2) / .6); x.fillStyle = '#262626'; x.font = hand(50); x.fillText('printed for ' + CONFIG.name + ' ♡', VW / 2, 1150); x.globalAlpha = 1; }
   }
   requestAnimationFrame(drawRec);
 }
 async function finishRecorder(strip) {
   if (!rv) return null;
   rv.strip = strip; rv.phase = 'reveal'; rv.t0 = performance.now();
-  await sleep(4600);
+  await sleep(5800);
   return new Promise(res => {
     const r = rv; rv = null;
     r.mr.onstop = () => { r.on = false; const type = (r.mr.mimeType || r.mime || 'video/webm').split(';')[0]; res(r.chunks.length ? new Blob(r.chunks, { type }) : null); };
@@ -842,7 +854,7 @@ async function showStrip(frames, fresh, open = true) {
 }
 function openSheet() {
   $('#sheetTitle').textContent = isBday ? 'happy birthday, ' + CONFIG.name + '!' : 'your photostrip!';
-  $('#redev').classList.toggle('hide', !st.frames); document.querySelector('.redev').classList.toggle('hide', !st.frames); document.querySelector('.redev2').classList.toggle('hide', !st.frames); if (st.frames) stk2Set(st.stickers); if (st.frames) col2Set(st.strip); $('#lookBtn').classList.toggle('hide', !st.frames); $('#lookBtn').previousElementSibling.classList.toggle('hide', !st.frames); $('#look').classList.add('hide'); $('.delwrap').classList.add('hide'); $('#lookBtn').setAttribute('aria-expanded', 'false'); $('#delBtn').classList.add('hide'); 
+  $('#redev').classList.toggle('hide', !st.frames); document.querySelector('.redev').classList.toggle('hide', !st.frames); document.querySelector('.redev2').classList.toggle('hide', !st.frames); if (st.frames) syncStk(); if (st.frames) col2Set(st.strip); $('#lookBtn').classList.toggle('hide', !st.frames); $('#lookBtn').previousElementSibling.classList.toggle('hide', !st.frames); $('#look').classList.add('hide'); $('.delwrap').classList.add('hide'); $('#lookBtn').setAttribute('aria-expanded', 'false'); $('#delBtn').classList.add('hide'); 
   if (st.frames) film2Set(st.film); showVideo();
   img.classList.remove('pop'); void img.offsetWidth; img.classList.add('pop');
   sheet.classList.add('on'); sheet.scrollTop = 0; document.body.style.overflow = 'hidden';
@@ -866,8 +878,9 @@ function printToSlot() {
   const wait = Math.max(0, 1600 - (performance.now() - deliverT0));
   setTimeout(() => {
     void ds.offsetWidth; ds.classList.add('fall'); $('#dlabel').textContent = 'here it comes…';
-    setTimeout(() => { noise(.14, 170, .7); noise(.05, 2400, .25); $('#dlabel').textContent = isBday ? 'happy birthday, ' + CONFIG.name + '!' : 'ta-da!'; }, 800);
-    setTimeout(takeOut, 2300);
+    whirr(); setTimeout(whirr, 1500);
+    setTimeout(() => { noise(.1, 170, .4); $('#dlabel').textContent = isBday ? 'happy birthday, ' + CONFIG.name + '!' : 'ta-da!'; }, 3000);
+    setTimeout(takeOut, 4300);
   }, wait);
 }
 function takeOut() { if (!delivering || !$('#dimg').src) return; delivering = false; $('#deliver').classList.remove('on'); openSheet(); setTimeout(() => toast('saved to my strips ♡'), 700); }
@@ -887,12 +900,19 @@ function showVideo() {
   $('#saveVid').disabled = !st.videoBlob;
   $('#saveVid').querySelector('small').textContent = st.videoBlob ? 'video' : 'finishing…';
 }
-let col2Set, stk2Set;
-const setStk1 = seg($('#stkSeg'), st.stickers, v => { st.stickers = v; store.set('stickers', v); stk2Set(v); });
-stk2Set = seg($('#stkSeg2'), st.stickers, async v => {
-  st.stickers = v; store.set('stickers', v); setStk1(v);
+let col2Set;
+function segMulti(el, onChange) {
+  const sync = () => el.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(!!st.stk[b.dataset.v])));
+  el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.stk[b.dataset.v] = !st.stk[b.dataset.v]; store.set('stk3', st.stk); syncStk(); onChange(); });
+  return sync;
+}
+const stkSyncs = [];
+const syncStk = () => stkSyncs.forEach(f => f());
+stkSyncs.push(segMulti($('#stkSeg'), () => {}));
+stkSyncs.push(segMulti($('#stkSeg2'), async () => {
   if (!st.frames) return; st.stripCanvas = await renderStrip(st.frames, st.film); st.stripBlob = await toBlob(st.stripCanvas); setImg(st.stripBlob, false); rollUpdate({ strip: st.stripBlob });
-});
+}));
+syncStk();
 const setCol1 = seg($('#colSeg'), st.strip, v => { st.strip = v; store.set('stripCol', v); col2Set(v); });
 col2Set = seg($('#colSeg2'), st.strip, async v => {
   st.strip = v; store.set('stripCol', v); setCol1(v);
@@ -1038,7 +1058,7 @@ async function findAt(la, lo, place) {
     radius = r / 1000; if (rows.length) break;
   }
   finding = false;
-  if (!rows.length) { status(''); $('#noneMsg').textContent = 'no booths mapped within ' + radius + ' km of ' + place + ' yet. these might find one:'; $('#noneBox').classList.remove('hide'); return; }
+  if (!rows.length) { $('#locList').innerHTML = ''; $('#results').classList.remove('hide'); tryMap([], la, lo); status(''); $('#noneMsg').textContent = 'no booths mapped within ' + radius + ' km of ' + place + ' yet. these might find one:'; $('#noneBox').classList.remove('hide'); return; }
   status(rows.length + (rows.length > 1 ? ' booths' : ' booth') + ' near ' + place + '! tap one');
   showBooths(rows, la, lo);
 }
@@ -1059,9 +1079,34 @@ function showBooths(rows, la, lo) {
     info.append(b, sm); li.append(n, info, a); li.addEventListener('click', e => { if (e.target !== a) pick(i, false); }); list.append(li);
   });
   svg.querySelectorAll('.pin').forEach(p => p.addEventListener('click', () => pick(+p.dataset.i, true)));
-  $('#results').classList.remove('hide'); pick(0, false);
+  $('#results').classList.remove('hide'); tryMap(rows, la, lo).then(() => pick(0, false));
+}
+/* real map (OpenStreetMap via Leaflet); falls back to the drawn radar if it can't load */
+let leafletP = null, map = null, markers = [], meMarker = null;
+function loadLeaflet() {
+  if (window.L) return Promise.resolve(true);
+  return leafletP || (leafletP = new Promise(res => { const sc = document.createElement('script'); sc.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; sc.onload = () => res(!!window.L); sc.onerror = () => res(false); document.head.append(sc); setTimeout(() => res(!!window.L), 12000); }));
+}
+const meIcon = () => L.divIcon({ className: 'mepin', iconSize: [46, 46], iconAnchor: [23, 23], html: `<svg viewBox="20 8 80 90"><path d="${CAT.head}" fill="#fbfaf5" stroke="#262626" stroke-width="3"/><path d="${CAT.face}" fill="none" stroke="#262626" stroke-width="2.6" stroke-linecap="round"/><circle cx="49" cy="58" r="3.2" fill="#262626"/><circle cx="63" cy="58" r="3.2" fill="#262626"/></svg>` });
+const pinIcon = (n, sel) => L.divIcon({ className: '', iconSize: [24, 36], iconAnchor: [12, 36], html: `<div class="bpin${sel ? ' sel' : ''}">${n}</div>` });
+async function tryMap(rows, la, lo) {
+  const ok = await loadLeaflet();
+  $('#mapbox').classList.toggle('hide', !ok); $('#radarBox').classList.toggle('hide', ok);
+  if (!ok) return false;
+  if (!map) {
+    map = L.map('map', { zoomControl: true, attributionControl: true, tap: true });
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd', attribution: '&copy; OpenStreetMap contributors &copy; CARTO' }).addTo(map);
+  }
+  markers.forEach(m => m.remove()); markers = []; meMarker?.remove();
+  meMarker = L.marker([la, lo], { icon: meIcon(), zIndexOffset: 1000, keyboard: false }).addTo(map);
+  rows.forEach((r, i) => { const m = L.marker([r.a, r.b], { icon: pinIcon(i + 1, i === 0), title: r.name }).addTo(map); m.on('click', () => pick(i, true)); markers.push(m); });
+  map.invalidateSize();
+  if (rows.length) map.fitBounds(L.latLngBounds([[la, lo], ...rows.map(r => [r.a, r.b])]).pad(.15), { maxZoom: 16 }); else map.setView([la, lo], 14);
+  setTimeout(() => map.invalidateSize(), 250);
+  return true;
 }
 function pick(i, scroll) {
+  markers.forEach((m, k) => m.setIcon(pinIcon(k + 1, k === i))); if (markers[i] && map && map._loaded) map.panTo(markers[i].getLatLng(), { animate: true });
   document.querySelectorAll('#locList li').forEach((li, k) => li.classList.toggle('sel', k === i));
   document.querySelectorAll('#radar .pin').forEach(p => p.querySelector('rect').setAttribute('fill', +p.dataset.i === i ? '#d8402f' : '#161412'));
   const p = document.querySelector(`#radar .pin[data-i="${i}"]`); p?.parentNode.append(p);
@@ -1070,10 +1115,16 @@ function pick(i, scroll) {
 $('#nearBtn').addEventListener('click', () => {
   if (!navigator.geolocation) { status("this browser can't share your location. type a city instead"); return; }
   status('asking where you are… (tap Allow)');
-  navigator.geolocation.getCurrentPosition(p => { store.set('lastPlace', null); findAt(p.coords.latitude, p.coords.longitude, 'you'); },
+  navigator.geolocation.getCurrentPosition(p => {
+    store.set('lastPlace', null); const { latitude: la, longitude: lo } = p.coords;
+    $('#here').classList.add('hide');
+    fetch(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=14&lat=${la}&lon=${lo}`).then(r => r.json()).then(j => { const a = j.address || {}, nm = [a.suburb || a.neighbourhood || a.city_district || a.town || a.village, a.city || a.state].filter(Boolean).join(', '); if (nm) { $('#here').textContent = "you're in " + nm; $('#here').classList.remove('hide'); } }).catch(() => {});
+    findAt(la, lo, 'you');
+  },
     () => status("couldn't get your location. type a city instead"), { timeout: 15000, maximumAge: 300000 });
 });
 $('#cityForm').addEventListener('submit', async e => {
+  $('#here').classList.add('hide');
   e.preventDefault(); const q = $('#cityIn').value.trim(); if (!q) { $('#cityIn').focus(); return; }
   $('#cityIn').blur(); status('finding ' + q + '…');
   try {
@@ -1212,7 +1263,9 @@ $('#dblob .ham').addEventListener('animationend', e => e.currentTarget.classList
 blob.addEventListener('click', e => { e.stopPropagation(); audio(); blob.classList.remove('boing'); void blob.getBBox(); setTimeout(() => blob.classList.add('boing'), 0); beep(1400, .08, .08); setTimeout(() => beep(1800, .1, .07), 90); });
 blob.addEventListener('animationend', () => blob.classList.remove('boing'));
 if (isBday) { $('#isub').textContent = 'happy birthday, ' + CONFIG.name + '!'; }
-$('#wNote').textContent = CONFIG.note + ' — ' + CONFIG.from;
+/* birthday wording for the week around her birthday (and her first visit in December), everyday wording otherwise */
+const bdayWeek = (() => { const b = new Date(now.getFullYear(), CONFIG.birthday.month - 1, CONFIG.birthday.day); return Math.abs(now - b) < 7 * 864e5 || (!store.get('welcomed', false) && now.getMonth() === CONFIG.birthday.month - 1); })();
+$('#wNote').textContent = bdayWeek ? CONFIG.birthdayNote : CONFIG.note; $('#wSig').textContent = CONFIG.signoff;
 if (CONFIG.memoryVideo) { const mv = $('#memVid'); mv.src = CONFIG.memoryVideo; mv.classList.remove('hide'); }
 const showNote = !store.get('welcomed', false) || (isBday && store.get('bdaySeen', '') !== String(now.getFullYear()));
 $('#note').classList.toggle('hide', !showNote); $('#noteBtn').classList.toggle('hide', showNote);
