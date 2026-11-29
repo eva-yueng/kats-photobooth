@@ -1095,7 +1095,7 @@ async function tryMap(rows, la, lo) {
   if (!ok) return false;
   if (!map) {
     map = L.map('map', { zoomControl: true, attributionControl: true, tap: true });
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd', attribution: '&copy; OpenStreetMap contributors &copy; CARTO' }).addTo(map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
   }
   markers.forEach(m => m.remove()); markers = []; meMarker?.remove();
   meMarker = L.marker([la, lo], { icon: meIcon(), zIndexOffset: 1000, keyboard: false }).addTo(map);
