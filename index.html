@@ -293,6 +293,7 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
 .list b{display:block;font-weight:400;font-size:21px;line-height:1.1}.list small{color:var(--pencil);font-size:16px}
 .list a{color:var(--paper);background:var(--ink);border-radius:var(--wob);padding:8px 12px;text-decoration:none;font-size:17px;text-align:center}
 .lacts{display:grid;gap:6px;justify-items:stretch}
+.live{margin:18px auto 0;max-width:560px;text-align:center}.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}.chip{font:inherit;font-size:16px;padding:6px 12px;border:2px solid var(--ink,#262626);border-radius:999px;background:#fff;color:inherit;text-decoration:none;box-shadow:2px 2px 0 var(--ink,#262626)}.chip:active{transform:translate(2px,2px);box-shadow:none}
 .list a.ph{background:none;color:var(--ink);border:1.5px solid var(--ink);padding:5px 10px;font-size:15px}
 .none{padding:18px;display:grid;gap:12px;text-align:center;justify-items:center}.none p{margin:0;font-size:20px}
 .none .actions{justify-content:center}.none a.btn{text-decoration:none;color:inherit}.none a.btn.ink{color:var(--paper)}
@@ -455,11 +456,12 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
       <div class="radar hide" id="radarBox"><svg id="radar" viewBox="0 0 320 320" aria-label="Map of nearby booths around you"></svg></div>
       <ol class="list" id="locList"></ol>
     </div>
-    <div id="noneBox" class="none sk hide">
-      <p id="noneMsg"></p>
-      <div class="actions"><a class="btn" id="blogs" href="https://www.google.com/search?q=vintage+photo+booth+near+me" target="_blank" rel="noopener">booth blogs &amp; guides ↗</a><a class="btn ink" id="gmaps" href="https://www.google.com/maps/search/vintage+photo+booth" target="_blank" rel="noopener">search Google Maps ↗</a><a class="btn" href="https://www.photobooth.net/locations/" target="_blank" rel="noopener">film booth directory ↗</a></div>
+    <div id="noneBox" class="none sk hide"><p id="noneMsg"></p></div>
+    <div id="live" class="live hide">
+      <p class="tiny">newest spots (opened this month, pop-ups, TikTok finds) — search live for <b id="liveCity">here</b>:</p>
+      <div class="chips"><a class="chip" id="lvMaps" target="_blank" rel="noopener">Google Maps ↗</a><a class="chip" id="lvTok" target="_blank" rel="noopener">TikTok ↗</a><a class="chip" id="lvIg" target="_blank" rel="noopener">Instagram ↗</a><a class="chip" id="lvBlog" target="_blank" rel="noopener">blogs &amp; guides ↗</a><a class="chip" href="https://www.photobooth.net/locations/" target="_blank" rel="noopener">film booth directory ↗</a></div>
     </div>
-    <p class="tiny center">booths come from OpenStreetMap and booth guides (Booth Beacon, Photoautomat, Fotoautomat Wien). vintage film = real chemical booths; digital = modern printers. <a href="#" id="blogs2" target="_blank" rel="noopener">search blogs for more ↗</a></p>
+    <p class="tiny center">booths come live from OpenStreetMap, plus hand-checked picks from city guides (Booth Beacon, Time Out, Streets of Toronto, Fox 5 NY, Photoautomat and more) for Vancouver, Toronto, New York, LA, London, Vienna, Paris and Montréal. vintage film = real chemical booths; digital = modern printers.</p>
   </section>
 </div>
 
@@ -1122,7 +1124,8 @@ const mapLink = (lat, lon, q) => isIOS ? `https://maps.apple.com/?daddr=${lat},$
 const howFar = d => d < 1.6 ? Math.max(1, Math.round(d / 0.08)) + ' min walk' : d < 10 ? d.toFixed(1) + ' km away' : Math.round(d) + ' km away';
 const status = t => { $('#locStatus').textContent = t; };
 let finding = false;
-/* booths from booth guides and blogs (Booth Beacon, photoautomat.de, fotoautomatwien.com, Curiocity), all vintage film booths unless noted. [name, address, lat, lon, note] */
+/* hand-checked booths from city guides and blogs (Booth Beacon, photoautomat.de, fotoautomatwien.com, Curiocity, Streets of Toronto, NOW, Fox 5 NY, Time Out, Russh, Autofoto), last checked Nov 2026.
+   [name, address, lat, lon, note, kind]  kind: omitted = vintage film, 'd' = digital, '?' = guides don't say */
 const GUIDE_BOOTHS = [
   ['Antisocial Skate Shop', '2337 Main St, Vancouver', 49.26409, -123.10119],
   ['Foxhole Cocktail Den', '605 Main St, Vancouver', 49.28035, -123.09975, 'check hours'],
@@ -1150,7 +1153,52 @@ const GUIDE_BOOTHS = [
   ['Max Brown Hotel 7th District', 'Schottenfeldgasse 74, 1070 Wien', 48.20485, 16.34358],
   ['Pratersauna', 'Waldsteingartenstr. 135, 1020 Wien', 48.21326, 16.40491, 'club, check hours'],
   ['The Hoxton Vienna', 'Schwarzenbergplatz 10, 1040 Wien', 48.1986, 16.3761, 'basement'],
-  ['Café Konstantin', 'Prater, by the tram 1 last stop, 1020 Wien', 48.2166, 16.3966]
+  ['Café Konstantin', 'Prater, by the tram 1 last stop, 1020 Wien', 48.2166, 16.3966],
+  /* Toronto (Streets of Toronto, NOW Toronto, Curiocity) */
+  ['Uncle Studios', '46 Ossington Ave, Toronto', 43.64521, -79.41954],
+  ['Penny Arcade Vintage', '1177 Dundas St W, Toronto', 43.64925, -79.42186],
+  ['Four Poses @ Waterworks Food Hall', '50 Brant St, Toronto', 43.64673, -79.39923],
+  ['The Drake Hotel', '1150 Queen St W, Toronto', 43.64325, -79.42452, 'Photoautomat, $5', '?'],
+  ['Fairmont Royal York', '100 Front St W, Toronto', 43.64591, -79.38136, 'Avenues level, by Union Station', 'd'],
+  ["Cherry's High Dive", '488 Wellington St W, Toronto', 43.64351, -79.39837, 'bar, 19+', 'd'],
+  ['SPIN Toronto', '461 King St W, Toronto', 43.6447, -79.39621, 'check hours', '?'],
+  ['Vinny', '480 King St W, Toronto', 43.64539, -79.39614, 'restaurant, free for guests', 'd'],
+  ['Sonic Boom', '215 Spadina Ave, Toronto', 43.65076, -79.39663, 'record store', '?'],
+  ["Harriet's Rooftop, 1 Hotel", '550 Wellington St W, Toronto', 43.64314, -79.40202, 'rooftop bar', 'd'],
+  /* New York (Fox 5 NY, Time Out, Secret NYC, Atlas Obscura) */
+  ['AUTOPHOTO photobooth museum', '121 Orchard St, New York', 40.71947, -73.98966, 'several restored booths, from $8, Tue-Sun 12-10'],
+  ['Old Friend Photobooth', '145 Allen St, New York', 40.72048, -73.99001, '$8, expect a line'],
+  ['Ace Hotel', '20 W 29th St, New York', 40.74567, -73.98816, 'lobby'],
+  ['The Roxy Hotel', '2 6th Ave, New York', 40.71931, -74.00484],
+  ['Brooklyn Film Camera', '855 Grand St, Brooklyn', 40.71241, -73.93963, 'camera shop'],
+  ["Birdy's", '1215 Myrtle Ave, Brooklyn', 40.69757, -73.93152, 'bar, 21+'],
+  ['Untitled', '3 Freeman Alley, New York', 40.72188, -73.99279, '$6', '?'],
+  ["Bubby's", '120 Hudson St, New York', 40.71982, -74.00842, 'restaurant', '?'],
+  ['The Smith Lincoln Square', '1900 Broadway, New York', 40.7716, -73.98187, 'restaurant', '?'],
+  ['The Smith NoMad', '1150 Broadway, New York', 40.74424, -73.98859, 'restaurant', '?'],
+  ['The Folly', '92 W Houston St, New York', 40.72726, -74.0, 'bar', '?'],
+  ['Niagara', '112 Avenue A, New York', 40.72593, -73.98346, 'bar, 21+', '?'],
+  ['Union Pool', '484 Union Ave, Brooklyn', 40.715, -73.95162, 'bar, 21+', '?'],
+  ['Coyote Club', '417 Throop Ave, Brooklyn', 40.68861, -73.94182, 'bar, 21+', '?'],
+  ['Twins Lounge', '732 Manhattan Ave, Brooklyn', 40.72632, -73.95193, 'bar, 21+', '?'],
+  /* Los Angeles (Time Out, Russh) */
+  ['Photo Booth Museum by Photomatica', '3827 W Sunset Blvd, Los Angeles', 34.09157, -118.27929, 'free entry, daily 1-9'],
+  ['The Hunt Vintage', '1554 W Sunset Blvd, Los Angeles', 34.07637, -118.25691],
+  ['The Short Stop', '1455 W Sunset Blvd, Los Angeles', 34.07535, -118.25352, 'bar, 21+'],
+  ["Walt's Bar", '4680 Eagle Rock Blvd, Los Angeles', 34.12967, -118.21664, 'bar, 21+'],
+  ['Love Hour', '523 S Western Ave, Los Angeles', 34.06485, -118.3092, 'bar, 21+'],
+  ['Galerie on Sunset', '8226 Sunset Blvd, West Hollywood', 34.09748, -118.36829],
+  /* London & Manchester (Autofoto, Photobooth.net, Fred Aldous) */
+  ['The Hoxton Shoreditch', '81 Great Eastern St, London', 51.52545, -0.08284, 'lobby, £3'],
+  ['The Hoxton Holborn', '199-206 High Holborn, London', 51.51721, -0.1221, 'lobby'],
+  ['Autofoto @ Kingly Court', 'Kingly Court, Soho, London', 51.51267, -0.13885, 'busy on weekends'],
+  ['Autofoto @ Battersea Power Station', 'Battersea Power Station, London', 51.48177, -0.14458],
+  ['Autofoto @ Hackney Bridge', 'Hackney Bridge, East Bay Ln, London', 51.5443, -0.02126],
+  ['Rough Trade East', '91 Brick Ln, London', 51.52129, -0.07032, 'record store', '?'],
+  ['Fred Aldous', '37 Lever St, Manchester', 53.48247, -2.23419, '1968 Photo-Me booth, £3'],
+  /* Montréal & Paris */
+  ['Place-des-Arts metro booth', 'Place-des-Arts station, Montréal', 45.50803, -73.56832, 'by the Jeanne-Mance exit'],
+  ['Fotoautomat @ Palais de Tokyo', '13 Av. du Président Wilson, Paris', 48.86463, 2.29647],
 ];
 /* several free map servers; ask them all at once and use whichever answers first */
 const OVERPASS = ['https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
@@ -1175,11 +1223,20 @@ async function overpassLive(la, lo, r) {
   } catch (e) { return null; }
   finally { clearTimeout(timer); ctls.forEach(c => c.abort()); }
 }
+/* live searches so brand-new booths (pop-ups, TikTok finds) show up too */
+function setLive(la, lo, place) {
+  const city = place === 'you' ? 'near me' : place.split(',')[0].trim(), tag = place === 'you' ? 'photobooth' : city.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '') + 'photobooth';
+  $('#liveCity').textContent = place === 'you' ? 'near you' : city;
+  $('#lvMaps').href = `https://www.google.com/maps/search/photo+booth/@${la},${lo},13z`;
+  $('#lvTok').href = 'https://www.tiktok.com/search?q=' + encodeURIComponent('photobooth ' + city);
+  $('#lvIg').href = 'https://www.instagram.com/explore/tags/' + tag + '/';
+  $('#lvBlog').href = 'https://www.google.com/search?q=' + encodeURIComponent('best vintage photo booths ' + city + ' ' + new Date().getFullYear());
+  $('#live').classList.remove('hide');
+}
 async function findAt(la, lo, place) {
   if (finding) return; finding = true;
   $('#results').classList.add('hide'); $('#noneBox').classList.add('hide');
-  $('#gmaps').href = `https://www.google.com/maps/search/photo+booth/@${la},${lo},13z`;
-  const bq = 'https://www.google.com/search?q=' + encodeURIComponent('vintage photo booth ' + (place === 'you' ? 'near me' : place) + ' blog'); $('#blogs').href = bq; $('#blogs2').href = bq;
+  setLive(la, lo, place);
   status('looking for booths around ' + place + '… (a few seconds)');
   let rows = [], radius = 0, mapDown = false;
   lastFind = { la, lo, place };
@@ -1206,17 +1263,20 @@ const kindOf = n => /photoautomat|fotoautomat|analog|chemi/i.test(n) ? 'vintage 
 function mergeBooths(el, la, lo, radius) {
   const osm = el.map(e => { const a = e.lat ?? e.center?.lat, b = e.lon ?? e.center?.lon, t = e.tags || {}, nm = t.name || t.brand || t.operator || 'photo booth';
     return { a, b, name: nm, where: [t['addr:street'] && (t['addr:housenumber'] ? t['addr:street'] + ' ' + t['addr:housenumber'] : t['addr:street']), t['addr:city']].filter(Boolean).join(', ') || t.description || '', kind: kindOf([nm, t.brand, t.operator, t.description].join(' ')), src: 'map' }; });
-  const guide = GUIDE_BOOTHS.map(g => ({ a: g[2], b: g[3], name: g[0], where: g[1], kind: 'vintage film', note: g[4] || '', src: 'guide' }));
+  const guide = GUIDE_BOOTHS.map(g => ({ a: g[2], b: g[3], name: g[0], where: g[1], kind: g[5] === 'd' ? 'digital' : g[5] === '?' ? '' : 'vintage film', note: g[4] || '', src: 'guide' }));
   const all = guide.slice();
   osm.forEach(o => { if (o.a != null && !guide.some(g => km(g.a, g.b, o.a, o.b) < .06)) all.push(o); });
   return all.map(r => ({ ...r, d: km(la, lo, r.a, r.b) })).filter(r => r.d <= radius).sort((x, y) => x.d - y.d).slice(0, 80);
 }
 let allRows = [], lastFind = null;
 function renderFound() {
-  const only = $('#filmOnly').checked, rows = only ? allRows.filter(r => r.kind === 'vintage film') : allRows, nV = allRows.filter(r => r.kind === 'vintage film').length;
-  $('#filmOnlyRow').classList.toggle('hide', !nV || nV === allRows.length);
-  if (!rows.length) { status('no vintage film booths nearby; untick the box to see all'); $('#locList').innerHTML = ''; return; }
-  status(rows.length + (rows.length > 1 ? ' booths' : ' booth') + ' near ' + lastFind.place + (nV ? ' · ' + nV + ' vintage film' : '') + '! tap one');
+  const nV = allRows.filter(r => r.kind === 'vintage film').length, canFilter = nV > 0 && nV < allRows.length;
+  $('#filmOnlyRow').classList.toggle('hide', !canFilter);
+  if (!canFilter) $('#filmOnly').checked = false;
+  const only = $('#filmOnly').checked, rows = only ? allRows.filter(r => r.kind === 'vintage film') : allRows;
+  const near = rows.length ? rows[0].d : 0;
+  status(near > 8 ? 'nothing right in ' + lastFind.place + ' yet, the closest ' + (rows.length > 1 ? rows.length + ' booths are' : 'booth is') + ' ' + Math.round(near) + '+ km away · check TikTok & Maps below for brand-new ones'
+    : rows.length + (rows.length > 1 ? ' booths' : ' booth') + ' near ' + lastFind.place + (nV ? ' · ' + nV + ' vintage film' : '') + '! tap one');
   showBooths(rows, lastFind.la, lastFind.lo);
 }
 let needAddr = [], addrRun = 0;
