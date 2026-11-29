@@ -58,8 +58,10 @@ h1{margin:0;font-size:clamp(38px,10vw,52px);line-height:1;font-weight:400;displa
 /* the cat: taps meow, a long press purrs, eyes follow your finger */
 .catwrap{position:absolute;right:-10px;bottom:calc(100% - 3px);width:120px;z-index:7;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
 .catwrap svg{display:block;width:100%;height:auto;overflow:visible}
-.hamwrap{position:absolute;left:-4px;bottom:calc(100% - 4px);width:74px;z-index:7;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.hamwrap svg{display:block;width:100%;height:auto;overflow:visible}
+.hamwrap{position:absolute;left:-4px;bottom:calc(100% - 4px);z-index:7;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.hamwrap img{display:block;width:100%;height:auto;-webkit-user-drag:none}
+.hamwrap{width:84px}
+.dblob img{display:block;width:100%;height:auto}
 .say2{position:absolute;left:calc(100% - 8px);bottom:58px;width:max-content;max-width:150px;padding:4px 12px 2px;background:var(--paper);border:2px solid var(--ink);border-radius:var(--wob);font-size:18px;line-height:1.15;opacity:0;transform:translateY(6px) scale(.9);transform-origin:left bottom;transition:opacity .2s,transform .2s;pointer-events:none}
 .say2.on{opacity:1;transform:none}
 .swatch .seg button{display:inline-flex;align-items:center;gap:6px}
@@ -196,7 +198,7 @@ background:linear-gradient(90deg,#1f1f1f,#4a4a47 28%,#383836 62%,#1c1c1c);box-sh
 .dstrip.fall img{animation:dev 4.8s .6s ease-out both}
 @keyframes fall{0%{transform:translateY(-150%);animation-timing-function:cubic-bezier(.3,.15,.35,1)}88%{transform:translateY(0);animation-timing-function:ease-in-out}94%{transform:translateY(-1.5%) rotate(-.6deg)}100%{transform:translateY(0) rotate(-1deg)}}
 .glass{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.16) 0 16%,transparent 28% 60%,rgba(255,255,255,.09) 68%,transparent 78%)}
-.dblob{position:absolute;left:-66px;bottom:-4px;width:66px;overflow:visible;cursor:pointer}
+.dblob{position:absolute;left:-74px;bottom:-4px;width:76px;cursor:pointer}
 .dlabel{margin:0;font-size:22px;min-height:1.3em;text-align:center}
 
 @media(prefers-reduced-motion:reduce){.dstrip.fall{animation:none;transform:none}}
@@ -332,7 +334,7 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
     <div class="stage">
       <div class="hamwrap" id="hamster" role="button" tabindex="0" aria-label="Boop the hamster">
         <div class="say2" id="say2" aria-live="polite"></div>
-        <svg viewBox="0 0 120 112" aria-hidden="true"></svg>
+        <img class="ham" src="friend.png" alt="" draggable="false">
       </div>
       <div class="catwrap" id="cat" role="button" tabindex="0" aria-label="Pet the cat">
         <div class="say" id="say" aria-live="polite"></div>
@@ -417,7 +419,7 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
 <!-- DELIVERY WINDOW -->
 <div class="deliver" id="deliver" role="dialog" aria-modal="true" aria-label="Your strip is coming out">
   <div class="plaque"><b>PHOTOS</b><b>READY IN</b><span>3 sec.</span></div>
-  <div class="chute"><svg class="dblob" id="dblob" viewBox="0 0 120 112" aria-hidden="true"></svg><div class="win2" id="win2" role="button" tabindex="0" aria-label="Take your strip out"><div class="dstrip" id="dstrip"><img id="dimg" alt="your new strip"></div><div class="glass"></div></div></div>
+  <div class="chute"><span class="dblob" id="dblob" aria-hidden="true"><img class="ham" src="friend.png" alt=""></span><div class="win2" id="win2" role="button" tabindex="0" aria-label="Take your strip out"><div class="dstrip" id="dstrip"><img id="dimg" alt="your new strip"></div><div class="glass"></div></div></div>
   <p class="dlabel" id="dlabel">developing…</p>
 </div>
 
@@ -502,7 +504,9 @@ const hamMarkup = (cls = '') => `<g class="ham ${cls}" fill="none" stroke="#2626
 <ellipse class="cheek" cx="38" cy="68" rx="8.5" ry="5.5" fill="#f4a6b8" stroke="none" opacity=".85"/><ellipse class="cheek" cx="82" cy="68" rx="8.5" ry="5.5" fill="#f4a6b8" stroke="none" opacity=".85"/>
 <g class="heyes"><circle cx="47" cy="56" r="3.3" fill="#262626" stroke="none"/><circle cx="73" cy="56" r="3.3" fill="#262626" stroke="none"/><circle cx="48.2" cy="54.8" r="1" fill="#fff" stroke="none"/><circle cx="74.2" cy="54.8" r="1" fill="#fff" stroke="none"/></g>
 <ellipse cx="60" cy="62.5" rx="3.2" ry="2.3" fill="#f08aa3" stroke-width="1.4"/><path d="${HAM.lines}"/><path d="${HAM.whisk}" stroke-width="1.6"/></g>`;
+const friendImg = new Image(); friendImg.src = 'friend.png';
 function drawHam(x, X, Y, sc, ink, fill) {
+  if (friendImg.complete && friendImg.naturalWidth) { const w = 120 * sc * 1.05, h = w * friendImg.naturalHeight / friendImg.naturalWidth; x.drawImage(friendImg, X, Y + 108 * sc - h, w, h); return; }
   x.save(); x.translate(X, Y); x.scale(sc, sc); x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = ink; x.lineWidth = 2.4;
   const P = d => new Path2D(d);
   [HAM.earL, HAM.earR].forEach(d => { x.fillStyle = fill; x.fill(P(d)); x.stroke(P(d)); });
@@ -660,7 +664,7 @@ function goldStar(x, cx, cy, r, rot) {
   x.fillStyle = 'rgba(255,255,255,.55)'; x.beginPath(); x.arc(-r * .18, -r * .3, r * .12, 0, 7); x.fill(); x.restore();
 }
 async function renderStrip(frames, film) {
-  await fontsReady;
+  await fontsReady; try { await friendImg.decode(); } catch (e) {}
   const col = STRIPS[st.strip] || STRIPS.pink, n = frames.length, M = 58, G = 34, F = 230;
   const W = FW + 2 * M, H = M + n * FH + (n - 1) * G + F, c = mk(W, H), x = c.getContext('2d');
   x.fillStyle = col.bg; x.fillRect(0, 0, W, H);
@@ -1147,13 +1151,13 @@ const catMarkup = () => `<g class="tailg"><path d="${CAT.tail}" stroke="#262626"
 <path d="${CAT.head}" fill="#fbfaf5" stroke="#262626" stroke-width="2.6"/><path d="${CAT.face}" stroke="#262626" stroke-width="2.4"/>
 <g class="eyes"><circle class="eye-o" cx="49" cy="58" r="2.8" fill="#262626"/><circle class="eye-o" cx="63" cy="58" r="2.8" fill="#262626"/><path class="happy" d="${CAT.happy}" stroke="#262626" stroke-width="2.4"/></g>`;
 catSvg.innerHTML = catMarkup();
-const hamEl = $('#hamster'), say2 = $('#say2'); hamEl.querySelector('svg').innerHTML = hamMarkup();
+const hamEl = $('#hamster'), say2 = $('#say2');
 let say2T;
 function hamSay(t, ms = 2000) { say2.textContent = t; say2.classList.add('on'); clearTimeout(say2T); say2T = setTimeout(() => say2.classList.remove('on'), ms); }
 const squeak = () => { beep(1500, .07, .09); setTimeout(() => beep(1900, .09, .08), 80); setTimeout(() => beep(1700, .08, .06), 170); };
 const HLINES = ['squeak!', 'hi ' + CONFIG.name + '!', 'cheeks full of love', 'one more strip?', 'eep!', 'happy birthday!'];
 let htaps = 0;
-const hamBoop = () => { audio(); squeak(); const g = hamEl.querySelector('.ham'); g.classList.remove('boing'); void g.getBBox(); g.classList.add('boing'); hamSay(HLINES[htaps++ % HLINES.length]); };
+const hamBoop = () => { audio(); squeak(); const g = hamEl.querySelector('.ham'); g.classList.remove('boing'); void g.offsetWidth; g.classList.add('boing'); hamSay(HLINES[htaps++ % HLINES.length]); };
 hamEl.addEventListener('click', hamBoop);
 hamEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hamBoop(); } });
 hamEl.querySelector('.ham').addEventListener('animationend', e => e.currentTarget.classList.remove('boing'));
@@ -1235,7 +1239,7 @@ const OLDBLOB = `<g class="blob" id="blob"><path d="M-12 403 C-18 366 -8 342 12 
 const folds = [64, 82, 100, 118, 136, 154, 170].map(x => `M${x} 97 Q${x - 4} 200 ${x + 2} 318`).join(' ');
 $('#boothSvg').innerHTML = `<g fill="none" stroke="#262626" stroke-linecap="round" stroke-linejoin="round">
 <path d="M-68 403 H354" stroke-width="2.2"/>
-<g class="blob" id="blob"><g transform="translate(-66 342) scale(.56)">${hamMarkup()}</g></g>
+<g class="blob" id="blob"><image href="friend.png" x="-70" y="341" width="72" height="63"/></g>
 <rect x="30" y="74" width="222" height="328" fill="#fbfaf5" stroke-width="2.6"/>
 <path d="M26 71 L255 76 L249 405 L33 400 Z" stroke-width="1.2" opacity=".5"/>
 <rect x="62" y="22" width="158" height="44" rx="6" fill="#262626" stroke="none"/>
@@ -1257,10 +1261,9 @@ $('#boothSvg').innerHTML = `<g fill="none" stroke="#262626" stroke-linecap="roun
 ${[0, 1, 2, 3].map(i => `<rect x="206" y="${296 + i * 20}" width="20" height="17" fill="${['#8a857c', '#6f6a62', '#9a958b', '#7b766e'][i]}" stroke="none"/>`).join('')}
 </g><g transform="translate(258 331) scale(.52)">${catMarkup()}</g>`;
 const blob = $('#blob');
-$('#dblob').innerHTML = hamMarkup();
-$('#dblob').addEventListener('click', () => { const b = $('#dblob .ham'); audio(); b.classList.remove('boing'); void b.getBBox(); b.classList.add('boing'); beep(1400, .08, .08); setTimeout(() => beep(1800, .1, .07), 90); });
+$('#dblob').addEventListener('click', () => { const b = $('#dblob .ham'); audio(); b.classList.remove('boing'); void b.offsetWidth; b.classList.add('boing'); beep(1400, .08, .08); setTimeout(() => beep(1800, .1, .07), 90); });
 $('#dblob .ham').addEventListener('animationend', e => e.currentTarget.classList.remove('boing'));
-blob.addEventListener('click', e => { e.stopPropagation(); audio(); blob.classList.remove('boing'); void blob.getBBox(); setTimeout(() => blob.classList.add('boing'), 0); beep(1400, .08, .08); setTimeout(() => beep(1800, .1, .07), 90); });
+blob.addEventListener('click', e => { e.stopPropagation(); audio(); blob.classList.remove('boing'); void blob.getBoundingClientRect(); setTimeout(() => blob.classList.add('boing'), 0); beep(1400, .08, .08); setTimeout(() => beep(1800, .1, .07), 90); });
 blob.addEventListener('animationend', () => blob.classList.remove('boing'));
 if (isBday) { $('#isub').textContent = 'happy birthday, ' + CONFIG.name + '!'; }
 /* birthday wording for the week around her birthday (and her first visit in December), everyday wording otherwise */
