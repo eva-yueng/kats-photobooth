@@ -277,12 +277,13 @@ details.set summary::-webkit-details-marker{display:none}
     <details class="set">
       <summary>settings ✎</summary>
       <div class="setin sk">
+        <div class="row"><span>strip colour</span><div class="seg" id="colSeg"><button data-v="pink">pink</button><button data-v="cream">cream</button><button data-v="black">black</button></div></div>
         <div class="row"><span>film</span><div class="seg" id="filmSeg"><button data-v="classic">black &amp; white</button><button data-v="sepia">sepia</button><button data-v="colour">faded colour</button></div></div>
         <div class="row"><span>poses</span><div class="seg" id="shotSeg"><button data-v="3">3</button><button data-v="4">4</button></div></div>
         <div class="row"><span>timer</span><div class="seg" id="timerSeg"><button data-v="3">3 sec</button><button data-v="5">5 sec</button></div></div>
-        <label class="field"><span>words under the photos (optional)</span><input id="capSet" maxlength="24" autocomplete="off" placeholder="leave empty for a clean strip"></label>
+        <label class="field"><span>words on the strip (optional)</span><input id="capSet" maxlength="24" autocomplete="off" placeholder="kat's photobooth"></label>
         <label class="chk"><input type="checkbox" id="recChk"> record a video of the session</label>
-        <label class="chk"><input type="checkbox" id="catChk"> put the little cat on my strips</label>
+        <label class="chk"><input type="checkbox" id="catChk"> put the little cat on my strip</label>
         <label class="chk"><input type="checkbox" id="flipChk"> flip the final photos (like a regular camera)</label>
         <div class="actions"><button class="btn" id="flipBtn">switch to back camera</button><button class="btn" id="shareBooth2">send this booth to a friend</button></div>
         <p class="note">no camera handy? <label class="linkish" for="pick">make a strip from your photos</label> (up to 4)</p>
@@ -331,6 +332,7 @@ details.set summary::-webkit-details-marker{display:none}
         <button class="btn" id="saveWall">save for stories</button>
         <button class="btn" id="saveVid">save video</button>
       </div>
+      <div class="row redev"><span>strip</span><div class="seg" id="colSeg2"><button data-v="pink">pink</button><button data-v="cream">cream</button><button data-v="black">black</button></div></div>
       <div class="row" id="redev"><span>film</span><div class="seg" id="filmSeg2"><button data-v="classic">b&amp;w</button><button data-v="sepia">sepia</button><button data-v="colour">colour</button></div></div>
       <video id="vidPrev" controls playsinline class="hide"></video>
       <p class="note">on iPhone, save opens the share sheet: tap Save Image or Save Video to put it in Photos. "save for stories" puts the strip on a yellow tile wall, sized for Instagram Stories or a lock screen</p>
@@ -391,13 +393,13 @@ const store = {
 };
 const st = {
   film: store.get('film2', 'classic'), shots: store.get('shots', 4), timer: store.get('timer', 3), rec: store.get('rec', true),
-  caption: store.get('caption2', CONFIG.caption), flipOut: store.get('flipOut', false), catOn: store.get('catOn', false), facing: 'user', stream: null, busy: false,
+  caption: store.get('caption2', CONFIG.caption), flipOut: store.get('flipOut', false), catOn: store.get('catOn2', true), strip: store.get('stripCol', 'pink'), facing: 'user', stream: null, busy: false,
   frames: null, stripCanvas: null, stripBlob: null, videoBlob: null, rollId: null
 };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 const toast = (msg, ms = 2600) => { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), ms); };
-const captionText = () => (st.caption || (isBday ? 'HAPPY BIRTHDAY ' + CONFIG.name : '')).toUpperCase();
+const captionText = () => st.caption || (isBday ? 'happy birthday, ' + CONFIG.name + '!' : '');
 const fontsReady = (async () => { try { await Promise.all([document.fonts.load('40px "Special Elite"'), document.fonts.load('60px "Gochi Hand"')]); } catch (e) {} })();
 if (isBday) $('#sub').textContent = 'happy birthday, ' + CONFIG.name + '!';
 
@@ -419,7 +421,7 @@ $('#recChk').addEventListener('change', e => { st.rec = e.target.checked; store.
 $('#capSet').value = st.caption;
 $('#capSet').addEventListener('input', e => { st.caption = e.target.value.trim(); store.set('caption2', st.caption); });
 $('#catChk').checked = st.catOn;
-$('#catChk').addEventListener('change', e => { st.catOn = e.target.checked; store.set('catOn', st.catOn); });
+$('#catChk').addEventListener('change', e => { st.catOn = e.target.checked; store.set('catOn2', st.catOn); });
 $('#flipChk').checked = st.flipOut;
 $('#flipChk').addEventListener('change', e => { st.flipOut = e.target.checked; store.set('flipOut', st.flipOut); });
 const light = s => { $('#light').className = 'light' + (s ? ' ' + s : ''); };
@@ -499,22 +501,45 @@ function develop(src, film) {
   x.putImageData(id, 0, 0);
   return c;
 }
+function rr(x, X, Y, W, H, R) { x.beginPath(); x.moveTo(X + R, Y); x.arcTo(X + W, Y, X + W, Y + H, R); x.arcTo(X + W, Y + H, X, Y + H, R); x.arcTo(X, Y + H, X, Y, R); x.arcTo(X, Y, X + W, Y, R); x.closePath(); }
+const STRIPS = { pink: { bg: '#f7cfd8', ink: '#4a2a33', dood: '#c2566f' }, cream: { bg: '#f4efe4', ink: '#2b2622', dood: '#d8402f' }, black: { bg: '#161412', ink: '#efe8dc', dood: '#efe8dc' } };
+function doodle(x, kind, cx, cy, s, col) {
+  x.save(); x.translate(cx, cy); x.strokeStyle = x.fillStyle = col; x.lineWidth = 3.4; x.lineCap = 'round'; x.lineJoin = 'round';
+  if (kind === 0) { x.beginPath(); x.moveTo(0, s * .45); x.bezierCurveTo(-s, -s * .2, -s * .5, -s * .9, 0, -s * .35); x.bezierCurveTo(s * .5, -s * .9, s, -s * .2, 0, s * .45); x.fill(); }
+  else if (kind === 1) { x.beginPath(); for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2; x.moveTo(0, 0); x.quadraticCurveTo(Math.cos(a + .35) * s * .18, Math.sin(a + .35) * s * .18, Math.cos(a) * s * .7, Math.sin(a) * s * .7); } x.stroke(); }
+  else if (kind === 2) { x.beginPath(); for (let k = 0; k < 10; k++) { const r = k % 2 ? s * .28 : s * .62, a = -Math.PI / 2 + k * Math.PI / 5; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.closePath(); x.stroke(); }
+  else { x.beginPath(); x.arc(0, 0, s * .16, 0, 7); x.fill(); x.beginPath(); x.arc(s * .45, s * .5, s * .1, 0, 7); x.fill(); }
+  x.restore();
+}
 async function renderStrip(frames, film) {
   await fontsReady;
-  const cap = captionText(), n = frames.length, M = 26, G = 16, F = st.catOn ? 150 : cap ? 96 : M;
+  const col = STRIPS[st.strip] || STRIPS.pink, n = frames.length, M = 58, G = 34, F = 230;
   const W = FW + 2 * M, H = M + n * FH + (n - 1) * G + F, c = mk(W, H), x = c.getContext('2d');
-  x.fillStyle = '#161412'; x.fillRect(0, 0, W, H);
-  frames.forEach((f, i) => x.drawImage(develop(f, film), M, M + i * (FH + G)));
-  for (let i = 0; i < 900; i++) { x.fillStyle = `rgba(255,248,235,${Math.random() * .08})`; x.fillRect(Math.random() * W, Math.random() * H, 1 + Math.random() * 2, 1 + Math.random() * 2); }
-  x.strokeStyle = 'rgba(255,255,255,.05)'; x.lineWidth = 2; x.strokeRect(1, 1, W - 2, H - 2);
-  const paperInk = film === 'sepia' ? '#e9d9b8' : '#ece6da';
-  if (st.catOn) drawCat(x, cap ? W - 200 : (W - 160) / 2, H - F + 6, .84, paperInk, '#161412', .08);
-  if (cap) {
-    x.fillStyle = paperInk; x.textAlign = st.catOn ? 'left' : 'center';
-    const room = st.catOn ? W - 260 : W - 80;
-    let fs = 38; do { x.font = fs + 'px "Special Elite","Courier New",monospace'; fs -= 2; } while (x.measureText(cap).width > room && fs > 18);
-    x.fillText(cap, st.catOn ? 44 : W / 2, H - F / 2 + 12);
+  x.fillStyle = col.bg; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 1400; i++) { x.fillStyle = st.strip === 'black' ? `rgba(255,248,235,${Math.random() * .07})` : `rgba(80,40,40,${Math.random() * .05})`; x.fillRect(Math.random() * W, Math.random() * H, 1.5, 1.5); }
+  frames.forEach((f, i) => {
+    const y = M + i * (FH + G);
+    x.save(); rr(x, M, y, FW, FH, 16); x.clip(); x.drawImage(develop(f, film), M, y); x.restore();
+  });
+  /* tiny doodles on the border: same spots every time for the same number of photos */
+  let seed = n * 97; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < n; i++) {
+    const y = M + i * (FH + G);
+    doodle(x, Math.floor(rnd() * 4), i % 2 ? W - M / 2 : M / 2, y + 90 + rnd() * (FH - 180), 40, col.dood);
+    doodle(x, Math.floor(rnd() * 4), i % 2 ? M / 2 : W - M / 2, y + 90 + rnd() * (FH - 180), 34, col.dood);
+    if (i < n - 1) doodle(x, i % 3, M + 80 + rnd() * (FW - 160), y + FH + G / 2, 28, col.dood);
   }
+  /* bottom: handwritten title + date (+ the cat) */
+  const cap = captionText() || "kat's photobooth", fy = H - F;
+  const catW = st.catOn ? 190 : 0;
+  x.fillStyle = col.ink; x.textAlign = st.catOn ? 'left' : 'center';
+  let fs = 80; do { x.font = fs + 'px "Gochi Hand","Comic Sans MS",cursive'; fs -= 2; } while (x.measureText(cap).width > W - 130 - catW - 70 && fs > 26);
+  const tx = st.catOn ? M + 4 : W / 2, tw = x.measureText(cap).width;
+  x.fillText(cap, tx, fy + 104);
+  doodle(x, 0, (st.catOn ? tx + tw : tx + tw / 2) + 34, fy + 78, 36, col.dood);
+  x.font = '42px "Gochi Hand","Comic Sans MS",cursive'; x.globalAlpha = .75;
+  x.fillText(new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).toLowerCase(), tx, fy + 166); x.globalAlpha = 1;
+  if (st.catOn) drawCat(x, W - M - 178, fy + 40, .98, col.ink, col.bg, .08);
   return c;
 }
 /* the tiled wall, as in a station or a cafe bathroom */
@@ -658,7 +683,7 @@ async function showStrip(frames, fresh, open = true) {
 }
 function openSheet() {
   $('#sheetTitle').textContent = isBday ? 'happy birthday, ' + CONFIG.name + '!' : 'here’s your strip!';
-  $('#redev').classList.toggle('hide', !st.frames); $('#delBtn').classList.add('hide'); $('#again').textContent = 'take another';
+  $('#redev').classList.toggle('hide', !st.frames); document.querySelector('.redev').classList.toggle('hide', !st.frames); if (st.frames) col2Set(st.strip); $('#delBtn').classList.add('hide'); $('#again').textContent = 'take another';
   if (st.frames) film2Set(st.film); showVideo();
   img.classList.remove('pop'); void img.offsetWidth; img.classList.add('pop');
   sheet.classList.add('on'); sheet.scrollTop = 0; document.body.style.overflow = 'hidden';
@@ -690,6 +715,12 @@ function showVideo() {
   $('#saveVid').disabled = !st.videoBlob;
   $('#saveVid').textContent = st.videoBlob ? 'save video' : 'video finishing…';
 }
+let col2Set;
+const setCol1 = seg($('#colSeg'), st.strip, v => { st.strip = v; store.set('stripCol', v); col2Set(v); });
+col2Set = seg($('#colSeg2'), st.strip, async v => {
+  st.strip = v; store.set('stripCol', v); setCol1(v);
+  if (!st.frames) return; st.stripCanvas = await renderStrip(st.frames, st.film); st.stripBlob = await toBlob(st.stripCanvas); setImg(st.stripBlob, false); rollUpdate({ strip: st.stripBlob });
+});
 film2Set = seg($('#filmSeg2'), st.film, async v => {
   if (!st.frames) return; st.film = v; store.set('film2', v); setFilm1(v); applyFilm();
   st.stripCanvas = await renderStrip(st.frames, st.film); st.stripBlob = await toBlob(st.stripCanvas); setImg(st.stripBlob, false); rollUpdate({ strip: st.stripBlob });
@@ -753,7 +784,7 @@ async function renderRoll() {
 function openRoll(it) {
   st.frames = null; st.stripCanvas = null; st.rollId = it.id; st.stripBlob = it.strip; st.videoBlob = it.video || null;
   setImg(it.strip, false); img.classList.remove('pop'); void img.offsetWidth; img.classList.add('pop'); $('#sheetTitle').textContent = new Date(it.date).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
-  $('#redev').classList.add('hide'); $('#delBtn').classList.remove('hide'); $('#again').textContent = 'back'; showVideo();
+  $('#redev').classList.add('hide'); document.querySelector('.redev').classList.add('hide'); $('#delBtn').classList.remove('hide'); $('#again').textContent = 'back'; showVideo();
   sheet.classList.add('on'); sheet.scrollTop = 0; document.body.style.overflow = 'hidden';
 }
 $('#delBtn').addEventListener('click', async () => {
