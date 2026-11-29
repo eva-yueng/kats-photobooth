@@ -490,28 +490,34 @@ const CAT = {
 };
 /* the hamster friend (original doodle), drawn in a 120 x 112 box */
 const HAM = {
-  earL: 'M24 40 C14 20 40 10 47 30 Z', earR: 'M96 40 C106 20 80 10 73 30 Z', inL: 'M29 35 C24 24 37 19 41 29 Z', inR: 'M91 35 C96 24 83 19 79 29 Z',
-  body: 'M60 106 C28 106 15 88 16 66 C17 42 35 26 60 26 C85 26 103 42 104 66 C105 88 92 106 60 106 Z',
-  belly: 'M42 92 C40 80 48 72 60 72 C72 72 80 80 78 92',
-  lines: 'M55 67 Q57.5 70.5 60 67 Q62.5 70.5 65 67 M50 84 Q53 88 56 84 M64 84 Q67 88 70 84 M40 105 Q44 100 50 105 M70 105 Q76 100 80 105',
-  whisk: 'M30 62 L20 60 M30 66 L20 67 M90 62 L100 60 M90 66 L100 67'
+  earL: 'M22 42 C10 20 38 8 46 30 Z', earR: 'M98 44 C112 40 108 22 78 32 Z', inL: 'M27 37 C21 24 36 18 40 30 Z', inR: 'M94 41 C103 37 100 28 83 33 Z',
+  body: 'M60 108 C22 108 9 90 11 66 C12 40 33 25 60 25 C87 25 108 40 109 66 C111 90 98 108 60 108 Z',
+  belly: 'M40 95 C38 81 47 72 60 72 C73 72 82 81 80 95',
+  lines: 'M53 68 Q60 74 68 67 M48 87 Q51 91 54 87 M66 87 Q69 91 72 87 M38 107 Q43 101 50 107 M70 107 Q77 101 82 107',
+  tongue: 'M61 70.5 C60 77 67 78 67 71.5', brows: 'M39 46 Q45 43 51 47 M71 51 Q76 49 81 52',
+  whisk: 'M27 63 L15 60 M27 68 L15 70 M93 64 L106 60 M93 69 L105 71',
+  eyes: [[45, 56, 4.4, 46.8, 57.5], [76, 59, 2.7, 75.2, 58.4]]
 };
 const hamMarkup = (cls = '') => `<g class="ham ${cls}" fill="none" stroke="#262626" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
 <path d="${HAM.earL}" fill="#fbfaf5"/><path d="${HAM.earR}" fill="#fbfaf5"/><path d="${HAM.inL}" fill="#f4a6b8" stroke="none"/><path d="${HAM.inR}" fill="#f4a6b8" stroke="none"/>
 <path d="${HAM.body}" fill="#fbfaf5"/><path d="${HAM.belly}" stroke-width="1.6" opacity=".45"/>
-<ellipse class="cheek" cx="38" cy="68" rx="8.5" ry="5.5" fill="#f4a6b8" stroke="none" opacity=".85"/><ellipse class="cheek" cx="82" cy="68" rx="8.5" ry="5.5" fill="#f4a6b8" stroke="none" opacity=".85"/>
-<g class="heyes"><circle cx="47" cy="56" r="3.3" fill="#262626" stroke="none"/><circle cx="73" cy="56" r="3.3" fill="#262626" stroke="none"/><circle cx="48.2" cy="54.8" r="1" fill="#fff" stroke="none"/><circle cx="74.2" cy="54.8" r="1" fill="#fff" stroke="none"/></g>
-<ellipse cx="60" cy="62.5" rx="3.2" ry="2.3" fill="#f08aa3" stroke-width="1.4"/><path d="${HAM.lines}"/><path d="${HAM.whisk}" stroke-width="1.6"/></g>`;
+<ellipse class="cheek" cx="33" cy="72" rx="11" ry="7" fill="#f4a6b8" stroke="none" opacity=".85"/><ellipse class="cheek" cx="88" cy="72" rx="11" ry="7" fill="#f4a6b8" stroke="none" opacity=".85"/>
+<g class="heyes">${HAM.eyes.map(([x, y, r, px, py]) => `<circle cx="${x}" cy="${y}" r="${r + 2.2}" fill="#fff" stroke-width="2"/><circle cx="${px}" cy="${py}" r="${r * .55}" fill="#262626" stroke="none"/>`).join('')}</g>
+<path d="${HAM.brows}" stroke-width="1.8"/>
+<ellipse cx="60" cy="63.5" rx="2.6" ry="1.9" fill="#262626" stroke="none"/>
+<path d="${HAM.tongue}" fill="#f08aa3" stroke-width="1.8"/><path d="${HAM.lines}"/><path d="${HAM.whisk}" stroke-width="1.6"/></g>`;
 function drawHam(x, X, Y, sc, ink, fill) {
   x.save(); x.translate(X, Y); x.scale(sc, sc); x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = ink; x.lineWidth = 2.4;
   const P = d => new Path2D(d);
   [HAM.earL, HAM.earR].forEach(d => { x.fillStyle = fill; x.fill(P(d)); x.stroke(P(d)); });
   x.fillStyle = '#f4a6b8'; x.fill(P(HAM.inL)); x.fill(P(HAM.inR));
   x.fillStyle = fill; x.fill(P(HAM.body)); x.stroke(P(HAM.body));
-  x.globalAlpha = .85; x.fillStyle = '#f4a6b8'; [[38, 68], [82, 68]].forEach(([a, b]) => { x.beginPath(); x.ellipse(a, b, 8.5, 5.5, 0, 0, 7); x.fill(); }); x.globalAlpha = 1;
-  x.fillStyle = ink; [[47, 56], [73, 56]].forEach(([a, b]) => { x.beginPath(); x.arc(a, b, 3.3, 0, 7); x.fill(); });
-  x.fillStyle = '#f08aa3'; x.beginPath(); x.ellipse(60, 62.5, 3.2, 2.3, 0, 0, 7); x.fill();
-  x.stroke(P(HAM.lines)); x.lineWidth = 1.6; x.stroke(P(HAM.whisk)); x.globalAlpha = .45; x.stroke(P(HAM.belly)); x.globalAlpha = 1;
+  x.globalAlpha = .85; x.fillStyle = '#f4a6b8'; [[33, 72], [88, 72]].forEach(([a, b]) => { x.beginPath(); x.ellipse(a, b, 11, 7, 0, 0, 7); x.fill(); }); x.globalAlpha = 1;
+  HAM.eyes.forEach(([a, b, r, pa, pb]) => { x.beginPath(); x.arc(a, b, r + 2.2, 0, 7); x.fillStyle = '#fff'; x.fill(); x.lineWidth = 2; x.stroke(); x.beginPath(); x.arc(pa, pb, r * .55, 0, 7); x.fillStyle = ink; x.fill(); });
+  x.lineWidth = 1.8; x.stroke(P(HAM.brows));
+  x.fillStyle = ink; x.beginPath(); x.ellipse(60, 63.5, 2.6, 1.9, 0, 0, 7); x.fill();
+  x.fillStyle = '#f08aa3'; x.fill(P(HAM.tongue)); x.stroke(P(HAM.tongue));
+  x.lineWidth = 2.4; x.stroke(P(HAM.lines)); x.lineWidth = 1.6; x.stroke(P(HAM.whisk)); x.globalAlpha = .45; x.stroke(P(HAM.belly)); x.globalAlpha = 1;
   x.restore();
 }
 function drawCat(x, X, Y, sc, ink, fill, ang = 0) {
