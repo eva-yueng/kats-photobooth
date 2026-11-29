@@ -1374,7 +1374,7 @@ $('#cityForm').addEventListener('submit', async e => {
     const placeish = x => ['city', 'town', 'village', 'suburb', 'neighbourhood', 'quarter', 'borough', 'city_district', 'municipality', 'administrative'].includes(x.addresstype || x.type);
     const cands = j.filter(placeish).concat(j.filter(x => !placeish(x))).sort((a, b) => (placeish(b) - placeish(a)) || (b.importance || 0) - (a.importance || 0));
     const pick0 = cands[0], label = x => { const a = x.address || {}; return [x.name || x.display_name.split(',')[0], a.state || a.county, a.country].filter(Boolean).filter((v, i, arr) => arr.indexOf(v) === i).join(', '); };
-    const others = cands.slice(1).filter(x => km(+x.lat, +x.lon, +pick0.lat, +pick0.lon) > 50).filter((x, i, arr) => arr.findIndex(y => km(+y.lat, +y.lon, +x.lat, +x.lon) < 50) === i).slice(0, 3);
+    const others = cands.slice(1).filter(x => !['state', 'country', 'region'].includes(x.addresstype) && label(x) !== label(pick0)).filter(x => km(+x.lat, +x.lon, +pick0.lat, +pick0.lon) > 50).filter((x, i, arr) => arr.findIndex(y => km(+y.lat, +y.lon, +x.lat, +x.lon) < 50) === i).slice(0, 3);
     showAlts(others.map(x => ({ la: +x.lat, lo: +x.lon, name: x.name || x.display_name.split(',')[0], label: label(x) })), q);
     const place = pick0.name || pick0.display_name.split(',')[0]; store.set('lastPlace', { q, la: +pick0.lat, lo: +pick0.lon, place });
     $('#here').textContent = 'showing ' + label(pick0); $('#here').classList.remove('hide');
