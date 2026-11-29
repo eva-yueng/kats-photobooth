@@ -12,7 +12,7 @@ A hand-drawn photobooth for Kat that's always open, on her phone or her computer
 - **Save for stories:** the strip on a mustard tile wall, sized for Instagram Stories or a lock screen.
 - **Sharing:** "send this booth to a friend" shares the link; the link shows a drawn preview of the booth in iMessage, WhatsApp and Instagram DMs.
 - **Desktop:** press space to step inside and to start a session.
-- **Your photostrip page:** the strip in the middle with a handwritten "your photostrip!" and arrow, "tag me" with an Instagram link (set `instagram` in CONFIG, or '' to hide), and four buttons: download, share, print, restart. Save video, save for stories and the colour/film options sit underneath as small links.
+- **Your photostrip page:** the strip in the middle with a handwritten "your photostrip!" and arrow, and four buttons: download, share, print, restart. Save video, save for stories and the colour/film options sit underneath as small links.
 - **Save to Photos:** on iPhone, "save" opens the share sheet, where she taps *Save Image* or *Save Video*. On a computer, the file downloads.
 - **The cat:** a little doodle cat stands on the booth. Tap it to hear a meow and see hearts. Press and hold for a purr. Its eyes follow her finger, it wags its tail, and it cheers her on during the countdown. Tap it 7 times for a note from Eva. Settings has "put the little cat on my strips".
 - **My roll:** every strip she takes is kept on her device.
