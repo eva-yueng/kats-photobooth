@@ -53,7 +53,7 @@ You're always hunting for a photobooth, and there's never one around when you wa
 
 ## ✦ find a real booth, anywhere
 
-Type any **city, state/province, country** (like *Mississauga, Ontario, Canada* or *Beijing, China*), tap **booths near me**, or drag the map and tap **search this area**.
+Type any **city, country** (like *Toronto, Canada* or *Beijing, China*), tap **booths near me**, or drag the map and tap **search this area**.
 
 - 🗺️ live booths from **OpenStreetMap**, including classic booths, Photomaton, Fotoautomat, purikura and Korean-style self-photo studios (Life4Cuts, Photoism, Haru Film…)
 - ✅ hand-checked picks from booth guides and city blogs, labelled **vintage film** (real chemical booth) or **digital**
