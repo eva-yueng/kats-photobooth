@@ -1412,9 +1412,22 @@ $('#cityForm').addEventListener('submit', async e => {
   $('#here').classList.add('hide');
   e.preventDefault(); const q = $('#cityIn').value.trim(); if (!q) { $('#cityIn').focus(); return; }
   $('#cityIn').blur(); status('finding ' + q + '…');
+  /* clear the last search so old results never sit under a new one */
+  ['#results', '#noneBox', '#alts'].forEach(sel => $(sel).classList.add('hide'));
   try {
     const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=6&accept-language=en&q=' + encodeURIComponent(q)), j = await r.json();
-    if (!j.length) { status("couldn't find \"" + q + '". try another spelling'); return; }
+    if (!j.length) {
+      /* typo? ask a spelling-tolerant place search ("tornoto" → Toronto) */
+      let f = [];
+      try { f = (await (await fetch('https://photon.komoot.io/api/?limit=4&lang=en&layer=city&q=' + encodeURIComponent(q))).json()).features || []; } catch (e2) {}
+      if (!f.length) { status("couldn't find \"" + q + '". try "city, country"'); $('#live').classList.add('hide'); return; }
+      const lab = x => [x.properties.name, x.properties.country].filter(Boolean).join(', '), top = f[0];
+      const rest = f.slice(1).filter(x => lab(x) !== lab(top)).slice(0, 2).map(x => ({ la: x.geometry.coordinates[1], lo: x.geometry.coordinates[0], name: x.properties.name, label: lab(x) }));
+      const tla = top.geometry.coordinates[1], tlo = top.geometry.coordinates[0];
+      showAlts(rest, q); store.set('lastPlace', { q: lab(top), la: tla, lo: tlo, place: top.properties.name });
+      $('#cityIn').value = lab(top); $('#here').textContent = 'showing ' + lab(top) + ' (closest match to "' + q + '")'; $('#here').classList.remove('hide');
+      findAt(tla, tlo, top.properties.name); return;
+    }
     /* prefer towns, cities and neighbourhoods over shops or streets with the same name */
     const placeish = x => ['city', 'town', 'village', 'suburb', 'neighbourhood', 'quarter', 'borough', 'city_district', 'municipality', 'administrative'].includes(x.addresstype || x.type);
     const cands = j.filter(placeish).concat(j.filter(x => !placeish(x))).sort((a, b) => (placeish(b) - placeish(a)) || (b.importance || 0) - (a.importance || 0));
@@ -1422,9 +1435,15 @@ $('#cityForm').addEventListener('submit', async e => {
     const short = x => [cityOf(x), (x.address || {}).country].filter(Boolean).filter((v, i, arr) => arr.indexOf(v) === i).join(', ');
     const pick0 = cands[0], label = x => { const a = x.address || {}, same = cands.filter(y => short(y) === short(x)).length > 1, st = a.state || a.province || a.region;
       return same && st && st !== cityOf(x) ? [cityOf(x), st, a.country].filter(Boolean).join(', ') : short(x); };
-    /* a whole state or country is too big to search: ask for a city in it */
-    if (['state', 'country', 'region', 'province', 'continent'].includes(pick0.addresstype)) { status(pick0.name + ' is a big place! add a city, e.g. "Toronto, ' + pick0.name + '"'); $('#cityIn').focus(); return; }
-    const others = cands.slice(1).filter(x => !['state', 'country', 'region'].includes(x.addresstype) && label(x) !== label(pick0)).filter(x => km(+x.lat, +x.lon, +pick0.lat, +pick0.lon) > 50).filter((x, i, arr) => arr.findIndex(y => km(+y.lat, +y.lon, +x.lat, +x.lon) < 50) === i).slice(0, 3);
+    /* a whole state, province or country is too big to search: ask for a city in it
+       (only when that's clearly what was typed: "Ontario" yes, "New York" or "Vienna" no) */
+    const BIG = ['state', 'country', 'region', 'province', 'continent'], bigs = j.filter(x => BIG.includes(x.addresstype)), cities = j.filter(x => !BIG.includes(x.addresstype));
+    const big = bigs.sort((a, b) => (b.importance || 0) - (a.importance || 0))[0];
+    if (big && (!cities.length || (big.importance || 0) > Math.max(...cities.map(x => x.importance || 0)))) {
+      status(big.name + ' is a whole ' + big.addresstype + '! type a city in it, like "city, ' + ((big.address || {}).country || big.name) + '"');
+      showAlts(cities.filter(placeish).slice(0, 3).map(x => ({ la: +x.lat, lo: +x.lon, name: x.name, label: label(x) })), q); $('#live').classList.add('hide'); return;
+    }
+    const others = cands.slice(1).filter(x => !BIG.includes(x.addresstype) && label(x) !== label(pick0)).filter(x => km(+x.lat, +x.lon, +pick0.lat, +pick0.lon) > 50).filter((x, i, arr) => arr.findIndex(y => km(+y.lat, +y.lon, +x.lat, +x.lon) < 50) === i).slice(0, 3);
     showAlts(others.map(x => ({ la: +x.lat, lo: +x.lon, name: x.name || x.display_name.split(',')[0], label: label(x) })), q);
     const place = pick0.name || pick0.display_name.split(',')[0]; store.set('lastPlace', { q, la: +pick0.lat, lo: +pick0.lon, place });
     $('#here').textContent = 'showing ' + label(pick0); $('#here').classList.remove('hide');
