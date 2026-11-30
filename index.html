@@ -126,6 +126,7 @@ display:grid;place-content:center;text-align:center;line-height:.95;font-size:19
 .who button{min-height:40px;font-size:18px}
 .stage.group .window{aspect-ratio:4/3}
 .stage.group{width:min(84vw,calc(42vh * 1.33),480px)}
+@media(orientation:portrait) and (max-height:680px){h1{font-size:34px}#sub{display:none}.stage{margin-top:96px}.stage.group{width:min(76vw,calc(30vh * 1.33))}.machine{gap:4px;padding-top:6px}.go{margin-top:10px;gap:4px}#startBtn{width:86px;height:86px;font-size:26px}.say{bottom:70px}.catwrap,.hamwrap{width:84px}.catwrap .say{display:none}}
 @media(max-width:480px){.stage.group .eye{display:none}.stage.group .bubble{left:calc(100% - 44px);top:auto;bottom:-26px;width:62px;height:62px;font-size:15px}}
 .lightrow{display:flex;align-items:center;gap:8px;font-size:19px;color:var(--pencil)}
 .gorow{position:relative}
@@ -133,6 +134,7 @@ display:grid;place-content:center;text-align:center;line-height:.95;font-size:19
 .presshint{position:absolute;left:calc(100% + 8px);top:2px;width:118px;font-size:21px;line-height:1.05;transform:rotate(-6deg);pointer-events:none;transition:opacity .2s}
 .presshint svg{display:block;width:54px;margin:0 0 2px -6px}
 .busy .presshint{opacity:0}
+@media (max-width:360px){.presshint{width:88px;font-size:17px;left:calc(100% + 2px)}.presshint svg{width:42px}}
 .howto{margin:2px 0 0;font-size:16px;color:var(--pencil);text-align:center;max-width:30em}
 
 /* buttons, selections */
@@ -269,8 +271,9 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
 .search input{flex:1;min-height:48px;border:0;border-bottom:2px solid var(--ink);background:transparent;padding:0 4px;font-size:21px}
 .tiny{margin:0;font-size:15px;color:var(--pencil)}.center{text-align:center;margin-top:18px}
 .status{text-align:center;font-size:20px;margin:18px 0 6px;min-height:1em}
-.mapbox{height:min(56vh,400px);margin:8px 0 18px;padding:0;overflow:hidden}
-#map{position:absolute;inset:3px;border-radius:inherit;font-family:"Gochi Hand",cursive}
+.mapbox{height:min(56vh,400px);margin:8px 0 18px;padding:0;overflow:hidden;position:relative}
+.hereBtn{position:absolute;z-index:1000;left:0;right:0;margin:0 auto;width:max-content;top:10px;padding:8px 16px;font-size:17px;white-space:nowrap}.hereBtn.hide{display:none}
+#map{position:absolute;z-index:0;inset:3px;border-radius:inherit;font-family:"Gochi Hand",cursive}
 #map .leaflet-tile-pane{filter:saturate(.45) sepia(.12) brightness(1.03)}
 .bpin{width:24px;height:36px;background:#161412;color:#fbfaf5;border:2px solid #fbfaf5;border-radius:3px;display:grid;place-items:center;font:18px/1 "Gochi Hand",cursive;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .bpin.sel{background:var(--red);transform:scale(1.2)}
@@ -293,7 +296,7 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
 .list b{display:block;font-weight:400;font-size:21px;line-height:1.1}.list small{color:var(--pencil);font-size:16px}
 .list a{color:var(--paper);background:var(--ink);border-radius:var(--wob);padding:8px 12px;text-decoration:none;font-size:17px;text-align:center}
 .lacts{display:grid;gap:6px;justify-items:stretch}
-.live{margin:18px auto 0;max-width:560px;text-align:center}.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}.chip{font:inherit;font-size:16px;padding:6px 12px;border:2px solid var(--ink,#262626);border-radius:999px;background:#fff;color:inherit;text-decoration:none;box-shadow:2px 2px 0 var(--ink,#262626)}.chip:active{transform:translate(2px,2px);box-shadow:none}
+.live{margin:18px auto 0;max-width:560px;text-align:center}.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}.chip{font:inherit;font-size:16px;padding:6px 12px;border:2px solid var(--ink,#262626);border-radius:999px;background:#fff;color:inherit;text-decoration:none;box-shadow:2px 2px 0 var(--ink,#262626)}.chip.hide{display:none}.chip:active{transform:translate(2px,2px);box-shadow:none}
 .list a.ph{background:none;color:var(--ink);border:1.5px solid var(--ink);padding:5px 10px;font-size:15px}
 .none{padding:18px;display:grid;gap:12px;text-align:center;justify-items:center}.none p{margin:0;font-size:20px}
 .none .actions{justify-content:center}.none a.btn{text-decoration:none;color:inherit}.none a.btn.ink{color:var(--paper)}
@@ -444,24 +447,24 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
     <div class="finder sk">
       <button class="btn ink wide" id="nearBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>booths near me</button>
       <div class="or">or</div>
-      <form class="search" id="cityForm"><input id="cityIn" placeholder="type a city or neighbourhood" autocomplete="off" enterkeyhint="search" aria-label="City or neighbourhood"><button class="btn" type="submit">go</button></form>
-      <p class="tiny">your location is only used for this search and never saved</p>
+      <form class="search" id="cityForm"><input id="cityIn" placeholder="city, country" autocomplete="off" enterkeyhint="search" aria-label="City and country"><button class="btn" type="submit">go</button></form>
+      <p class="tiny">e.g. <i>Toronto, Canada</i> or <i>Beijing, China</i> · your location is only used for this search</p>
     </div>
     <p class="status" id="locStatus" aria-live="polite"></p>
     <p class="here hide" id="here"></p>
     <div class="alts hide" id="alts"></div>
     <label class="chk center filmonly hide" id="filmOnlyRow"><input type="checkbox" id="filmOnly"> vintage film booths only</label>
     <div id="results" class="hide">
-      <div class="mapbox sk" id="mapbox"><div id="map"></div></div>
+      <div class="mapbox sk" id="mapbox"><div id="map"></div><button class="btn ink hereBtn hide" id="hereBtn" type="button">search this area</button></div>
       <div class="radar hide" id="radarBox"><svg id="radar" viewBox="0 0 320 320" aria-label="Map of nearby booths around you"></svg></div>
       <ol class="list" id="locList"></ol>
     </div>
     <div id="noneBox" class="none sk hide"><p id="noneMsg"></p></div>
     <div id="live" class="live hide">
-      <p class="tiny">newest spots (opened this month, pop-ups, TikTok finds) — search live for <b id="liveCity">here</b>:</p>
-      <div class="chips"><a class="chip" id="lvMaps" target="_blank" rel="noopener">Google Maps ↗</a><a class="chip" id="lvTok" target="_blank" rel="noopener">TikTok ↗</a><a class="chip" id="lvIg" target="_blank" rel="noopener">Instagram ↗</a><a class="chip" id="lvBlog" target="_blank" rel="noopener">blogs &amp; guides ↗</a><a class="chip" href="https://www.photobooth.net/locations/" target="_blank" rel="noopener">film booth directory ↗</a></div>
+      <p class="tiny">brand-new spots &amp; pop-ups in <b id="liveCity">here</b>:</p>
+      <div class="chips"><a class="chip hide" id="lvLocal" target="_blank" rel="noopener"></a><a class="chip" id="lvMaps" target="_blank" rel="noopener">Google Maps ↗</a><a class="chip" id="lvTok" target="_blank" rel="noopener">TikTok ↗</a><a class="chip" id="lvIg" target="_blank" rel="noopener">Instagram ↗</a><a class="chip" id="lvBlog" target="_blank" rel="noopener">blogs &amp; guides ↗</a><a class="chip" href="https://www.photobooth.net/locations/" target="_blank" rel="noopener">film booth directory ↗</a></div>
     </div>
-    <p class="tiny center">booths come live from OpenStreetMap, plus hand-checked picks from city guides (Booth Beacon, Time Out, Streets of Toronto, Fox 5 NY, Photoautomat and more) for Vancouver, Toronto, New York, LA, London, Vienna, Paris and Montréal. vintage film = real chemical booths; digital = modern printers.</p>
+
   </section>
 </div>
 
@@ -532,11 +535,12 @@ const CONFIG = {
   from: 'Eva',
   birthday: { month: 12, day: 20 },
   caption: '',                       // words under the photos; '' = clean strip like a real booth
-  birthdayNote: "Happy birthday, Kitty Kat Meow! You love a photobooth, and there's never one around when you want it, so I made you one that's always open. Four poses, one strip, as many retakes as you want.",
-  note: "Your photobooth is always open. Four poses, one strip, as many retakes as you want.",   // shown on other days
+  birthdayNote: "Happy birthday, Kitty Kat Meow! You're always hunting for a photobooth, and there's never one around when you want one. So I made you one that's always open: four poses, one strip, as many retakes as you want. When you're craving the real thing, it'll find you one nearby, anywhere in the world. And every strip you take stays here, so year after year, we'll have them all.",
+  note: "You're always looking for a photobooth, so here's one that's always open. Take a strip right here, or let it find you a real one nearby. Every strip you take stays here, year after year.",   // shown on other days
   signoff: 'love, Eva ♡',
   instagram: '',             // shown as "tag me" next to the strip; set to '' to hide it
-  memoryVideo: ''                    // e.g. 'memory.mp4' — put the file next to index.html to show it in the welcome card
+  memoryVideo: '',                   // e.g. 'memory.mp4' — put the file next to index.html to show it in the welcome card
+  placesKey: ''                      // optional Google Places API key: fills in booths anywhere OpenStreetMap is thin (see README)
 };
 /* ================================ */
 
@@ -1212,8 +1216,9 @@ async function overpass(la, lo, r) {
 async function overpassLive(la, lo, r) {
   const km = r / 1000, dLa = km / 111, dLo = km / (111 * Math.max(.2, Math.cos(la * Math.PI / 180)));
   const bb = `${(la - dLa).toFixed(4)},${(lo - dLo).toFixed(4)},${(la + dLa).toFixed(4)},${(lo + dLo).toFixed(4)}`;
-  const q = `[out:json][timeout:20];(node["amenity"="photo_booth"](${bb});node["amenity"="vending_machine"]["vending"~"photo"](${bb});node["shop"="photo"]["photo_booth"="yes"](${bb}););out 200;`;
-  const ctls = OVERPASS.map(() => new AbortController()), timer = setTimeout(() => ctls.forEach(c => c.abort()), 14000);
+  const RX = 'photo ?booth|photobooth|fotoautomat|photoautomat|photomaton|purikura|プリクラ|life4cuts|life ?four ?cuts|인생네컷|photoism|포토이즘|haru ?film|하루필름|photogray|포토그레이|photo ?signature|포토시그니처|monomansion|모노맨션|自拍|大头贴|人生四格|拍貼';
+  const q = `[out:json][timeout:25];(nwr["amenity"="photo_booth"](${bb});nwr["vending"~"photo"](${bb});nwr["photo_booth"="yes"](${bb});nwr["name"~"${RX}",i](${bb});nwr["brand"~"${RX}",i](${bb}););out center tags 300;`;
+  const ctls = OVERPASS.map(() => new AbortController()), timer = setTimeout(() => ctls.forEach(c => c.abort()), 22000);
   try {
     const els = await Promise.any(OVERPASS.map(async (u, k) => {
       const res = await fetch(u + '?data=' + encodeURIComponent(q), { signal: ctls[k].signal });
@@ -1232,9 +1237,19 @@ function setLive(la, lo, place) {
   $('#lvIg').href = 'https://www.instagram.com/explore/tags/' + tag + '/';
   $('#lvBlog').href = 'https://www.google.com/search?q=' + encodeURIComponent('best vintage photo booths ' + city + ' ' + new Date().getFullYear());
   $('#live').classList.remove('hide');
+  /* in China and Korea people find booths on local apps, not Google */
+  $('#lvLocal').classList.add('hide');
+  fetch(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=3&lat=${la}&lon=${lo}`).then(r => r.json()).then(j => {
+    const cc = j.address?.country_code, el = $('#lvLocal'), local = cc === 'cn' ? place === 'you' ? '' : place.split(',')[0] : city;
+    if (cc === 'cn') { el.textContent = '小红书 Xiaohongshu ↗'; el.href = 'https://www.xiaohongshu.com/search_result?keyword=' + encodeURIComponent(local + ' 自拍馆 大头贴'); }
+    else if (cc === 'kr') { el.textContent = 'Naver Map ↗'; el.href = 'https://map.naver.com/p/search/' + encodeURIComponent('셀프사진관'); }
+    else if (cc === 'jp') { el.textContent = 'プリクラ map ↗'; el.href = `https://www.google.com/maps/search/プリクラ/@${la},${lo},13z`; }
+    else return;
+    el.classList.remove('hide'); $('#live .chips').prepend(el);
+  }).catch(() => {});
 }
 async function findAt(la, lo, place) {
-  if (finding) return; finding = true;
+  if (finding) return; finding = true; extraRows = [];
   $('#results').classList.add('hide'); $('#noneBox').classList.add('hide');
   setLive(la, lo, place);
   status('looking for booths around ' + place + '… (a few seconds)');
@@ -1242,8 +1257,10 @@ async function findAt(la, lo, place) {
   lastFind = { la, lo, place };
   const quick = mergeBooths([], la, lo, 15);
   if (quick.length) { allRows = quick; renderFound(); status(quick.length + (quick.length > 1 ? ' booths' : ' booth') + ' near ' + place + ' so far… checking the map for more'); }
+  const gP = placesNear(la, lo);
   for (const r of [15000, 60000]) {
     radius = r / 1000;
+    extraRows = await gP;
     const el = await overpass(la, lo, r);
     if (el === null) mapDown = true;
     rows = mergeBooths(el || [], la, lo, radius);
@@ -1256,19 +1273,36 @@ async function findAt(la, lo, place) {
     $('#noneBox').classList.remove('hide'); return;
   }
   allRows = rows; renderFound();
-  if (mapDown) toast("showing booths from booth guides; the live map was slow, try again for more", 4500);
+  if (mapDown) toast("the live map was slow, try again in a minute for more booths", 4500);
 }
 /* vintage = real film/chemical booths; digital = modern printers */
-const kindOf = n => /photoautomat|fotoautomat|analog|chemi/i.test(n) ? 'vintage film' : /prontophot|photo-?me|fotofix|digital|passbild|biometr/i.test(n) ? 'digital' : '';
+const kindOf = n => /photoautomat|fotoautomat|analog|chemi|film booth|vintage/i.test(n) ? 'vintage film' : /prontophot|photo-?me|fotofix|digital|passbild|biometr|life4cuts|life ?four|인생네컷|photoism|포토이즘|haru|하루필름|photogray|포토그레이|signature|시그니처|monomansion|모노맨션|purikura|プリクラ|自拍|大头贴|人生四格|拍貼/i.test(n) ? 'digital' : '';
+/* event-rental companies aren't booths you can walk into */
+const isRental = n => /rental|rentals|for hire|\bhire\b|wedding|events?\b|party|parties|大头贴机|출장/i.test(n);
 function mergeBooths(el, la, lo, radius) {
   const osm = el.map(e => { const a = e.lat ?? e.center?.lat, b = e.lon ?? e.center?.lon, t = e.tags || {}, nm = t.name || t.brand || t.operator || 'photo booth';
     return { a, b, name: nm, where: [t['addr:street'] && (t['addr:housenumber'] ? t['addr:street'] + ' ' + t['addr:housenumber'] : t['addr:street']), t['addr:city']].filter(Boolean).join(', ') || t.description || '', kind: kindOf([nm, t.brand, t.operator, t.description].join(' ')), src: 'map' }; });
   const guide = GUIDE_BOOTHS.map(g => ({ a: g[2], b: g[3], name: g[0], where: g[1], kind: g[5] === 'd' ? 'digital' : g[5] === '?' ? '' : 'vintage film', note: g[4] || '', src: 'guide' }));
   const all = guide.slice();
-  osm.forEach(o => { if (o.a != null && !guide.some(g => km(g.a, g.b, o.a, o.b) < .06)) all.push(o); });
+  osm.concat(extraRows).forEach(o => { if (o.a != null && !isRental(o.name) && !all.some(g => km(g.a, g.b, o.a, o.b) < .06)) all.push(o); });
   return all.map(r => ({ ...r, d: km(la, lo, r.a, r.b) })).filter(r => r.d <= radius).sort((x, y) => x.d - y.d).slice(0, 80);
 }
-let allRows = [], lastFind = null;
+let allRows = [], lastFind = null, extraRows = [];
+/* optional: Google Places search, for cities OpenStreetMap barely covers (needs CONFIG.placesKey) */
+async function placesNear(la, lo) {
+  if (!CONFIG.placesKey) return [];
+  const out = [];
+  for (const textQuery of ['photo booth', 'vintage photo booth', 'self photo studio']) {
+    try {
+      const r = await fetch('https://places.googleapis.com/v1/places:searchText', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': CONFIG.placesKey, 'X-Goog-FieldMask': 'places.displayName,places.shortFormattedAddress,places.location,places.businessStatus' },
+        body: JSON.stringify({ textQuery, maxResultCount: 20, locationBias: { circle: { center: { latitude: la, longitude: lo }, radius: 25000 } } }) });
+      const j = await r.json();
+      (j.places || []).forEach(p => { if (p.businessStatus && p.businessStatus !== 'OPERATIONAL') return; const nm = p.displayName?.text || 'photo booth';
+        out.push({ a: p.location.latitude, b: p.location.longitude, name: nm, where: p.shortFormattedAddress || '', kind: kindOf(nm + ' ' + textQuery.replace('photo booth', '')), src: 'google' }); });
+    } catch (e) {}
+  }
+  return out;
+}
 function renderFound() {
   const nV = allRows.filter(r => r.kind === 'vintage film').length, canFilter = nV > 0 && nV < allRows.length;
   $('#filmOnlyRow').classList.toggle('hide', !canFilter);
@@ -1321,7 +1355,16 @@ async function tryMap(rows, la, lo) {
   if (!map) {
     map = L.map('map', { zoomControl: true, attributionControl: true, tap: true });
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+    /* drag the map anywhere in the world, then search there */
+    map.on('dragstart', () => $('#hereBtn').classList.remove('hide'));
+    $('#hereBtn').addEventListener('click', async () => {
+      $('#hereBtn').classList.add('hide'); const c = map.getCenter(); let name = 'this area';
+      try { const j = await (await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=12&accept-language=en&lat=${c.lat}&lon=${c.lng}`)).json(), ad = j.address || {}; name = ad.suburb || ad.city_district || ad.city || ad.town || ad.village || ad.county || ad.state || name; } catch (e) {}
+      $('#here').textContent = 'showing ' + name; $('#here').classList.remove('hide'); $('#alts').classList.add('hide');
+      findAt(c.lat, c.lng, name);
+    });
   }
+  $('#hereBtn').classList.add('hide');
   markers.forEach(m => m.remove()); markers = []; meMarker?.remove();
   meMarker = L.marker([la, lo], { icon: meIcon(lastFind && lastFind.place !== 'you' ? lastFind.place : 'you'), zIndexOffset: 1000, keyboard: false }).addTo(map);
   rows.forEach((r, i) => { const m = L.marker([r.a, r.b], { icon: pinIcon(i + 1, i === 0), title: r.name }).addTo(map); m.on('click', () => pick(i, true)); markers.push(m); });
@@ -1373,7 +1416,12 @@ $('#cityForm').addEventListener('submit', async e => {
     /* prefer towns, cities and neighbourhoods over shops or streets with the same name */
     const placeish = x => ['city', 'town', 'village', 'suburb', 'neighbourhood', 'quarter', 'borough', 'city_district', 'municipality', 'administrative'].includes(x.addresstype || x.type);
     const cands = j.filter(placeish).concat(j.filter(x => !placeish(x))).sort((a, b) => (placeish(b) - placeish(a)) || (b.importance || 0) - (a.importance || 0));
-    const pick0 = cands[0], label = x => { const a = x.address || {}; return [x.name || x.display_name.split(',')[0], a.state || a.county, a.country].filter(Boolean).filter((v, i, arr) => arr.indexOf(v) === i).join(', '); };
+    const cityOf = x => { const a = x.address || {}; return a.city || a.town || a.village || x.name || x.display_name.split(',')[0]; };
+    const short = x => [cityOf(x), (x.address || {}).country].filter(Boolean).filter((v, i, arr) => arr.indexOf(v) === i).join(', ');
+    const pick0 = cands[0], label = x => { const a = x.address || {}, same = cands.filter(y => short(y) === short(x)).length > 1, st = a.state || a.province || a.region;
+      return same && st && st !== cityOf(x) ? [cityOf(x), st, a.country].filter(Boolean).join(', ') : short(x); };
+    /* a whole state or country is too big to search: ask for a city in it */
+    if (['state', 'country', 'region', 'province', 'continent'].includes(pick0.addresstype)) { status(pick0.name + ' is a big place! add a city, e.g. "Toronto, ' + pick0.name + '"'); $('#cityIn').focus(); return; }
     const others = cands.slice(1).filter(x => !['state', 'country', 'region'].includes(x.addresstype) && label(x) !== label(pick0)).filter(x => km(+x.lat, +x.lon, +pick0.lat, +pick0.lon) > 50).filter((x, i, arr) => arr.findIndex(y => km(+y.lat, +y.lon, +x.lat, +x.lon) < 50) === i).slice(0, 3);
     showAlts(others.map(x => ({ la: +x.lat, lo: +x.lon, name: x.name || x.display_name.split(',')[0], label: label(x) })), q);
     const place = pick0.name || pick0.display_name.split(',')[0]; store.set('lastPlace', { q, la: +pick0.lat, lo: +pick0.lon, place });
@@ -1473,6 +1521,7 @@ setTimeout(() => { if (!taps && !st.busy && !document.hidden && !$('#intro').cla
 function route() {
   const v = (location.hash || '#booth').slice(1), view = ['booth', 'roll', 'find'].includes(v) ? v : 'booth';
   document.querySelectorAll('[data-view]').forEach(s => s.classList.toggle('on', s.dataset.view === view));
+  $('#outBtn').classList.toggle('hide', view !== 'booth');
   document.querySelectorAll('[data-tab]').forEach(a => a.classList.toggle('on', a.dataset.tab === view));
   if (view === 'roll') renderRoll();
   if (view === 'booth' && camWanted && !st.stream && !document.getElementById('intro').classList.contains('on')) startCam();

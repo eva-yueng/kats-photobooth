@@ -1,54 +1,91 @@
-# Kat's Photobooth ✎
+<div align="center">
 
-A hand-drawn photobooth for Kat that's always open, on her phone or her computer. The booth is sketched in pencil, and the strips come out like a real booth's, in warm black and white.
+# 📸 kat's photobooth ✎
 
-## What it does
-- **Start screen:** the booth from outside, with a red curtain and Eva's friend's drawing standing next to it. Tap the curtain and it opens, and she's inside. Eva's note shows here the first time (and on her birthday); after that there's a "read Eva's note" link.
-- **Group shots:** photos are wide so everyone fits, with 5 seconds per pose (changeable in settings).
-- **Layout:** classic strip or a 2 × 2 grid card (great for groups).
-- **Birthday touches:** a countdown on the start screen in the 30 days before Dec 20, and confetti when her strip prints on the day.
-- **Add to phone:** after the first strip on a phone, a short illustrated guide shows how to put the booth on the home screen.
-- **Get the app:** on the start screen. On Android/desktop Chrome it installs the booth; on iPhone it shows the 3 Add to Home Screen steps.
-- **Desktop:** same centred booth as on the phone, sized to fit the window; the booth finder shows the map beside the list.
-- **Sounds:** can be switched off in settings.
-- **Booth:** a pencil-sketch booth with the real camera inside. The green light means ready, and she presses the red button. Then a 3‑2‑1 countdown, flash and shutter sound for 3 or 4 poses.
-- **Strip look:** 8 border colours (pink, white, black, cream, sky, mint, lilac, butter), stickers she can mix (gold stars, cat, hamster), rounded photos, gold star stickers on the photo corners, little hand-drawn hearts, stars and sparkles on the border, and a handwritten "kat's photobooth ♡" with the date and the cat at the bottom. She can switch colours after taking it.
-- **The strip:** after the last photo, a chrome delivery window appears under a little metal sign ("PHOTOS READY IN 3 sec."), with the blob peeking beside it. The strip develops, then drops down the chute and lands with a clunk. Tap it to take it out.
-- **Photos aren't flipped:** they're saved the way she sees them in the preview. There's a setting to flip them.
-- **Session video:** a 9:16 video of the countdown and flashes, ending with the strip printing. It's ready for Instagram Stories.
-- **Save for stories:** the strip on a mustard tile wall, sized for Instagram Stories or a lock screen.
-- **Sharing:** "send this booth to a friend" shares the link; the link shows a drawn preview of the booth in iMessage, WhatsApp and Instagram DMs.
-- **Desktop:** press space to step inside and to start a session.
-- **Your photostrip page:** the strip in the middle with a handwritten "your photostrip!" and arrow, and four buttons: download, share, print, restart. Save video, save for stories and the colour/film options sit underneath as small links.
-- **Save to Photos:** on iPhone, "save" opens the share sheet, where she taps *Save Image* or *Save Video*. On a computer, the file downloads.
-- **The cat:** a little doodle cat stands on the booth. Tap it to hear a meow and see hearts. Press and hold for a purr. Its eyes follow her finger, it wags its tail, and it cheers her on during the countdown. Tap it 7 times for a note from Eva. Settings has "put the little cat on my strips".
-- **My strips:** every strip she takes is kept on her device, grouped by year and month (older years fold away), with thumbnails that load as she scrolls, so it stays fast even with hundreds.
-- **Find a booth:** combines OpenStreetMap with booths from booth guides and blogs (Booth Beacon, Photoautomat, Fotoautomat Wien, Curiocity) for Vancouver and Vienna, labels each as vintage film or digital (with a "vintage film only" filter), shows each booth's address, and has a photos link for every booth. A real map with her as the little cat and booths as numbered pins, plus her neighbourhood name. Tap "booths near me" or type a city. Booths show up on a hand-drawn radar with her as the cat in the middle, plus a list with walking time and a directions button that opens Maps. It remembers her last search.
-- **No camera?** Settings has "make a strip from your photos".
-- Works offline after the first visit. Nothing is uploaded anywhere.
+**a hand-drawn photobooth that's always open. no coins needed.**
 
-## 1. Put it online (needs HTTPS for the camera)
-Pick one of these. All are free.
+made with ♡ for Kat (aka Kitty Kat Meow) by Eva, for her birthday on Dec 20
 
-**Netlify Drop (easiest, about 2 minutes).** Go to app.netlify.com/drop, make a free account, and drag this whole folder onto the page. You get a link like `kitty-kat-booth.netlify.app`. You can rename it in Site settings.
+<a href="https://eva-yueng.github.io/kats-photobooth/"><img src="https://img.shields.io/badge/step_inside_the_booth-%E2%86%92-f9cdd8?style=for-the-badge&labelColor=262626" alt="step inside the booth"></a>
 
-**GitHub Pages.** Create a **public** repo (Pages from a private repo needs a paid plan) and upload these files. Then go to Settings → Pages → Deploy from branch → `main` / root. The link will be `yourname.github.io/repo-name`.
+![phone](https://img.shields.io/badge/works_on-iPhone_%26_Android-fbfaf5?style=flat-square&labelColor=262626)
+![desktop](https://img.shields.io/badge/and-desktop-fbfaf5?style=flat-square&labelColor=262626)
+![offline](https://img.shields.io/badge/works-offline-fbfaf5?style=flat-square&labelColor=262626)
+![private](https://img.shields.io/badge/photos-never_uploaded-fbfaf5?style=flat-square&labelColor=262626)
 
-**Your own site.** Upload the folder as a subfolder, e.g. `evayueng.com/kat`.
+<img src="docs/hero.png" alt="Kat's photobooth on three phones: the booth outside, the camera inside, and a finished pink photostrip" width="100%">
 
-Note: opening `index.html` straight from your computer won't turn on the camera. It has to be served from an `https://` link.
+</div>
 
-## 2. Put it on Kat's iPhone
-1. Open the link in **Safari**.
-2. Tap **Share** → **Add to Home Screen** → **Add**.
-3. It shows up as "Kat Booth" with its own icon and opens full screen like an app. The first time she presses Start, she taps **Allow** for the camera.
+---
 
-On a computer, Chrome or Edge shows an "Install" icon in the address bar. Otherwise a bookmark works.
+## ✦ the vibe
 
-## 3. Personalise (optional)
-Open `index.html` and find `CONFIG` near the top of the script:
-- `birthdayNote` / `note` / `signoff`: the welcome note. The birthday version shows during the week of Dec 20 (and on her first visit in December); the everyday one shows otherwise.
-- `caption`: default words under the photos (empty = clean strip, like a real booth).
-- `memoryVideo`: to show the video you two made in the welcome card, put the file in this folder (e.g. `memory.mp4`) and set `memoryVideo: 'memory.mp4'`. Keep it under ~50 MB.
+You're always hunting for a photobooth, and there's never one around when you want one. So here's one that lives on your phone. Step inside, strike four poses, and a real-looking strip drops down the chute. And when you're craving the real thing, it finds you a booth nearby, anywhere in the world.
 
-Updates to the page show up on her phone right away; the saved copy is only used when she's offline.
+<div align="center">
+<img src="docs/walkthrough.gif" alt="walkthrough: step inside, press start, strip prints, saved to my strips, find a booth" width="300">
+</div>
+
+## ✦ what's inside
+
+| | |
+|---|---|
+| 🎭 **step inside** | tap the red curtain and it opens. the booth's camera is waiting for you |
+| 🔴 **press start** | green light means ready. 3‑2‑1, flash, *click*, four poses |
+| 🎞️ **the drop** | "PHOTOS READY IN 3 sec." and your strip slides down the chrome chute |
+| 🎀 **make it cute** | pink, white, black, cream, sky, mint, lilac or butter strips, plus mix-and-match stickers (⭐ stars, 🐱 cat, 🐹 hamster) |
+| 📼 **the video** | every session is recorded with sound, sized for stories |
+| 💾 **save it** | straight to your camera roll, or share, print, or post |
+| 🗂️ **my strips** | every strip stays on your phone, sorted by year and month, forever |
+| 🗺️ **find a booth** | real booths near you on a map, labelled vintage film or digital, with directions and photos |
+| 🐱 **the cat** | tap for a meow, hold for a purr. tap 7 times for a secret |
+
+## ✦ peek inside
+
+<div align="center">
+<img src="docs/start.png" width="19%" alt="the booth from outside">
+<img src="docs/booth.png" width="19%" alt="inside the booth">
+<img src="docs/delivery.png" width="19%" alt="strip dropping down the chute">
+<img src="docs/strip.png" width="19%" alt="your photostrip">
+<img src="docs/my-strips.png" width="19%" alt="my strips, by year">
+</div>
+
+## ✦ find a real booth, anywhere
+
+Type any **city, state/province, country** (like *Mississauga, Ontario, Canada* or *Beijing, China*), tap **booths near me**, or drag the map and tap **search this area**.
+
+- 🗺️ live booths from **OpenStreetMap**, including classic booths, Photomaton, Fotoautomat, purikura and Korean-style self-photo studios (Life4Cuts, Photoism, Haru Film…)
+- ✅ hand-checked picks from booth guides and city blogs, labelled **vintage film** (real chemical booth) or **digital**
+- 🔎 one-tap live search on **Google Maps, TikTok and Instagram** for brand-new spots, plus **小红书** in China and **Naver Map** in Korea
+- 🚫 event-rental companies and closed booths are filtered out
+
+<div align="center"><img src="docs/desktop-finder.png" width="70%" alt="booth finder on desktop with a map and list"></div>
+
+## ✦ put it on your phone like an app
+
+**iPhone:** open the link in Safari → Share → **Add to Home Screen**. It shows up as *Kat's Photobooth* and opens full screen.
+**Android / desktop Chrome:** tap **get the app** on the start screen.
+
+---
+
+<details>
+<summary><b>🛠️ for Eva: settings & how it's built</b></summary>
+
+**Personalise.** Open `index.html` and find `CONFIG` near the top of the script: the welcome note (`birthdayNote` / `note`), `signoff`, `caption`, and `memoryVideo` (drop a video next to `index.html` and put its file name here).
+
+**Even better booth finder (optional).** In places OpenStreetMap barely covers, like Beijing or Montréal, the finder can also ask Google Places. Create an API key in Google Cloud (enable *Places API (New)*), restrict it to `eva-yueng.github.io/*`, and paste it into `placesKey`. The free monthly allowance easily covers one person.
+
+**How it's built.** One static page (no frameworks, no server): canvas for the film looks and the strip, MediaRecorder for the video, IndexedDB for *my strips*, Leaflet + OpenStreetMap for the map, and a service worker so it works offline. Hosted on GitHub Pages.
+
+**Privacy.** Photos and videos never leave the device. Location is only used for the search you tap.
+
+</details>
+
+<div align="center">
+
+<sub>hamster drawn by a friend and used with permission · map data © OpenStreetMap contributors</sub>
+
+**happy birthday, Kitty Kat Meow ♡**
+
+</div>
