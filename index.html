@@ -1207,7 +1207,7 @@ const GUIDE_BOOTHS = [
 /* several free map servers; ask them all at once and use whichever answers first */
 const OVERPASS = ['https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
 async function overpass(la, lo, r) {
-  const ck = 'ov:' + la.toFixed(2) + ',' + lo.toFixed(2) + ',' + r, hit = store.get(ck, null);
+  const ck = 'ov2:' + la.toFixed(2) + ',' + lo.toFixed(2) + ',' + r, hit = store.get(ck, null);
   if (hit && Date.now() - hit.t < 864e5) return hit.e;
   const res = await overpassLive(la, lo, r);
   if (res) { try { store.set(ck, { t: Date.now(), e: res.map(x => ({ lat: x.lat, lon: x.lon, tags: x.tags })) }); } catch (e) {} }
@@ -1217,8 +1217,10 @@ async function overpassLive(la, lo, r) {
   const km = r / 1000, dLa = km / 111, dLo = km / (111 * Math.max(.2, Math.cos(la * Math.PI / 180)));
   const bb = `${(la - dLa).toFixed(4)},${(lo - dLo).toFixed(4)},${(la + dLa).toFixed(4)},${(lo + dLo).toFixed(4)}`;
   const RX = 'photo ?booth|photobooth|fotoautomat|photoautomat|photomaton|purikura|プリクラ|life4cuts|life ?four ?cuts|인생네컷|photoism|포토이즘|haru ?film|하루필름|photogray|포토그레이|photo ?signature|포토시그니처|monomansion|모노맨션|自拍|大头贴|人生四格|拍貼';
-  const q = `[out:json][timeout:25];(nwr["amenity"="photo_booth"](${bb});nwr["vending"~"photo"](${bb});nwr["photo_booth"="yes"](${bb});nwr["name"~"${RX}",i](${bb});nwr["brand"~"${RX}",i](${bb}););out center tags 300;`;
-  const ctls = OVERPASS.map(() => new AbortController()), timer = setTimeout(() => ctls.forEach(c => c.abort()), 22000);
+  /* close by: also match booth brands by name (slower). wide area: tagged booths only, so big cities stay fast */
+  const byName = r <= 15000 ? `nwr["name"~"${RX}",i](${bb});nwr["brand"~"${RX}",i](${bb});` : '';
+  const q = `[out:json][timeout:${r <= 15000 ? 14 : 10}];(nwr["amenity"="photo_booth"](${bb});nwr["vending"~"photo"](${bb});nwr["photo_booth"="yes"](${bb});${byName});out center tags 300;`;
+  const ctls = OVERPASS.map(() => new AbortController()), timer = setTimeout(() => ctls.forEach(c => c.abort()), r <= 15000 ? 15000 : 11000);
   try {
     const els = await Promise.any(OVERPASS.map(async (u, k) => {
       const res = await fetch(u + '?data=' + encodeURIComponent(q), { signal: ctls[k].signal });
@@ -1252,8 +1254,8 @@ async function findAt(la, lo, place) {
   if (finding) return; finding = true; extraRows = [];
   $('#results').classList.add('hide'); $('#noneBox').classList.add('hide');
   setLive(la, lo, place);
-  status('looking for booths around ' + place + '… (a few seconds)');
-  let rows = [], radius = 0, mapDown = false;
+  status('looking for booths around ' + place.split(',')[0] + '…');
+  let rows = [], radius = 0, mapDown = false, anyOk = false;
   lastFind = { la, lo, place };
   const quick = mergeBooths([], la, lo, 15);
   if (quick.length) { allRows = quick; renderFound(); status(quick.length + (quick.length > 1 ? ' booths' : ' booth') + ' near ' + place + ' so far… checking the map for more'); }
@@ -1262,14 +1264,14 @@ async function findAt(la, lo, place) {
     radius = r / 1000;
     extraRows = await gP;
     const el = await overpass(la, lo, r);
-    if (el === null) mapDown = true;
+    if (el === null) mapDown = true; else anyOk = true;
     rows = mergeBooths(el || [], la, lo, radius);
     if (rows.length) break;
   }
   finding = false; lastFind = { la, lo, place };
   if (!rows.length) {
     $('#locList').innerHTML = ''; $('#results').classList.remove('hide'); tryMap([], la, lo); status('');
-    $('#noneMsg').textContent = mapDown ? "the booth map isn't answering right now. try again in a minute, or use one of these:" : 'no booths found within ' + radius + ' km of ' + place + ' yet. these might find one:';
+    $('#noneMsg').textContent = !anyOk ? "the booth map is busy right now. try again in a minute, or look here:" : 'no booths are listed near ' + place.split(',')[0] + ' yet. these will find the newest ones:';
     $('#noneBox').classList.remove('hide'); return;
   }
   allRows = rows; renderFound();
