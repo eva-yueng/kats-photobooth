@@ -371,7 +371,7 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
     </h1>
     <p id="sub">always open · no coins needed</p>
     <button class="outbtn" id="outBtn">← step outside the booth</button>
-    <div class="hint sk" id="installHint"><span>Keep it on your Home Screen: tap Share, then Add to Home Screen</span><button class="btn" id="hintX">ok!</button></div>
+    <div class="hint sk" id="installHint"><span>keep it on your home screen: tap "get the app" on the start screen</span><button class="btn" id="hintX">ok!</button></div>
   </header>
 
   <!-- BOOTH -->
@@ -504,7 +504,7 @@ details.yr>summary small{font-size:18px;color:var(--pencil)}
       <div class="row redev3"><span>layout</span><div class="seg" id="laySeg2"><button data-v="strip">strip</button><button data-v="grid">2 × 2 grid</button></div></div>
       <div class="row" id="redev"><span>film</span><div class="seg" id="filmSeg2"><button data-v="classic">b&amp;w</button><button data-v="sepia">sepia</button><button data-v="colour">colour</button></div></div>
       <video id="vidPrev" controls playsinline class="hide"></video>
-      <p class="note">on iPhone, download opens the share sheet: tap Save Image to put it in Photos</p>
+      <p class="note" id="saveTip"></p>
     </div>
   </div>
 </div>
@@ -596,7 +596,7 @@ let FW = 720, FH = 800;
 const now = new Date();
 const isBday = now.getMonth() + 1 === CONFIG.birthday.month && now.getDate() === CONFIG.birthday.day;
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const isMobile = isIOS || /Android/i.test(navigator.userAgent);
+const isAndroid = /Android/i.test(navigator.userAgent), isMobile = isIOS || isAndroid;
 const store = {
   get(k, d) { try { const v = localStorage.getItem('kb-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('kb-' + k, JSON.stringify(v)); } catch (e) {} }
@@ -1031,10 +1031,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.clas
 async function saveFile(blob, name) {
   if (!blob) return;
   const file = new File([blob], name, { type: blob.type });
-  if (isMobile && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  if (isIOS && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; } }
   const u = URL.createObjectURL(blob), a = document.createElement('a');
   a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(u), 5000); toast('Saved to your downloads');
+  setTimeout(() => URL.revokeObjectURL(u), 5000); toast(isAndroid ? 'saved! find it in Photos or Gallery, under Downloads' : 'saved to your downloads');
 }
 const stamp = () => new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
 const loadImg = blob => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(blob); });
@@ -1586,7 +1586,6 @@ $('#dblob .ham').addEventListener('animationend', e => e.currentTarget.classList
 blob.addEventListener('click', e => { e.stopPropagation(); audio(); blob.classList.remove('boing'); void blob.getBoundingClientRect(); setTimeout(() => blob.classList.add('boing'), 0); beep(1400, .08, .08); setTimeout(() => beep(1800, .1, .07), 90); });
 blob.addEventListener('animationend', () => blob.classList.remove('boing'));
 if (isBday) { $('#isub').textContent = 'happy birthday, ' + CONFIG.name + '!'; }
-else { const b = new Date(now.getFullYear(), CONFIG.birthday.month - 1, CONFIG.birthday.day), d = Math.ceil((b - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5); if (d > 0 && d <= 30) $('#isub').textContent = d === 1 ? 'your birthday is tomorrow! ♡' : d + ' days until your birthday ♡'; }
 /* birthday wording for the week around her birthday (and her first visit in December), everyday wording otherwise */
 const bdayWeek = (() => { const b = new Date(now.getFullYear(), CONFIG.birthday.month - 1, CONFIG.birthday.day); return Math.abs(now - b) < 7 * 864e5 || (!store.get('welcomed', false) && now.getMonth() === CONFIG.birthday.month - 1); })();
 $('#wNote').textContent = bdayWeek ? CONFIG.birthdayNote : CONFIG.note; $('#wSig').textContent = CONFIG.signoff;
@@ -1620,6 +1619,8 @@ $('#installBtn').addEventListener('click', async () => {
   toast("open your browser menu and choose 'Install app' or 'Add to Home screen'", 4500);
 });
 $('#appOk').addEventListener('click', () => $('#appModal').classList.remove('on'));
+$('#saveTip').textContent = isIOS ? 'on iPhone, download opens the share sheet: tap Save Image (or Save Video) to put it in Photos'
+  : isAndroid ? 'download saves it to your phone: find it in Photos or Gallery, under Downloads' : 'download saves it to your computer';
 async function shareBooth() {
   const url = location.href.split('#')[0];
   if (navigator.share) { try { await navigator.share({ title: "Kat's photobooth!", text: 'step inside my little photobooth ♡', url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
